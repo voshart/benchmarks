@@ -1995,5 +1995,41 @@
     "publication_operator": "Datalab",
     "context_url": "https://www.datalab.to/blog/introducing-lumen-parse-flash",
     "note": "Fast mode list rates with and without sharing documents for training."
+  },
+  "nemotron-3-5-parse-weight-files": {
+    "title": "Nemotron 3.5 Parse · pinned weight files",
+    "url": "https://huggingface.co/nvidia/Nemotron-3.5-Parse/tree/62cb1e4ba153d113ff64aaf2be6e068c377cf53c",
+    "kind": "official",
+    "verified_on": "2026-12-15"
+  },
+  "mineru2-5-pro-2605-weight-files": {
+    "title": "MinerU2.5-Pro-2605-1.2B · pinned weight files",
+    "url": "https://huggingface.co/opendatalab/MinerU2.5-Pro-2605-1.2B/tree/08aaea840498d49ce16247b6263196cf02814885",
+    "kind": "official",
+    "verified_on": "2026-12-15"
+  },
+  "lightonocr-3-1b-weight-files": {
+    "title": "LightOnOCR-3-1B · pinned weight files",
+    "url": "https://huggingface.co/lightonai/LightOnOCR-3-1B/tree/23d544085c886bbdace647bcfab91203299417e2",
+    "kind": "official",
+    "verified_on": "2026-12-15"
+  },
+  "lightonocr-3-4b-weight-files": {
+    "title": "LightOnOCR-3-4B · pinned weight files",
+    "url": "https://huggingface.co/lightonai/LightOnOCR-3-4B/tree/b71010f095dc3735de7ee6b9969bff8f8f50b39a",
+    "kind": "official",
+    "verified_on": "2026-12-15"
+  },
+  "oxr-1-0-weight-files": {
+    "title": "OXR-1.0 · pinned weight files",
+    "url": "https://huggingface.co/SoMarkAI/OXR-1.0/tree/5dee44e7086f92eb48b21889cd2fb8c4b663b94e",
+    "kind": "official",
+    "verified_on": "2026-12-15"
+  },
+  "ki-ocr-1-3b-weight-files": {
+    "title": "Ki-OCR (1.3B) · pinned weight files",
+    "url": "https://huggingface.co/AndyLiuys/Ki-OCR/tree/0e34ea751af6afa40dfa61b15c6e26f4bd23a2c1",
+    "kind": "official",
+    "verified_on": "2026-12-15"
   }
 }

@@ -55,6 +55,7 @@ test('OCR all sortable numeric/text columns keep missing values last in either d
     id,
     name: n === null ? null : String(n),
     rank: n,
+    downloadSize: n === null ? null : { bytes: n },
     scores: { accuracy: { value: n } },
     deployment: { speed: n === null ? null : { pages_per_second: n }, cost: { value: n } }
   });
@@ -65,7 +66,7 @@ test('OCR all sortable numeric/text columns keep missing values last in either d
     make('one', 1),
     make('two-tie', 2)
   ];
-  for (const key of ['model', 'rank', 'speed', 'price', 'accuracy'])
+  for (const key of ['model', 'rank', 'speed', 'price', 'download', 'accuracy'])
     for (const direction of ['asc', 'desc']) {
       const sorted = OCR.sortRows(rows, key, direction);
       assert.deepEqual(
@@ -221,7 +222,7 @@ test('OCR deployment assumptions never mutate raw accuracy or quality ranks', ()
     inputTokens: 200000,
     outputTokens: 200000
   });
-  const quality = (r) => r.rows.map(({ deployment, ...row }) => row);
+  const quality = (r) => r.rows.map(({ deployment, downloadSize, ...row }) => row);
   assert.deepEqual(quality(low), result.rows);
   assert.deepEqual(quality(high), result.rows);
   assert.equal(JSON.stringify(result), before);
@@ -640,4 +641,24 @@ test('hypothetical hosted H100 equivalents preserve service prices and quality r
   }
   const without = build({ ...data, ocrReference: null }, undefined, { min: 0 });
   assert.deepEqual(before.rows, without.rows);
+});
+
+test('OCR download size sums the pinned recognition and bundled layout files', () => {
+  const data = loadOCR();
+  const result = build(data);
+  const row = result.rows.find((candidate) => candidate.id === 'oxr-1-0');
+  const view = { ...result, rows: [row] };
+  const size = OCR.enrich(view, data).rows[0].downloadSize;
+  assert.deepEqual(size.files, [
+    { path: 'model.safetensors', bytes: 3068857520 },
+    { path: 'layout_analysis/last.pth', bytes: 78791307 }
+  ]);
+  assert.equal(size.bytes, 3147648827);
+  assert.match(
+    data.sources[size.source_id].url,
+    /\/tree\/5dee44e7086f92eb48b21889cd2fb8c4b663b94e$/
+  );
+  const html = OCR.renderRows(view, data);
+  assert.match(html, /<td class="ocr-download"[^>]*><a [^>]*>3\.15<\/a>/);
+  assert.match(html, /3,147,648,827 bytes \(model\.safetensors, layout_analysis\/last\.pth\)/);
 });

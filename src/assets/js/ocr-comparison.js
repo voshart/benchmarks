@@ -29,10 +29,12 @@
   const scoreFmt = (value, unit) => String(Number(value.toFixed(unit === 'percent' ? 1 : 4)));
 
   function enrich(result, data, options = {}) {
+    const downloadByModel = new Map((data.downloadSizes || []).map((size) => [size.model, size]));
     return {
       ...result,
       rows: result.rows.map((r) => ({
         ...r,
+        downloadSize: downloadByModel.get(r.id) || null,
         deployment: deployment(
           data,
           data.models.find((m) => m.id === r.id),
@@ -50,6 +52,7 @@
       return d?.speed?.pages_per_second ?? (d?.estimate ? midpoint(d.estimate) : null);
     }
     if (key === 'price') return row.deployment?.cost?.value ?? null;
+    if (key === 'download') return row.downloadSize?.bytes ?? null;
     return row.scores[key]?.value ?? null;
   }
   function sortRows(rows, key = 'rank', direction = 'desc') {
@@ -67,6 +70,7 @@
   function defaultDirection(key, result) {
     return key === 'model' ||
       key === 'price' ||
+      key === 'download' ||
       result.columns.find((t) => t.id === key)?.direction === 'lower'
       ? 'asc'
       : 'desc';
@@ -92,6 +96,12 @@
         id: 'price',
         short: '$/1k pages',
         label: 'API tariffs, benchmark estimates, or explicitly assumed token/local costs'
+      },
+      {
+        id: 'download',
+        short: 'Download (GB)',
+        label:
+          'Verified size of the listed weight files. One GB is one billion bytes. Layout weights are included where noted.'
       },
       ...result.columns
     ]
@@ -263,6 +273,10 @@
   function details(row, data) {
     const d = row.deployment;
     let content = `<p>${esc(row.modelNote || row.name)}</p>`;
+    if (row.downloadSize) {
+      const size = row.downloadSize;
+      content += `<p><strong>Download weights:</strong> ${size.bytes.toLocaleString('en-US')} bytes (${size.files.map((file) => esc(file.path)).join(', ')}). ${esc(size.note)} ${link(data, size.source_id, 'Pinned files ↗')}</p>`;
+    }
     if (row.rank == null)
       content += `<p><strong>No comparable overall index.</strong> ${esc(row.rankExplanation)} Reported benchmark results, when available, remain listed below.</p>`;
     const reported = data.tests.filter((t) => row.scores[t.id]?.value != null);
@@ -482,8 +496,12 @@
                   : '—';
         const priceLabel = compactPriceLabel(c),
           priceCell = priceLabel === '—' ? '—' : link(data, c.source_id, priceLabel);
+        const size = r.downloadSize;
+        const downloadCell = size
+          ? link(data, size.source_id, Number((size.bytes / 1e9).toPrecision(3)).toString())
+          : '—';
         return (
-          `<tr data-model="${esc(r.id)}"><th scope="row" title="${esc(r.modelNote || r.name)}">${link(data, r.modelSourceId, r.name)}${details(r, data)}</th><td class="index">${r.rank == null ? `<span role="img" aria-label="Unranked: no comparable overall index. See Details.">—</span>` : RankUI.renderRank(r, data.sources)}</td><td class="ocr-speed" title="${esc(speedContext)}">${speedCell}</td><td class="price" title="${esc(c.kind + ' · ' + c.note)}">${priceCell}</td>` +
+          `<tr data-model="${esc(r.id)}"><th scope="row" title="${esc(r.modelNote || r.name)}">${link(data, r.modelSourceId, r.name)}${details(r, data)}</th><td class="index">${r.rank == null ? `<span role="img" aria-label="Unranked: no comparable overall index. See Details.">—</span>` : RankUI.renderRank(r, data.sources)}</td><td class="ocr-speed" title="${esc(speedContext)}">${speedCell}</td><td class="price" title="${esc(c.kind + ' · ' + c.note)}">${priceCell}</td><td class="ocr-download" title="${esc(size?.note || 'Download size unavailable')}">${downloadCell}</td>` +
           result.columns.map((t) => renderScores(r, t, data, result)).join('') +
           '</tr>'
         );

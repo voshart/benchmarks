@@ -46,7 +46,7 @@
       view
     });
     if (
-      !['model', 'rank', 'speed', 'price'].includes(sortKey) &&
+      !['model', 'rank', 'speed', 'price', 'download'].includes(sortKey) &&
       !result.columns.some((t) => t.id === sortKey)
     ) {
       sortKey = 'rank';

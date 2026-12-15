@@ -103,7 +103,7 @@ test('compact original matrix shows family results without duplicating model-nam
     all = build(data, data.config.snapshot_date, { min: 0 });
   assert.equal(
     [...OCR.renderHead(all).matchAll(/<th scope="col"/g)].length,
-    all.columns.length + 4
+    all.columns.length + 5
   );
   for (const row of all.rows) {
     const html = OCR.renderRows({ ...all, rows: [row] }, data),

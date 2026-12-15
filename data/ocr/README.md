@@ -12,6 +12,7 @@ This is the current OCR schema and ranking policy (v4). Common provenance rules 
 | `results/<id>.jsonl` | One observation per model/protocol/source; the filename matches its definition |
 | `sources.json` | Source URLs, publication/execution attribution and caveats |
 | `pricing.jsonl`, `pricing-tokens.jsonl` | Distinct page and token tariffs, configuration and verification |
+| `sizes.jsonl` | Downloadable weight files with exact byte counts and pinned source manifests. Bundled layout weights are included where listed. |
 | `throughput.jsonl` | Measured/reported speed with its original hardware, pipeline and workload |
 | `reference-throughput.json`, `throughput-estimates.jsonl` | Explicitly assumed planning scenarios; never accuracy evidence |
 | Research/audit JSON and `archive/` | Supporting evidence and historical research; not additional independent measurements |
