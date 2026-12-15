@@ -1,0 +1,47 @@
+{
+  "id": "cmlocrbench-baidu",
+  "short": "CMLOCR",
+  "label": "CMLOCRBench · internal, eight languages",
+  "source": "paddle18-paper-v1",
+  "family": "cmlocrbench",
+  "primary_metric": "macro",
+  "unit": "ratio",
+  "direction": "higher",
+  "core": false,
+  "primary": false,
+  "aggregate_eligible": false,
+  "metric_labels": {
+    "macro": "Macro average (1 − CER)",
+    "tibetan": "Tibetan",
+    "mongolian": "Mongolian",
+    "uyghur": "Uyghur",
+    "kazakh": "Kazakh",
+    "yi": "Yi",
+    "korean": "Korean",
+    "zhuang": "Zhuang",
+    "bai": "Bai"
+  },
+  "metric_units": {
+    "macro": "ratio",
+    "tibetan": "ratio",
+    "mongolian": "ratio",
+    "uyghur": "ratio",
+    "kazakh": "ratio",
+    "yi": "ratio",
+    "korean": "ratio",
+    "zhuang": "ratio",
+    "bai": "ratio"
+  },
+  "metric_directions": {
+    "macro": "higher",
+    "tibetan": "higher",
+    "mongolian": "higher",
+    "uyghur": "higher",
+    "kazakh": "higher",
+    "yi": "higher",
+    "korean": "higher",
+    "zhuang": "higher",
+    "bai": "higher"
+  },
+  "note": "Baidu’s internal full-page benchmark averages target-script grapheme accuracy (1 − CER) across eight languages. It supplies no overall rating comparisons."
+}

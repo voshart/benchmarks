@@ -1136,6 +1136,25 @@
     "lineage": "paddle-vl"
   },
   {
+    "id": "paddleocr-vl-1-8",
+    "name": "PaddleOCR-VL-1.8",
+    "release_date": "2026-12-03",
+    "release_provenance": "verified",
+    "access": "open",
+    "organization": "Baidu",
+    "lineage": "paddle-vl",
+    "topics": [
+      "ocr"
+    ],
+    "source_id": "paddle18-release",
+    "release_source_id": "paddle18-release",
+    "hub_id": "PaddlePaddle/PaddleOCR-VL-1.8",
+    "model_revision": "104b2c073daf3dd0fa96d2f1eca46c5002f0e6f5",
+    "license": "Apache-2.0",
+    "configuration": "Self-hosted PaddlePaddle pipeline. PP-DocLayoutV4 handles page rectification, region detection and reading order. The 0.9B parameter count covers only the recognition VLM.",
+    "evidence_note": "The December 14 OCR Watch prioritizes this model for multilingual and degraded pages, tables and throughput. The reported results leave handwriting and overall superiority to Chandra unresolved. No matched Chandra latency test or H100 cost estimate is available."
+  },
+  {
     "id": "pixtral-12b",
     "name": "Pixtral-12B",
     "release_date": null,

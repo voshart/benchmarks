@@ -1756,5 +1756,49 @@
     "kind": "author_reported",
     "verified_on": "2026-11-01",
     "note": "Baidu-authored paper dated 2026-10-29, Tables 1–3. OmniDocBench v1.6 Table 3 does not explicitly call the subset 'full', but its TeleOCR 96.91 and OvisOCR2 96.47 baselines match the full-set panel. Exact checkpoint/scorer commit and per-row inference configuration not pinned. Table 1 MPDocBench (up to 30 pages) and Table 2 author-introduced MarathonDocBench (103–300 pages, 100 documents) are multi-page, document-level protocols. These author results are not independent reproductions; do not treat the multi-page panels as eligible global-rating comparisons."
+  },
+  "paddle18-release": {
+    "title": "PaddleOCR-VL-1.8 release and open weights",
+    "url": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8/blob/104b2c073daf3dd0fa96d2f1eca46c5002f0e6f5/README.md",
+    "kind": "official",
+    "verified_on": "2026-12-15",
+    "context_url": "https://github.com/PaddlePaddle/PaddleOCR/blob/5cf92330404ea5860077b488557bdce2268e980e/README.md",
+    "publication_operator": "Baidu / PaddlePaddle",
+    "note": "The December 3 release includes the 0.9B recognition model. PP-DocLayoutV4 is a separate layout stage. The card revision documents availability and does not identify the exact weights used in each evaluation."
+  },
+  "paddle18-omnidoc-20261207": {
+    "title": "OmniDocBench v1.6 full · December 7 addition",
+    "url": "https://github.com/opendatalab/OmniDocBench/blob/ae0617a6d15daadc7f80ccb26dfee7f25503bca3/README.md#end-to-end-evaluation",
+    "kind": "official",
+    "verified_on": "2026-12-15",
+    "publication_operator": "OpenDataLab",
+    "measurement_operator": "Submitter run details unverified",
+    "note": "The official table lists 97.43. The publisher does not establish independent execution of the submitted result."
+  },
+  "paddle18-paper-v1": {
+    "title": "PaddleOCR-VL-1.8 technical report · December 2, 2026",
+    "url": "https://arxiv.org/pdf/2612.04209v1",
+    "kind": "author_reported",
+    "verified_on": "2026-12-15",
+    "publication_operator": "Baidu / PaddlePaddle",
+    "measurement_operator": "Baidu / PaddlePaddle",
+    "note": "Tables 1–4, 7 and 8 and Appendices B–C. Page parsing uses PP-DocLayoutV4 and the 0.9B recognizer with rectification enabled and chart and seal recognition disabled. The authors evaluated the models unless indicated otherwise."
+  },
+  "paddle18-real5-20261203": {
+    "title": "Real5-OmniDocBench · December 3 leaderboard",
+    "url": "https://huggingface.co/datasets/PaddlePaddle/Real5-OmniDocBench/blob/a39bf7a7ddcb523732186a08f914f0199d33bd10/README.md#leaderboard",
+    "kind": "official",
+    "verified_on": "2026-12-15",
+    "publication_operator": "Baidu / PaddlePaddle",
+    "measurement_operator": "Baidu / PaddlePaddle",
+    "note": "PaddlePaddle maintains Real5 and developed this model. The leaderboard and paper report the same five subset scores."
+  },
+  "mdp-splits": {
+    "title": "MDPBench · published split sizes",
+    "url": "https://arxiv.org/pdf/2603.28130v2",
+    "kind": "official",
+    "verified_on": "2026-12-15",
+    "context_url": "https://huggingface.co/datasets/Delores-Lin/MDPBench/tree/252df132fe1b418dbd5830515ef4b5a06fa7164f/MDPBench_img_public",
+    "note": "The benchmark authors specify 2,720 public and 680 private images. The public image directory contains 2,720 files."
   }
 }

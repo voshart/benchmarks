@@ -1,0 +1,41 @@
+{
+  "id": "wild-v15-baidu",
+  "short": "Wild v1.5",
+  "label": "Wild-OmniDocBench · Baidu, v1.5 evaluation",
+  "source": "paddle18-paper-v1",
+  "family": "wild",
+  "primary_metric": "overall",
+  "unit": "percent",
+  "direction": "higher",
+  "core": false,
+  "primary": false,
+  "aggregate_eligible": false,
+  "metric_labels": {
+    "overall": "Overall",
+    "text_edit": "Text edit distance",
+    "formula": "Formula CDM",
+    "tables": "Table TEDS",
+    "table_structure": "Table TEDS-S",
+    "table_edit": "Table edit distance",
+    "reading_order_edit": "Reading-order edit distance"
+  },
+  "metric_units": {
+    "overall": "percent",
+    "text_edit": "ratio",
+    "formula": "percent",
+    "tables": "percent",
+    "table_structure": "percent",
+    "table_edit": "ratio",
+    "reading_order_edit": "ratio"
+  },
+  "metric_directions": {
+    "overall": "higher",
+    "text_edit": "lower",
+    "formula": "higher",
+    "tables": "higher",
+    "table_structure": "higher",
+    "table_edit": "lower",
+    "reading_order_edit": "lower"
+  },
+  "note": "Baidu specifies the OmniDocBench v1.5 protocol in Table 3, footnote 1. TeleOCR uses the v1.6 evaluator and extracts Sub-v1.5. Scoring equivalence is unverified."
+}

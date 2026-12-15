@@ -1,7 +1,7 @@
 {
   "title": "OCR evidence benchmark",
   "description": "Cross-benchmark scores, historical cohorts and documented prices.",
-  "snapshot_date": "2026-11-01",
+  "snapshot_date": "2026-12-14",
   "release_start": "2025-10-13",
   "default_families": 0,
   "min_core_for_rank": 3,
@@ -39,7 +39,8 @@
       "tests": [
         "wild",
         "real5",
-        "drdoc"
+        "drdoc",
+        "wild-v15-baidu"
       ],
       "filter": "scored"
     },
@@ -47,7 +48,9 @@
       "tests": [
         "mdp-private",
         "mdp-public",
-        "more"
+        "more",
+        "mdp-baidu-2810",
+        "cmlocrbench-baidu"
       ],
       "filter": "scored"
     },
@@ -102,7 +105,9 @@
         "fr-bench-ocria-202610",
         "omniparse-open-20261023",
         "mpdoc-baidu-202610",
-        "marathondoc-baidu-202610"
+        "marathondoc-baidu-202610",
+        "mdp-baidu-2810",
+        "wild-v15-baidu"
       ],
       "filter": "author_reported"
     },
