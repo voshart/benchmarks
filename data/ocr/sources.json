@@ -2031,5 +2031,59 @@
     "url": "https://huggingface.co/AndyLiuys/Ki-OCR/tree/0e34ea751af6afa40dfa61b15c6e26f4bd23a2c1",
     "kind": "official",
     "verified_on": "2026-12-15"
+  },
+  "teleocr-weight-files": {
+    "title": "teleocr · pinned weight files",
+    "url": "https://huggingface.co/XingChen-AGI/TeleOCR/tree/a32e21d4f766317a6f42f341be57d374362bf843",
+    "kind": "official",
+    "verified_on": "2026-12-15"
+  },
+  "xiaomi-ocr-0-weight-files": {
+    "title": "xiaomi-ocr-0 · pinned weight files",
+    "url": "https://huggingface.co/SeerRay-Lab/Xiaomi-OCR-0/tree/3ab3084483fcfa81f31d0ec033432e805b1286ac",
+    "kind": "official",
+    "verified_on": "2026-12-15"
+  },
+  "chandra-2-open-weight-files": {
+    "title": "chandra-2-open · pinned weight files",
+    "url": "https://huggingface.co/datalab-to/chandra-ocr-2/tree/f656dff3516a3ead1bb03bd8abc81ee76ad3170a",
+    "kind": "official",
+    "verified_on": "2026-12-15"
+  },
+  "rakedoc-nano-weight-files": {
+    "title": "rakedoc-nano · pinned weight files",
+    "url": "https://huggingface.co/cloudraker/rakedoc-nano/tree/14b315bd86312d0650a78926bb326e4436cba50f",
+    "kind": "official",
+    "verified_on": "2026-12-15"
+  },
+  "aeddix-alpine-ocr-v0-1-kdl-weight-files": {
+    "title": "aeddix-alpine-ocr-v0-1-kdl · pinned weight files",
+    "url": "https://huggingface.co/aeddix-labs/aeddix-alpine-ocr/tree/69d0b125ccbb1a7ec926116264ed2d968794ebfe",
+    "kind": "official",
+    "verified_on": "2026-12-15"
+  },
+  "infinity-parser2-pro-weight-files": {
+    "title": "infinity-parser2-pro · pinned weight files",
+    "url": "https://huggingface.co/infly/Infinity-Parser2-Pro/tree/2ccc5c6cffc9fcfd040909a5da0698b36538f47f",
+    "kind": "official",
+    "verified_on": "2026-12-15"
+  },
+  "lightonocr-3-0.8b-weight-files": {
+    "title": "lightonocr-3-0.8b · pinned weight files",
+    "url": "https://huggingface.co/lightonai/LightOnOCR-3-0.8B/tree/36d8636925327c671bd8e479c517a004f7566bd9",
+    "kind": "official",
+    "verified_on": "2026-12-15"
+  },
+  "florin-parser-nano-v2-weight-files": {
+    "title": "florin-parser-nano-v2 · pinned weight files",
+    "url": "https://huggingface.co/florin-inc/florin-parser-nano/tree/61cf54a26b6bf24ce6993e0c81e7bdcab4c423c4",
+    "kind": "official",
+    "verified_on": "2026-12-15"
+  },
+  "paddleocr-vl-1-8-weight-files": {
+    "title": "paddleocr-vl-1-8 · pinned weight files",
+    "url": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8/tree/104b2c073daf3dd0fa96d2f1eca46c5002f0e6f5",
+    "kind": "official",
+    "verified_on": "2026-12-15"
   }
 }
