@@ -1,0 +1,41 @@
+{
+  "id": "parsebench-2-v208-rakedoc",
+  "short": "PB2 v2.08",
+  "label": "ParseBench-2 · Rakedoc, v2.08",
+  "family": "parsebench",
+  "source": "rakedoc-nano-2-card",
+  "primary_metric": "overall",
+  "unit": "percent",
+  "direction": "higher",
+  "primary": false,
+  "core": false,
+  "aggregate_eligible": false,
+  "metric_labels": {
+    "overall": "Overall",
+    "text": "Text",
+    "formatting": "Formatting",
+    "tables": "Tables",
+    "charts": "Charts",
+    "grounding": "Visual grounding",
+    "forms": "Forms"
+  },
+  "metric_units": {
+    "overall": "percent",
+    "text": "percent",
+    "formatting": "percent",
+    "tables": "percent",
+    "charts": "percent",
+    "grounding": "percent",
+    "forms": "percent"
+  },
+  "metric_directions": {
+    "overall": "higher",
+    "text": "higher",
+    "formatting": "higher",
+    "tables": "higher",
+    "charts": "higher",
+    "grounding": "higher",
+    "forms": "higher"
+  },
+  "note": "CloudRaker reports results on ground truth 2e954075. Keep these separate from the v2.11 and v2.12 updates."
+}

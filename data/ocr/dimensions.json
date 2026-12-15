@@ -225,6 +225,20 @@
           "rating": false,
           "note": "Denominator: all 1,820 cropped tables. Not another ranking vote.",
           "priority": 100
+        },
+        {
+          "id": "pb2-tables",
+          "benchmark": "parsebench-2-20261210",
+          "short": "PB2 Tables",
+          "label": "ParseBench-2 · Tables",
+          "keys": [
+            "tables"
+          ],
+          "unit": "percent",
+          "direction": "higher",
+          "rating": true,
+          "note": "December 10 rescore, v2.12. One comparison per ParseBench family and pair.",
+          "priority": 1
         }
       ]
     },
@@ -317,6 +331,19 @@
           "rating": false,
           "note": "Typed block/content association, not reading-order edit distance. Unsupported boxes remain missing.",
           "priority": 100
+        },
+        {
+          "id": "pb2-grounding",
+          "benchmark": "parsebench-2-20261210",
+          "short": "PB2 Visual grounding",
+          "label": "ParseBench-2 · Visual grounding",
+          "keys": [
+            "grounding"
+          ],
+          "unit": "percent",
+          "direction": "higher",
+          "rating": false,
+          "note": "December 10 rescore, v2.12. Scores use the six-dimension protocol."
         }
       ]
     },
@@ -349,6 +376,19 @@
           "unit": "ratio",
           "direction": "higher",
           "note": "Separate vendor-reported extraction score. Not merged with IDP KIE or used in a global rating."
+        },
+        {
+          "id": "pb2-forms",
+          "benchmark": "parsebench-2-20261210",
+          "short": "PB2 Forms",
+          "label": "ParseBench-2 · Forms",
+          "keys": [
+            "forms"
+          ],
+          "unit": "percent",
+          "direction": "higher",
+          "rating": false,
+          "note": "December 10 rescore, v2.12. Scores use the six-dimension protocol."
         }
       ]
     },
@@ -413,6 +453,32 @@
           "rating": false,
           "note": "",
           "priority": 100
+        },
+        {
+          "id": "pb2-charts",
+          "benchmark": "parsebench-2-20261210",
+          "short": "PB2 Charts",
+          "label": "ParseBench-2 · Charts",
+          "keys": [
+            "charts"
+          ],
+          "unit": "percent",
+          "direction": "higher",
+          "rating": false,
+          "note": "December 10 rescore, v2.12. Scores use the six-dimension protocol."
+        },
+        {
+          "id": "pb2-formatting",
+          "benchmark": "parsebench-2-20261210",
+          "short": "PB2 Formatting",
+          "label": "ParseBench-2 · Formatting",
+          "keys": [
+            "formatting"
+          ],
+          "unit": "percent",
+          "direction": "higher",
+          "rating": false,
+          "note": "December 10 rescore, v2.12. Scores use the six-dimension protocol."
         }
       ]
     }

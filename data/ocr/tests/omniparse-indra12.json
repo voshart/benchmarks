@@ -1,0 +1,32 @@
+{
+  "id": "omniparse-indra12",
+  "short": "Indra · 1.7.0",
+  "label": "OmniParseBench · Indra · 1.7.0",
+  "family": "omniparse",
+  "source": "indra-ocr-1-2-release",
+  "primary_metric": "overall",
+  "unit": "percent",
+  "direction": "higher",
+  "primary": false,
+  "core": false,
+  "aggregate_eligible": false,
+  "metric_labels": {
+    "overall": "Overall",
+    "text": "Text",
+    "tables": "Tables",
+    "layout": "Layout"
+  },
+  "metric_units": {
+    "overall": "percent",
+    "text": "percent",
+    "tables": "percent",
+    "layout": "percent"
+  },
+  "metric_directions": {
+    "overall": "higher",
+    "text": "higher",
+    "tables": "higher",
+    "layout": "higher"
+  },
+  "note": "OmniParseBench 1.7.0. All 2,937 pages and 16,288 tests. Auto PDF text and math enabled."
+}

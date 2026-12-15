@@ -548,8 +548,12 @@ test('Gemini 4 Argon keeps exact identity, OCR task protocols and token scenario
   assert.match(d.cost.note, /2026-12-01/);
   const result = build(data, data.config.snapshot_date, { min: 0 }),
     row = result.rows.find((r) => r.id === m.id);
-  assert.equal(row.rank, null);
-  assert.equal(row.coreCount, 0);
+  assert.ok(Number.isFinite(row.rank));
+  assert.equal(row.coreCount, 2);
+  assert.deepEqual(
+    row.rankContributions.map((c) => c.benchmark),
+    ['omniparse-chandra27', 'parsebench-2-20261210']
+  );
   assert.equal(row.scores.olmocr, null);
   assert.equal(row.scores['roboflow-ocr-202610'].value, 88);
   assert.equal(row.scores['inksight-public-handwriting-202610'].value, 8.7);

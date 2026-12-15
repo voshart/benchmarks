@@ -39,7 +39,7 @@ test('default includes sparse and secondary-only models; coverage remains an opt
     filtered.rows,
     'static initial rows use the same default'
   );
-  for (const id of ['chandra-2-5-api', 'gemini-4-argon']) {
+  for (const id of ['chandra-2-5-api', 'rakedoc-nano-2']) {
     const row = all.rows.find((r) => r.id === id);
     assert.ok(row, id);
     if (id === 'chandra-2-5-api') {

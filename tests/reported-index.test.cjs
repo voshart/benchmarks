@@ -147,7 +147,12 @@ test('current ratings count distinct comparison families and preserve Chandra an
   assert.equal(g.rankStatus, 'provisional');
   assert.deepEqual(
     g.rankContributions.map((x) => x.benchmark),
-    ['omniparse-datalab-overall-20261023', 'parsebench-published-9af4102']
+    [
+      'omniparse-datalab-overall-20261023',
+      'omniparse-chandra27',
+      'parsebench-2-20261210',
+      'parsebench-published-9af4102'
+    ]
   );
   assert.ok(
     !r.rows.some((x) =>

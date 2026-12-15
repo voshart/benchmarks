@@ -1,0 +1,1 @@
+{"model":"minicpm-ocr-1-0","source_id":"minicpm-ocr-eval","evidence":"author_reported","measurement_operator":"OpenBMB","verified_on":"2026-12-15","metrics":{"overall":92.39},"comparable":false,"configuration":"SDK rotation correction enabled."}

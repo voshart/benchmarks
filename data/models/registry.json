@@ -4579,7 +4579,7 @@
     "license": "Apache-2.0",
     "parameters_million": 852.98592,
     "configuration": "852.986M total BF16 parameters. Apache-2.0",
-    "evidence_note": "Technical report link explicitly not yet available. Author card explicitly states usage examples do not define benchmark protocol; prompts/preprocessing/generation/postprocessing need freezing. MDPBench card does not distinguish public/private split; no automatic merge into existing mdp-public or mdp-private. Do not import In-house KIE benchmark into shared quality cohort.  Author claims MDPBench88.80, PureDocBench82.31 and Real5 93.63 retained here; unresolved split/metric mapping, no core rank contribution.",
+    "evidence_note": "The card leaves the MDPBench split and PureDocBench metric mapping unresolved. The maintainer’s OmniDocBench rerun and Real5 leaderboard have separate observations. Private KIE results are excluded.",
     "reported_results": [
       {
         "benchmark": "OmniDocBench1.6",
@@ -5095,7 +5095,7 @@
   },
   {
     "id": "ocria-1",
-    "name": "OCRia-1 (4B)",
+    "name": "OCRia-1 (4B) · hosted report",
     "organization": "LlamaIndex",
     "access": "closed",
     "topics": [
@@ -5107,7 +5107,7 @@
     "source_id": "ocria-report-202610",
     "ranking_identity": "ocria-1",
     "configuration": "Reported OCRia-1 checkpoint. Report protocols are separate from the OpenDocRouter five-category recipe.",
-    "evidence_note": "Hosted availability verified through the versioned OpenDocRouter listing and LlamaParse announcement. Public downloadable weights were not established. H100 speed is hypothetical, not hosted API throughput.",
+    "evidence_note": "Hosted availability verified through the versioned OpenDocRouter listing and LlamaParse announcement. Downloadable weights released November 23 have a separate entry. The H100 scenario is hypothetical.",
     "price_context": {
       "label": "Router ≈$13.04†",
       "amount_per_1000_pages": 13.04,
@@ -5146,5 +5146,334 @@
     "source_id": "datalab-open-omniparse-20261023",
     "configuration": "October 23 blog row 71.4. Serving section says v1.1 auto + math on CPU, while the post warns that the dataset card Indra version differs. Exact identity unresolved.",
     "evidence_note": "Reused repository result, not a new Datalab rerun; kept context-only rather than silently mapped to the canonical Indra 1.1 entry."
+  },
+  {
+    "id": "ki-ocr-1-3b",
+    "name": "Ki-OCR (1.3B)",
+    "organization": "NJUNLP",
+    "access": "open",
+    "topics": [
+      "ocr"
+    ],
+    "release_date": "2026-12-02",
+    "release_provenance": "verified",
+    "release_source_id": "ki-ocr-13-card",
+    "source_id": "ki-ocr-13-card",
+    "configuration": "Formula-focused distillation from MiniCPM-OCR 1.0 into OXR-1.0. Public submission dated December 2. The October 1.2B TeleOCR method also called Ki-OCR has separate results.",
+    "hub_id": "AndyLiuys/Ki-OCR",
+    "license": "OXR License",
+    "model_revision": "0e34ea751af6afa40dfa61b15c6e26f4bd23a2c1"
+  },
+  {
+    "id": "sangfor-ocr",
+    "name": "Sangfor-OCR",
+    "organization": "Sangfor",
+    "access": "open",
+    "topics": [
+      "ocr"
+    ],
+    "release_date": "2026-10-26",
+    "release_provenance": "verified",
+    "release_source_id": "sangfor-release",
+    "source_id": "sangfor-release",
+    "configuration": "1.2B MinerU2.5-Pro-2605 derivative with rule-based corrections and selective second reads. Matching timeouts affect the reported score.",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "youtu-parsing-omni",
+    "name": "Youtu-Parsing-Omni",
+    "organization": "Tencent",
+    "access": "open",
+    "topics": [
+      "ocr"
+    ],
+    "release_date": "2026-10-09",
+    "release_provenance": "verified",
+    "release_source_id": "youtu-omni-card",
+    "source_id": "youtu-omni-card",
+    "configuration": "5B multimodal parser, document-image evaluation. Separate from the earlier Youtu-Parsing model.",
+    "hub_id": "tencent/Youtu-Parsing-Omni",
+    "license": "Youtu-Parsing"
+  },
+  {
+    "id": "minicpm-ocr-1-0",
+    "name": "MiniCPM-OCR 1.0",
+    "organization": "OpenBMB",
+    "access": "open",
+    "topics": [
+      "ocr"
+    ],
+    "release_date": "2026-10-27",
+    "release_provenance": "verified",
+    "release_source_id": "minicpm-ocr-release",
+    "source_id": "minicpm-ocr-release",
+    "configuration": "1.3B recognition model and external layout stage. The SDK switched its default to PP-DocLayoutV4 on December 7. Earlier runs retain their original configurations.",
+    "hub_id": "openbmb/MiniCPM-OCR-1.0",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "ocria-1-open",
+    "name": "OCRia-1 (4B) · open weights",
+    "organization": "LlamaIndex",
+    "access": "open",
+    "topics": [
+      "ocr"
+    ],
+    "release_date": "2026-11-23",
+    "release_provenance": "verified",
+    "release_source_id": "ocria-1-weights",
+    "source_id": "ocria-1-weights",
+    "configuration": "Downloadable model and grounding pipeline. The OCRia-1 license restricts commercial use. The October hosted report and OpenDocRouter recipe remain separate.",
+    "hub_id": "llamaindex/OCRia-1",
+    "license": "OCRia-1 Model and Code License",
+    "ranking_identity": "ocria-1"
+  },
+  {
+    "id": "ocria-1-5-4b-agentic",
+    "name": "OCRia-1.5-4B · LlamaParse Agentic",
+    "organization": "LlamaIndex",
+    "access": "closed",
+    "topics": [
+      "ocr"
+    ],
+    "release_date": "2026-11-18",
+    "release_provenance": "verified",
+    "release_source_id": "ocria-1-5-release",
+    "source_id": "ocria-1-5-release",
+    "configuration": "LlamaParse Agentic tier powered by OCRia-1.5-4B. Reported results cover the hosted pipeline."
+  },
+  {
+    "id": "ocria-1-5-2b-cost-effective",
+    "name": "OCRia-1.5-2B · LlamaParse Cost Effective",
+    "organization": "LlamaIndex",
+    "access": "closed",
+    "topics": [
+      "ocr"
+    ],
+    "release_date": "2026-11-18",
+    "release_provenance": "verified",
+    "release_source_id": "ocria-1-5-release",
+    "source_id": "ocria-1-5-release",
+    "configuration": "LlamaParse Cost Effective tier powered by OCRia-1.5-2B. Reported results cover the hosted pipeline."
+  },
+  {
+    "id": "ocria-nano-1",
+    "name": "OCRia-nano-1 · LiteParse",
+    "organization": "LlamaIndex",
+    "access": "open",
+    "topics": [
+      "ocr"
+    ],
+    "release_date": "2026-11-23",
+    "release_provenance": "verified",
+    "release_source_id": "ocria-nano-1-release",
+    "source_id": "ocria-nano-1-release",
+    "configuration": "8.1M CPU pipeline with OCR, layout and table recognition. LiteParse can use embedded PDF text. Commercial use is subject to the OCRia-nano license.",
+    "license": "OCRia-nano Model License",
+    "lineage": "ocria-nano"
+  },
+  {
+    "id": "ocria-nano-1-5",
+    "name": "OCRia-nano-1.5 · LiteParse",
+    "organization": "LlamaIndex",
+    "access": "open",
+    "topics": [
+      "ocr"
+    ],
+    "release_date": "2026-12-10",
+    "release_provenance": "verified",
+    "release_source_id": "ocria-nano-15-release",
+    "source_id": "ocria-nano-15-release",
+    "configuration": "32M CPU pipeline with OCR, layout and table recognition. LiteParse can use embedded PDF text. Commercial use is subject to the OCRia-nano license.",
+    "license": "OCRia-nano Model License",
+    "lineage": "ocria-nano"
+  },
+  {
+    "id": "granite-docling-v2-2b",
+    "name": "Granite Docling V2 2B",
+    "organization": "IBM",
+    "access": "open",
+    "topics": [
+      "ocr"
+    ],
+    "release_date": "2026-11-30",
+    "release_provenance": "verified",
+    "release_source_id": "granite-docling-v2-2b-card",
+    "source_id": "granite-docling-v2-2b-card",
+    "configuration": "DocLang output. The ParseBench-2 result comes from its published pipeline. IBM’s converted Explorer scores use different ground truth.",
+    "hub_id": "ibm-granite/granite-docling-v2-2b",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "granite-docling-v2-500m",
+    "name": "Granite Docling V2 500M",
+    "organization": "IBM",
+    "access": "open",
+    "topics": [
+      "ocr"
+    ],
+    "release_date": "2026-11-30",
+    "release_provenance": "verified",
+    "release_source_id": "granite-docling-v2-500m-card",
+    "source_id": "granite-docling-v2-500m-card",
+    "configuration": "DocLang output. The ParseBench-2 result comes from its published pipeline. IBM’s converted Explorer scores use different ground truth.",
+    "hub_id": "ibm-granite/granite-docling-v2-500m",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "kdl-frontier-parser-nano-v2",
+    "name": "KDL Frontier Parser nano v2",
+    "organization": "KoreaDeep / KDLAI",
+    "access": "open",
+    "topics": [
+      "ocr"
+    ],
+    "release_date": "2026-10-28",
+    "release_provenance": "verified",
+    "release_source_id": "kdl-nano-v2-weights",
+    "source_id": "kdl-nano-v2-weights",
+    "configuration": "Second-generation open checkpoint. The previous KDL nano and CloudRaker derivatives have distinct results.",
+    "license": "AGPL-3.0",
+    "hub_id": "KDLAI/KDL-Frontier-Parser-nano-v2"
+  },
+  {
+    "id": "rakedoc-nano-2",
+    "name": "Rakedoc Nano 2",
+    "organization": "CloudRaker",
+    "access": "open",
+    "topics": [
+      "ocr"
+    ],
+    "release_date": "2026-11-06",
+    "release_provenance": "verified",
+    "release_source_id": "rakedoc-nano-2-card",
+    "source_id": "rakedoc-nano-2-card",
+    "configuration": "1.2B fine-tune of KDL Frontier Parser nano v2. Published scores depend on the ParseBench-2 dataset revision.",
+    "hub_id": "cloudraker/rakedoc-nano-2",
+    "license": "AGPL-3.0"
+  },
+  {
+    "id": "chandra-2-6-accurate",
+    "name": "Chandra 2.6 · accurate API",
+    "organization": "Datalab",
+    "access": "closed",
+    "topics": [
+      "ocr"
+    ],
+    "release_date": "2026-10-27",
+    "release_provenance": "verified",
+    "release_source_id": "chandra26-release",
+    "source_id": "chandra26-release",
+    "configuration": "Datalab accurate service at the Chandra 2.6 release. Separate from the downloadable Chandra 2 checkpoint.",
+    "ranking_identity": "chandra-2-6-api",
+    "lineage": "chandra-api-accurate"
+  },
+  {
+    "id": "chandra-2-6-balanced",
+    "name": "Chandra 2.6 · balanced API",
+    "organization": "Datalab",
+    "access": "closed",
+    "topics": [
+      "ocr"
+    ],
+    "release_date": "2026-10-27",
+    "release_provenance": "verified",
+    "release_source_id": "chandra26-release",
+    "source_id": "chandra26-release",
+    "configuration": "Datalab balanced service at the Chandra 2.6 release. Separate from the downloadable Chandra 2 checkpoint.",
+    "ranking_identity": "chandra-2-6-api",
+    "lineage": "chandra-api-balanced"
+  },
+  {
+    "id": "chandra-2-7-accurate",
+    "name": "Chandra 2.7 · accurate API",
+    "organization": "Datalab",
+    "access": "closed",
+    "topics": [
+      "ocr"
+    ],
+    "release_date": "2026-11-12",
+    "release_provenance": "verified",
+    "release_source_id": "chandra27-release",
+    "source_id": "chandra27-release",
+    "configuration": "Datalab accurate service at the Chandra 2.7 release. Separate from the downloadable Chandra 2 checkpoint.",
+    "ranking_identity": "chandra-2-7-api",
+    "lineage": "chandra-api-accurate"
+  },
+  {
+    "id": "chandra-2-7-balanced",
+    "name": "Chandra 2.7 · balanced API",
+    "organization": "Datalab",
+    "access": "closed",
+    "topics": [
+      "ocr"
+    ],
+    "release_date": "2026-11-12",
+    "release_provenance": "verified",
+    "release_source_id": "chandra27-release",
+    "source_id": "chandra27-release",
+    "configuration": "Datalab balanced service at the Chandra 2.7 release. Separate from the downloadable Chandra 2 checkpoint.",
+    "ranking_identity": "chandra-2-7-api",
+    "lineage": "chandra-api-balanced"
+  },
+  {
+    "id": "surya-ocr-2-5",
+    "name": "Surya OCR 2.5",
+    "organization": "Datalab",
+    "access": "open",
+    "topics": [
+      "ocr"
+    ],
+    "release_date": "2026-10-29",
+    "release_provenance": "verified",
+    "release_source_id": "surya-ocr-2-5-release",
+    "source_id": "surya-ocr-2-5-release",
+    "configuration": "689M open checkpoint, 192 DPI. Commercial license conditions apply.",
+    "hub_id": "datalab-to/surya-ocr-2.5",
+    "license": "Datalab OpenRAIL-M"
+  },
+  {
+    "id": "surya-2-6-fast",
+    "name": "Surya 2.6 · fast API",
+    "organization": "Datalab",
+    "access": "closed",
+    "topics": [
+      "ocr"
+    ],
+    "release_date": "2026-11-11",
+    "release_provenance": "verified",
+    "release_source_id": "surya-2-6-fast-release",
+    "source_id": "surya-2-6-fast-release",
+    "configuration": "Datalab fast mode from November 11. Lumen Parse Flash subsequently replaced it."
+  },
+  {
+    "id": "indra-ocr-1-2",
+    "name": "Indra OCR 1.2",
+    "organization": "Datalab",
+    "access": "open",
+    "topics": [
+      "ocr"
+    ],
+    "release_date": "2026-11-24",
+    "release_provenance": "verified",
+    "release_source_id": "indra-ocr-1-2-release",
+    "source_id": "indra-ocr-1-2-release",
+    "configuration": "Local CPU pipeline with tables, embedded text support and math enabled by default. Commercial license conditions apply.",
+    "hub_id": "datalab-to/indra-ocr",
+    "license": "Datalab OpenRAIL-M"
+  },
+  {
+    "id": "lumen-parse-flash",
+    "name": "Lumen Parse Flash",
+    "organization": "Datalab",
+    "access": "closed",
+    "topics": [
+      "ocr"
+    ],
+    "release_date": "2026-12-03",
+    "release_provenance": "verified",
+    "release_source_id": "lumen-parse-flash-release",
+    "source_id": "lumen-parse-flash-release",
+    "configuration": "Datalab fast API. Reported worker processing times exclude upload and queue time."
   }
 ]

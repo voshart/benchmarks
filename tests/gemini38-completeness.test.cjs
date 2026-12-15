@@ -21,7 +21,12 @@ test('Gemini3.8 exact protocols and tariff retain their cells under configured c
   assert.equal(row.rankStatus, 'provisional');
   assert.deepEqual(
     row.rankContributions.map((c) => c.benchmark),
-    ['omniparse-datalab-overall-20261023', 'parsebench-published-9af4102']
+    [
+      'omniparse-datalab-overall-20261023',
+      'omniparse-chandra27',
+      'parsebench-2-20261210',
+      'parsebench-published-9af4102'
+    ]
   );
   const other = OCR.cellObservation(
     row,
@@ -29,8 +34,9 @@ test('Gemini3.8 exact protocols and tariff retain their cells under configured c
     data,
     result.columns
   );
-  assert.equal(other.test.id, 'parsebench-published-9af4102');
-  assert.equal(other.observation.value, 70.7);
+  assert.equal(other.test.id, 'parsebench-2-20261210');
+  assert.equal(other.observation.value, 77.3);
+  assert.match(other.observation.configuration, /thinking_low/);
   const d = OCR.deployment(
     data,
     data.models.find((m) => m.id === row.id)

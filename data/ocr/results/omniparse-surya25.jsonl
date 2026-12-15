@@ -1,0 +1,2 @@
+{"model":"surya-ocr-2-5","source_id":"surya-ocr-2-5-release","evidence":"author_reported","measurement_operator":"Datalab","verified_on":"2026-12-15","metrics":{"overall":85.9,"text":83.8,"tables":78.3,"layout":95.7}}
+{"model":"surya-ocr-2","source_id":"surya-ocr-2-5-release","evidence":"author_reported","measurement_operator":"Datalab","verified_on":"2026-12-15","metrics":{"overall":83.3,"text":81.0,"tables":74.3,"layout":94.5}}

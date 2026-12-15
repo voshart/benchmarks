@@ -1,0 +1,1 @@
+{"model":"indra-ocr-1-2","source_id":"indra-ocr-1-2-release","evidence":"author_reported","measurement_operator":"Datalab","verified_on":"2026-12-15","metrics":{"overall":78.9,"text":68.0,"tables":75.9,"layout":92.7},"configuration":"Indra OCR 1.2 with default settings."}

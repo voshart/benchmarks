@@ -1,0 +1,2 @@
+{"model":"indra-ocr-1-2","source_id":"indra-ocr-1-2-release","evidence":"author_reported","measurement_operator":"Datalab","verified_on":"2026-12-15","metrics":{"overall":78.8,"text":68.0,"tables":75.7,"layout":92.6},"comparable":false,"dataset_scope":"All 2,937 pages."}
+{"model":"pp-structurev3","source_id":"indra-ocr-1-2-release","evidence":"vendor_comparison","measurement_operator":"Datalab","verified_on":"2026-12-15","metrics":{"overall":58.4,"text":55.6,"tables":47.8,"layout":71.7},"comparable":false,"dataset_scope":"Excludes 19 stalled pages."}

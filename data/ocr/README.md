@@ -43,6 +43,14 @@ Definitions require `id`, `short`, `label`, `source`, `family`, `primary_metric`
 
 `config.views` maps each specialized view to an explicit `tests` list, or `primary: false` for secondary protocols. Optional `filter: "scored"` requires a matching score; `"author_reported"` requires author evidence. Omitted filters use the normal coverage minimum. `column_family_order` controls display only. `other_column` defines the non-sortable catch-all column with `catch_all: true`. Neither display membership nor filters changes reference cohorts.
 
+### December 2026 protocol additions
+
+The [ParseBench-2 snapshot](https://github.com/run-llama/ParseBench/blob/8e359277adf6afd2a856aa9aba0372df1fcffa40/leaderboard-v2.csv) uses the December 10 rescore of published outputs against dataset v2.12. The Structure view shows its six-part overall. The pinned CSV fixture covers the verified rows mapped to exact catalog entries. Preserve the pipeline, effort setting, result revision and inference dates where available. LlamaIndex provides both the scorer and several entries. A common rescore establishes the scoring protocol only. Inference operators, hardware and pipelines vary.
+
+The new panel takes priority over earlier ParseBench reports for pairs that share it. Earlier panels can still supply comparisons for other pairs. Keep v2.08 and v2.11 reports as context. Their ground truth differs. Likewise the Production view keeps Datalab release comparisons and the LiteParse comparison in distinct OmniParseBench panels. The older CPU study uses its own scorer. A model needs a shared panel with another identity for a comparison.
+
+Use the standard US rate for Datalab and record the optional training-data discount separately. LlamaParse uses paid credits beyond the free allowance. Record hosted request latency directly. CPU worker counts and GPU concurrency apply only to the stated workloads.
+
 ## Ranking policy v4
 
 The default view shows all current registered models, ordered by a best-effort Bradley–Terry rating.

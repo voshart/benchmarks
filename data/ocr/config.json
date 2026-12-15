@@ -1,7 +1,7 @@
 {
   "title": "OCR evidence benchmark",
   "description": "Cross-benchmark scores, historical cohorts and documented prices.",
-  "snapshot_date": "2026-12-14",
+  "snapshot_date": "2026-12-15",
   "release_start": "2025-10-13",
   "default_families": 0,
   "min_core_for_rank": 3,
@@ -31,7 +31,8 @@
       "tests": [
         "omnidoc-v16",
         "puredoc",
-        "docparsing"
+        "docparsing",
+        "parsebench-2-20261210"
       ],
       "filter": "scored"
     },
@@ -40,7 +41,8 @@
         "wild",
         "real5",
         "drdoc",
-        "wild-v15-baidu"
+        "wild-v15-baidu",
+        "wild-openbmb-rotated"
       ],
       "filter": "scored"
     },
@@ -57,7 +59,13 @@
     "production": {
       "tests": [
         "ndi",
-        "idp"
+        "idp",
+        "omniparse-chandra27",
+        "omniparse-lumen-flash",
+        "omniparse-indra12",
+        "omniparse-surya26",
+        "omniparse-nano-11011",
+        "omniparse-surya25"
       ],
       "filter": "scored"
     },
@@ -107,7 +115,16 @@
         "mpdoc-baidu-202610",
         "marathondoc-baidu-202610",
         "mdp-baidu-2810",
-        "wild-v15-baidu"
+        "wild-v15-baidu",
+        "parsebench-2-20261210",
+        "parsebench-2-v211",
+        "omniparse-nano-11011",
+        "parsebench-2-v208-rakedoc",
+        "omniparse-chandra27",
+        "omniparse-lumen-flash",
+        "omniparse-surya25",
+        "omniparse-surya26",
+        "omniparse-indra12"
       ],
       "filter": "author_reported"
     },

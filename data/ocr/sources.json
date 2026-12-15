@@ -1767,13 +1767,14 @@
     "note": "The December 3 release includes the 0.9B recognition model. PP-DocLayoutV4 is a separate layout stage. The card revision documents availability and does not identify the exact weights used in each evaluation."
   },
   "paddle18-omnidoc-20261207": {
-    "title": "OmniDocBench v1.6 full · December 7 addition",
+    "title": "OmniDocBench v1.6 full · December 7 snapshot",
     "url": "https://github.com/opendatalab/OmniDocBench/blob/ae0617a6d15daadc7f80ccb26dfee7f25503bca3/README.md#end-to-end-evaluation",
     "kind": "official",
     "verified_on": "2026-12-15",
     "publication_operator": "OpenDataLab",
-    "measurement_operator": "Submitter run details unverified",
-    "note": "The official table lists 97.43. The publisher does not establish independent execution of the submitted result."
+    "measurement_operator": "OmniDocBench maintainers",
+    "note": "The maintainers document reruns and rescores in each submission thread. The H200 run for PaddleOCR-VL-1.8 rounds to 97.43.",
+    "context_url": "https://github.com/opendatalab/OmniDocBench/issues/283#issuecomment-7470272920"
   },
   "paddle18-paper-v1": {
     "title": "PaddleOCR-VL-1.8 technical report · December 2, 2026",
@@ -1790,8 +1791,8 @@
     "kind": "official",
     "verified_on": "2026-12-15",
     "publication_operator": "Baidu / PaddlePaddle",
-    "measurement_operator": "Baidu / PaddlePaddle",
-    "note": "PaddlePaddle maintains Real5 and developed this model. The leaderboard and paper report the same five subset scores."
+    "measurement_operator": "See individual observations",
+    "note": "PaddlePaddle maintains Real5 and developed PaddleOCR. The leaderboard does not identify every run operator."
   },
   "mdp-splits": {
     "title": "MDPBench · published split sizes",
@@ -1800,5 +1801,199 @@
     "verified_on": "2026-12-15",
     "context_url": "https://huggingface.co/datasets/Delores-Lin/MDPBench/tree/252df132fe1b418dbd5830515ef4b5a06fa7164f/MDPBench_img_public",
     "note": "The benchmark authors specify 2,720 public and 680 private images. The public image directory contains 2,720 files."
+  },
+  "ki-ocr-13-card": {
+    "title": "Ki-OCR · 1.3B model card",
+    "url": "https://huggingface.co/AndyLiuys/Ki-OCR/blob/0e34ea751af6afa40dfa61b15c6e26f4bd23a2c1/README.md",
+    "kind": "author_reported",
+    "verified_on": "2026-12-15",
+    "publication_operator": "NJUNLP",
+    "context_url": "https://github.com/opendatalab/OmniDocBench/issues/281",
+    "note": "Weights uploaded November 15. The December 2 public submission links the OXR-derived model. Issue 263 describes an earlier 1.2B TeleOCR pipeline."
+  },
+  "sangfor-release": {
+    "title": "Sangfor-OCR · model release and inference code",
+    "url": "https://github.com/sg56442/Sangfor-OCR/blob/37aa9992dbe5a61fe454f622fbcf00f9693ea922/README.md",
+    "kind": "author_reported",
+    "verified_on": "2026-12-15",
+    "publication_operator": "Sangfor",
+    "context_url": "https://github.com/opendatalab/OmniDocBench/issues/267",
+    "weights_url": "https://www.modelscope.cn/models/zzxxhh0908/Sangfor-OCR",
+    "note": "October 26 submission links the released checkpoint. Later pipeline revisions support arbitrary pages and add fallbacks."
+  },
+  "youtu-omni-card": {
+    "title": "Youtu-Parsing-Omni · October weights and evaluation",
+    "url": "https://huggingface.co/tencent/Youtu-Parsing-Omni/blob/77d243bfd75c3e79b9e322f0668654ca22b8b187/README.md",
+    "kind": "author_reported",
+    "verified_on": "2026-12-15",
+    "publication_operator": "Tencent",
+    "context_url": "https://huggingface.co/tencent/Youtu-Parsing-Omni/commit/01f7e3e4916898c30bf9593735a9b3bd328492fa"
+  },
+  "minicpm-ocr-release": {
+    "title": "MiniCPM-OCR 1.0 · October 27 launch",
+    "url": "https://github.com/OpenBMB/MiniCPM-OCR/blob/f8f866102ccfc8b8f8bd5e38549a92624e0cd0dd/README.md",
+    "kind": "author_reported",
+    "verified_on": "2026-12-15",
+    "publication_operator": "OpenBMB",
+    "context_url": "https://huggingface.co/openbmb/MiniCPM-OCR-1.0"
+  },
+  "minicpm-ocr-eval": {
+    "title": "MiniCPM-OCR 1.0 · author evaluation",
+    "url": "https://github.com/OpenBMB/MiniCPM-OCR/blob/f8f866102ccfc8b8f8bd5e38549a92624e0cd0dd/assets/minicpm-ocr/ocr-benchmarks.png",
+    "kind": "author_reported",
+    "verified_on": "2026-12-15",
+    "publication_operator": "OpenBMB",
+    "context_url": "https://github.com/OpenBMB/MiniCPM-OCR/blob/f8f866102ccfc8b8f8bd5e38549a92624e0cd0dd/docs/benchmark_reproduction_zh.md",
+    "note": "Eight-category olmOCR includes headers and footers. Wild uses rotation correction."
+  },
+  "minicpm-ocr-speed": {
+    "title": "MiniCPM-OCR 1.0 · concurrency sweep",
+    "url": "https://github.com/OpenBMB/MiniCPM-OCR/blob/f8f866102ccfc8b8f8bd5e38549a92624e0cd0dd/docs/minicpm_ocr_1dot0_en.md",
+    "kind": "author_reported",
+    "verified_on": "2026-12-15",
+    "publication_operator": "OpenBMB"
+  },
+  "ocria-1-weights": {
+    "title": "OCRia-1 · downloadable weights and license",
+    "url": "https://huggingface.co/llamaindex/OCRia-1/blob/489f5fa8f63858545368b9aff44256bbea6e46bc/README.md",
+    "kind": "author_reported",
+    "verified_on": "2026-12-15",
+    "publication_operator": "LlamaIndex",
+    "context_url": "https://huggingface.co/llamaindex/OCRia-1/commit/2b133ff86040704cec5dce1b3c99eec5c7268217"
+  },
+  "ocria-1-5-release": {
+    "title": "OCRia-1.5 · LlamaParse tier announcement",
+    "url": "https://www.llamaindex.ai/blog/introducing-ocria-1-5",
+    "kind": "author_reported",
+    "verified_on": "2026-12-15",
+    "publication_operator": "LlamaIndex"
+  },
+  "ocria-nano-1-release": {
+    "title": "OCRia-nano-1 · LiteParse launch",
+    "url": "https://www.llamaindex.ai/blog/introducing-ocria-nano-1",
+    "kind": "author_reported",
+    "verified_on": "2026-12-15",
+    "publication_operator": "LlamaIndex"
+  },
+  "ocria-nano-15-release": {
+    "title": "OCRia-nano-1.5 · LiteParse launch",
+    "url": "https://www.llamaindex.ai/blog/introducing-ocria-nano-1-5",
+    "kind": "author_reported",
+    "verified_on": "2026-12-15",
+    "publication_operator": "LlamaIndex"
+  },
+  "ocria-nano-15-card": {
+    "title": "LiteParse + OCRia-nano-1.5 · CPU benchmarks",
+    "url": "https://huggingface.co/llamaindex/OCRia-nano/blob/acdb19905831e1ab757e9c52d2c41acdf93ad9e7/README.md",
+    "kind": "author_reported",
+    "verified_on": "2026-12-15",
+    "publication_operator": "LlamaIndex",
+    "note": "The original version runs inside LiteParse 2.22. ParseBench-2 uses dataset v2.11. GPU references on OmniParseBench and olmOCR ran on L4s."
+  },
+  "granite-docling-v2-2b-card": {
+    "title": "Granite Docling V2 2B · weights and speed",
+    "url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b/blob/1188de9c73d1944d15bbd03ea8691fffe9d1ac09/README.md",
+    "kind": "author_reported",
+    "verified_on": "2026-12-15",
+    "publication_operator": "IBM",
+    "context_url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b/commit/7005d598d8dda6444a83caef35596fe12f1c218e",
+    "note": "November 30 model commit. IBM’s Explorer uses revised DocLang ground truth and a separate scorer."
+  },
+  "granite-docling-v2-500m-card": {
+    "title": "Granite Docling V2 500M · weights and speed",
+    "url": "https://huggingface.co/ibm-granite/granite-docling-v2-500m/blob/5c755096c2bda47ca448794fb842f758dd959a58/README.md",
+    "kind": "author_reported",
+    "verified_on": "2026-12-15",
+    "publication_operator": "IBM",
+    "context_url": "https://huggingface.co/ibm-granite/granite-docling-v2-500m/commit/130855df2be304d263395fdacb08b0b7db3a27a9",
+    "note": "November 30 model commit. IBM’s Explorer uses revised DocLang ground truth and a separate scorer."
+  },
+  "kdl-nano-v2-weights": {
+    "title": "KDL Frontier Parser nano v2 · checkpoint",
+    "url": "https://huggingface.co/KDLAI/KDL-Frontier-Parser-nano-v2/blob/5b5e0edda3c019563a2f6205ec49095288fafeb8/README.md",
+    "kind": "author_reported",
+    "verified_on": "2026-12-15",
+    "publication_operator": "KoreaDeep / KDLAI",
+    "context_url": "https://huggingface.co/KDLAI/KDL-Frontier-Parser-nano-v2/commits/main"
+  },
+  "rakedoc-nano-2-card": {
+    "title": "Rakedoc Nano 2 · ParseBench evaluations",
+    "url": "https://huggingface.co/cloudraker/rakedoc-nano-2/blob/f278b2b40a27a642086f81daf520c999b606343f/README.md",
+    "kind": "author_reported",
+    "verified_on": "2026-12-15",
+    "publication_operator": "CloudRaker",
+    "context_url": "https://huggingface.co/cloudraker/rakedoc-nano-2/commits/main"
+  },
+  "chandra26-release": {
+    "title": "Chandra 2.6 · Datalab release and benchmarks",
+    "url": "https://www.datalab.to/blog/chandra-2-6",
+    "kind": "author_reported",
+    "verified_on": "2026-12-15",
+    "publication_operator": "Datalab"
+  },
+  "chandra27-release": {
+    "title": "Chandra 2.7 · Datalab release and benchmarks",
+    "url": "https://www.datalab.to/blog/chandra-2-7",
+    "kind": "author_reported",
+    "verified_on": "2026-12-15",
+    "publication_operator": "Datalab"
+  },
+  "surya-ocr-2-5-release": {
+    "title": "Surya 2.5 · Datalab release and benchmarks",
+    "url": "https://www.datalab.to/blog/surya-2-5",
+    "kind": "author_reported",
+    "verified_on": "2026-12-15",
+    "publication_operator": "Datalab"
+  },
+  "surya-2-6-fast-release": {
+    "title": "Surya 2.6 · Datalab release and benchmarks",
+    "url": "https://www.datalab.to/blog/surya-2-6-fast-mode",
+    "kind": "author_reported",
+    "verified_on": "2026-12-15",
+    "publication_operator": "Datalab"
+  },
+  "indra-ocr-1-2-release": {
+    "title": "Indra OCR 1.2 · Datalab release and benchmarks",
+    "url": "https://www.datalab.to/blog/indra-ocr-1-2",
+    "kind": "author_reported",
+    "verified_on": "2026-12-15",
+    "publication_operator": "Datalab"
+  },
+  "lumen-parse-flash-release": {
+    "title": "Lumen Parse Flash · Datalab release and benchmarks",
+    "url": "https://www.datalab.to/blog/introducing-lumen-parse-flash",
+    "kind": "author_reported",
+    "verified_on": "2026-12-15",
+    "publication_operator": "Datalab"
+  },
+  "parsebench2-8e35927": {
+    "title": "ParseBench-2 · December 10 leaderboard",
+    "url": "https://github.com/run-llama/ParseBench/blob/8e359277adf6afd2a856aa9aba0372df1fcffa40/leaderboard-v2.csv",
+    "kind": "official",
+    "verified_on": "2026-12-15",
+    "publication_operator": "LlamaIndex",
+    "context_url": "https://github.com/run-llama/ParseBench/blob/8e359277adf6afd2a856aa9aba0372df1fcffa40/leaderboard/results-v2.yaml",
+    "dataset_url": "https://huggingface.co/datasets/llamaindex/ParseBench-2/tree/66b3830444683607d68ac247b4b0295e101dcc4c",
+    "dataset_revision": "66b3830444683607d68ac247b4b0295e101dcc4c",
+    "scorer_revision": "0725051c78b078a533d6c9c1382e70900185ec7e",
+    "note": "Verified published outputs re-scored against v2.12. LlamaIndex maintains the benchmark and develops LlamaParse and OCRia. Individual inference operators vary."
+  },
+  "llama-payg-202612": {
+    "title": "LlamaParse · pay as you go",
+    "url": "https://www.llamaindex.ai/pricing",
+    "kind": "vendor_price",
+    "verified_on": "2026-12-15",
+    "publication_operator": "LlamaIndex",
+    "context_url": "https://www.llamaindex.ai/blog/introducing-ocria-1-5",
+    "note": "Paid credits after the free allowance cost $1.25 per 1,000."
+  },
+  "datalab-202612": {
+    "title": "Datalab · Convert pricing",
+    "url": "https://www.datalab.to/pricing",
+    "kind": "vendor_price",
+    "verified_on": "2026-12-15",
+    "publication_operator": "Datalab",
+    "context_url": "https://www.datalab.to/blog/introducing-lumen-parse-flash",
+    "note": "Fast mode list rates with and without sharing documents for training."
   }
 }

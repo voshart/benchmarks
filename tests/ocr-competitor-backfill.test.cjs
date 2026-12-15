@@ -31,10 +31,11 @@ test('competitor panels preserve full, subset and PDF-text-assisted protocols', 
     ).evidence,
     'secondary'
   );
-  assert.equal(
-    data.models.some((m) => /surya.*2[.-]5/i.test(m.id)),
-    false
-  );
+  const surya = data.models.find((m) => m.id === 'surya-ocr-2-5');
+  assert.equal(surya.release_date, '2026-10-29');
+  assert.equal(surya.release_source_id, 'surya-ocr-2-5-release');
+  assert.equal(get(surya.id).scores.olmocr.value, 83.7);
+  assert.equal(get('surya-ocr-2').scores.olmocr.value, 83.3);
 });
 test('exact checkpoint competitor speeds never become measurements of normalized estimates', () => {
   for (const id of ['infinity-parser2-flash', 'kdl-frontier-parser-nano', 'mineru2-5-pro-2605']) {

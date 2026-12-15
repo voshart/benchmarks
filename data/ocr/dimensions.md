@@ -43,6 +43,8 @@ ParseBench table component, full olmOCR table-category tests, IDP's table compon
 MORE's table component and Wild-OmniDoc's table component. Labels retain the distinction
 between similarity metrics and rule/category pass rates.
 
+The December 10 ParseBench-2 v2.12 table component has priority for shared pairs within the ParseBench family. Its grounding, forms, charts and formatting components appear as diagnostics. Older dataset revisions stay separate.
+
 TEDS-S is a structure-only diagnostic, not another OmniDoc vote. PureDoc clean and
 digital-degradation tracks remain separate diagnostic columns; only the explicitly
 selected real-degradation track contributes to the initial table rating. No track is

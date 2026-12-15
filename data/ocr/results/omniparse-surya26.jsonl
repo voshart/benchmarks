@@ -1,0 +1,1 @@
+{"model":"surya-2-6-fast","source_id":"surya-2-6-fast-release","evidence":"author_reported","measurement_operator":"Datalab","verified_on":"2026-12-15","metrics":{"overall":91.6,"text":87.8,"tables":91.2,"layout":95.9},"configuration":"Fast API mode with Surya 2.6."}
