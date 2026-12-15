@@ -1349,6 +1349,25 @@
       "anchor_measurement_pages_per_second": 0.690952
     },
     {
+      "model": "ki-ocr-1-3b",
+      "profile": "h100-80gb-v1",
+      "status": "estimated",
+      "as_of": "2026-12-15",
+      "source_ids": [
+        "ki-ocr-13-card",
+        "oxr-1-0-author-benchmarks",
+        "ocr-plan-paddleocr-vl-1-6",
+        "ocr-speed-lighton2-1403-h100"
+      ],
+      "fit": "The authors tested the 1.3B Ki-OCR pipeline on an A100 80 GB. This scenario assumes it runs on a single H100 80 GB without offload under the common workload and concurrency limits.",
+      "basis": "Use the existing OXR-1.0 H100 planning range of 0.72–4.59 pages/s as a proxy for its 1.3B Ki-OCR derivative. The Ki-OCR authors retained the model architecture and core parsing pipeline. The parent range comes from a same-GPU OXR-to-PaddleOCR-VL-1.6 throughput ratio applied to the Paddle H100 planning range. Ki-OCR has no published end-to-end timing in the cited card. The proxy assumes similar runtime and output lengths under the reference workload. Formula-heavy pages, decoding behavior and serving changes can affect throughput.",
+      "confidence": "low",
+      "low": 0.72,
+      "high": 4.59,
+      "fit_class": "parent_pipeline_proxy",
+      "anchor_model": "oxr-1-0"
+    },
+    {
       "model": "nanonets-ocr2-3b",
       "profile": "h100-80gb-v1",
       "status": "estimated",
