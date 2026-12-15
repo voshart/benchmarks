@@ -8,6 +8,7 @@
   "unit": "percent",
   "direction": "higher",
   "primary": false,
+  "matrix_extra": true,
   "core": false,
   "aggregate_eligible": true,
   "metric_labels": {

@@ -14,6 +14,7 @@
   "column_family_order": [
     "omnidoc",
     "olmocr",
+    "parsebench",
     "mdp",
     "puredoc",
     "more",

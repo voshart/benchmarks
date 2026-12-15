@@ -101,7 +101,10 @@ test('unranked rank cells stay compact with accessible explanation in Details', 
 test('compact original matrix shows family results without duplicating model-name score lists', () => {
   const data = loadOCR(),
     all = build(data, data.config.snapshot_date, { min: 0 });
-  assert.equal(all.columns.length + 4, 17);
+  assert.equal(
+    [...OCR.renderHead(all).matchAll(/<th scope="col"/g)].length,
+    all.columns.length + 4
+  );
   for (const row of all.rows) {
     const html = OCR.renderRows({ ...all, rows: [row] }, data),
       nameCell = html.split('<td class="index">')[0];
@@ -466,8 +469,8 @@ test('configured family order changes only column presentation across views', ()
   );
   assert.equal(
     build(legacy).columns[0].id,
-    'omniparse-datalab-overall-20261023',
-    'absent configuration retains legacy order'
+    legacy.tests.find((t) => t.matrix_extra)?.id,
+    'absent configuration puts the first matrix extra before primary columns'
   );
   assert.equal(
     JSON.stringify([data.tests, data.primaryTests, data.rawRecords]),

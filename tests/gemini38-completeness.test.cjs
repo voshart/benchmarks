@@ -28,15 +28,19 @@ test('Gemini3.8 exact protocols and tariff retain their cells under configured c
       'parsebench-published-9af4102'
     ]
   );
-  const other = OCR.cellObservation(
-    row,
-    result.columns.find((t) => t.id === 'reported-other'),
-    data,
-    result.columns
+  const featured = result.columns.find((t) => t.id === 'parsebench-2-20261210');
+  const [headline, ...older] = OCR.cellObservations(row, featured, data, result.columns);
+  assert.equal(headline.test.id, featured.id);
+  assert.equal(headline.observation.value, 77.3);
+  assert.equal(headline.variant, false);
+  assert.match(headline.observation.configuration, /thinking_low/);
+  assert.ok(older.some((cell) => cell.test.id === 'parsebench-published-9af4102' && cell.variant));
+  const other = result.columns.find((t) => t.catch_all);
+  assert.ok(
+    OCR.cellObservations(row, other, data, result.columns).every(
+      (cell) => cell.test.family !== 'parsebench'
+    )
   );
-  assert.equal(other.test.id, 'parsebench-2-20261210');
-  assert.equal(other.observation.value, 77.3);
-  assert.match(other.observation.configuration, /thinking_low/);
   const d = OCR.deployment(
     data,
     data.models.find((m) => m.id === row.id)
