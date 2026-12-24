@@ -3424,5 +3424,54 @@
     "verified_on": "2026-10-22",
     "quote": "Falcon-ASR",
     "note": "Author English seven-set WER5.74% and Arabic six-set WER20.92%; evaluation differs from matched core panel. Public demo ≤60sec/20MB. Downloadable weights and commercial API tariff not verified; API is planned."
+  },
+  "open-asr-2026-10-21-fast-gpu": {
+    "title": "Open ASR English short-form revised fast-gpu-asr rows, October 21, 2026",
+    "url": "https://huggingface.co/datasets/hf-audio/open-asr-leaderboard-results/blob/648e48575f9e691b8f7e54dbdb0b7b0144d3b23e/english_short_latest.csv",
+    "kind": "official",
+    "publication_operator": "benchmark_maintainer",
+    "measurement_operator": "unspecified",
+    "revision": "648e48575f9e691b8f7e54dbdb0b7b0144d3b23e",
+    "snapshot": "data/stt/evidence/open-asr-2026-10-21.csv",
+    "verified_on": "2026-10-22",
+    "selection_priority": -1,
+    "quote": "nvidia/parakeet-tdt-0.6b-v2 (fast-gpu-asr)",
+    "note": "Later revision of the same named runtime and decoder rows from the same maintainer. Only matching named WER columns are imported; earlier observations remain available. The upstream aggregate uses a changing dataset mix. RTFx is retained in the CSV because per-row hardware, batch size and timing boundaries are unspecified."
+  },
+  "handy-cohere-transcribe-2-0": {
+    "title": "transcribe.cpp Cohere Transcribe 2 Q8_0 catalog",
+    "url": "https://github.com/handy-computer/transcribe.cpp/blob/fcdf11ce393741db1bf7a84c9d3b6d74c6684866/catalog/cohere-transcribe-2.0.json",
+    "kind": "community",
+    "publication_operator": "runtime_benchmark_maintainer",
+    "measurement_operator": "unspecified",
+    "verified_on": "2026-12-24",
+    "quote": "cohere-transcribe-2.0-Q8_0.gguf",
+    "note": "Published Q8_0 runtime results. Accuracy uses CUDA batch 8, an English language hint and no timestamps. Original per-cell engine, uncertainty and counts are retained. Separate fixed-clip speed runs preserve their own hardware and timing boundaries.",
+    "revision": "fcdf11ce393741db1bf7a84c9d3b6d74c6684866",
+    "snapshot": "data/stt/evidence/handy-q8-december-2026.json"
+  },
+  "handy-cohere-transcribe-2-0-nano": {
+    "title": "transcribe.cpp Cohere Transcribe 2 Nano Q8_0 catalog",
+    "url": "https://github.com/handy-computer/transcribe.cpp/blob/fcdf11ce393741db1bf7a84c9d3b6d74c6684866/catalog/cohere-transcribe-2.0-nano.json",
+    "kind": "community",
+    "publication_operator": "runtime_benchmark_maintainer",
+    "measurement_operator": "unspecified",
+    "verified_on": "2026-12-24",
+    "quote": "cohere-transcribe-2.0-nano-Q8_0.gguf",
+    "note": "Published Q8_0 runtime results. Accuracy uses CUDA batch 8, an English language hint and no timestamps. Original per-cell engine, uncertainty and counts are retained. Separate fixed-clip speed runs preserve their own hardware and timing boundaries.",
+    "revision": "fcdf11ce393741db1bf7a84c9d3b6d74c6684866",
+    "snapshot": "data/stt/evidence/handy-q8-december-2026.json"
+  },
+  "handy-nemotron-labs-unified-asr-0-6b": {
+    "title": "transcribe.cpp Nemotron Labs Unified ASR Q8_0 catalog",
+    "url": "https://github.com/handy-computer/transcribe.cpp/blob/fcdf11ce393741db1bf7a84c9d3b6d74c6684866/catalog/nemotron-labs-unified-asr-0.6b.json",
+    "kind": "community",
+    "publication_operator": "runtime_benchmark_maintainer",
+    "measurement_operator": "unspecified",
+    "verified_on": "2026-12-24",
+    "quote": "nemotron-labs-unified-asr-0.6b-Q8_0.gguf",
+    "note": "Published Q8_0 runtime results. Accuracy uses CUDA batch 8, an English language hint and no timestamps. Original per-cell engine, uncertainty and counts are retained. Separate fixed-clip speed runs preserve their own hardware and timing boundaries.",
+    "revision": "fcdf11ce393741db1bf7a84c9d3b6d74c6684866",
+    "snapshot": "data/stt/evidence/handy-q8-december-2026.json"
   }
 }

@@ -224,18 +224,22 @@
   }
 
   // Keep the two quantities in separate columns; never substitute one for the other.
+  function renderSizeCell(size, data, field) {
+    const value = size?.[field];
+    if (!finite(value)) return '<td>—</td>';
+    const record = size.field_records?.[field] || size;
+    const label = value.toLocaleString('en-US', { maximumFractionDigits: 0 });
+    return `<td>${link(data.sources[record.source_id], label, record.note)}</td>`;
+  }
+
   function renderSizeCells(size, data) {
     return ['download_mb', 'parameters_million']
-      .map((field) => {
-        const value = size?.[field];
-        const record = size?.field_records?.[field] || size;
-        const label = finite(value)
-          ? value.toLocaleString('en-US', { maximumFractionDigits: 0 })
-          : '—';
-        return `<td>${finite(value) ? link(data.sources[record.source_id], label, record.note) : label}</td>`;
-      })
+      .map((field) => renderSizeCell(size, data, field))
       .join('');
   }
+
+  const hasVisibleScore = (row) =>
+    finite(row.benchmarkValue) || Object.values(row.comparisonScores).some(Rank.rankable);
 
   const number = (value) =>
     value.toLocaleString('en-US', { maximumFractionDigits: value < 1 ? 2 : 1 });
@@ -310,6 +314,21 @@
           (metric) =>
             metric.primary || options.extra || test.show_all_metrics || metric === rankMetric
         );
+    const comparisonColumns = options.compact
+      ? (data.config.comparison_tests || [])
+          .filter((id) => id !== test.id || rankMetric)
+          .map((id) => {
+            const protocol = data.accuracyTests.find((item) => item.id === id);
+            const headline = protocol.metrics.find(
+              (metric) => metric.id === protocol.summary_metric
+            );
+            return {
+              id,
+              label: headline?.short || protocol.short || protocol.label,
+              test: protocol
+            };
+          })
+      : [];
     const speedLabel = 'M4 speed ×';
     const speedNote =
       'M4 Max · Metal Q8_0 · batch 1 · two short clips, loading excluded. Ranges are observed clip spans, not confidence intervals or streaming latency.';
@@ -334,6 +353,12 @@
           size,
           rank: null,
           benchmarkValue: Rank.rankable(rankRecord) ? rankRecord.value : null,
+          comparisonScores: Object.fromEntries(
+            comparisonColumns.map(({ id, test: protocol }) => [
+              id,
+              (protocol === test ? selected : summarize(data, protocol, model.id)).summary
+            ])
+          ),
           deployment,
           price: selectPrice(data, model.id),
           priceContext: (data.pricingContexts || []).find((record) => record.model === model.id),
@@ -365,31 +390,36 @@
           (finite(row.size?.download_mb) && row.size.download_mb <= Number(options.maxDownload)))
     );
     const unscoredRows = filtered
-      .filter((row) => !finite(row.benchmarkValue))
+      .filter((row) => !(options.compact ? hasVisibleScore(row) : finite(row.benchmarkValue)))
       .sort((a, b) => a.name.localeCompare(b.name));
     const rows = filtered.filter(
       (row) =>
         options.missing ||
-        (rankMetric
-          ? Rank.rankable(row.scores[rankMetric.id])
-          : Object.values(row.scores).some(Rank.rankable))
+        (options.compact
+          ? hasVisibleScore(row)
+          : rankMetric
+            ? Rank.rankable(row.scores[rankMetric.id])
+            : Object.values(row.scores).some(Rank.rankable))
     );
     const sort = options.sort || 'score',
       sortDirection = options.sortDirection === 'desc' ? 'desc' : 'asc';
     const direction = sortDirection === 'desc' ? -1 : 1;
+    const comparisonSort = comparisonColumns.find((column) => 'benchmark-' + column.id === sort);
     const compare = (a, b) => {
       if (sort === 'name')
         return direction * a.name.localeCompare(b.name) || a.id.localeCompare(b.id);
       const value = (row) =>
-        sort === 'download'
-          ? row.size?.download_mb
-          : sort === 'params'
-            ? row.size?.parameters_million
-            : sort === 'speed'
-              ? row.deployment?.speed?.low
-              : sort === 'price'
-                ? costSortValue(row)
-                : row.benchmarkValue;
+        comparisonSort
+          ? row.comparisonScores[comparisonSort.id]?.value
+          : sort === 'download'
+            ? row.size?.download_mb
+            : sort === 'params'
+              ? row.size?.parameters_million
+              : sort === 'speed'
+                ? row.deployment?.speed?.low
+                : sort === 'price'
+                  ? costSortValue(row)
+                  : row.benchmarkValue;
       const av = value(a),
         bv = value(b);
       if (finite(av) !== finite(bv)) return finite(av) ? -1 : 1;
@@ -404,6 +434,7 @@
     return {
       test,
       columns,
+      comparisonColumns,
       rows,
       unscoredRows,
       mode: 'protocol',
@@ -436,14 +467,14 @@
       );
     if (result.compact) {
       const header = (key, label, title = '', narrow = label) =>
-        `<th scope="col" aria-sort="${result.sort === key ? (result.sortDirection === 'desc' ? 'descending' : 'ascending') : 'none'}"><button type="button" class="column-sort" data-sort-key="${key}" title="${esc(title || 'Sort by ' + label)}"><span class="header-label-wide">${esc(label)}</span><span class="header-label-narrow">${esc(narrow)}</span>${result.sort === key ? (result.sortDirection === 'desc' ? ' ↓' : ' ↑') : ' ↕'}</button></th>`;
+        `<th scope="col" aria-sort="${result.sort === key ? (result.sortDirection === 'desc' ? 'descending' : 'ascending') : 'none'}"><button type="button" class="column-sort" data-sort-key="${esc(key)}" title="${esc(title || 'Sort by ' + label)}"><span class="header-label-wide">${esc(label)}</span><span class="header-label-narrow">${esc(narrow)}</span>${result.sort === key ? (result.sortDirection === 'desc' ? ' ↓' : ' ↑') : ' ↕'}</button></th>`;
       return (
         header('rank', 'Rank', 'Quality rank; unaffected by metadata sorting') +
         header('name', 'Model') +
         header(
           'score',
           compactMetric?.unit === 'oiwer_percent' ? 'OI-WER %' : 'Error %',
-          'Lower error is better'
+          (compactMetric?.label || result.test.label) + ' · lower error is better'
         ) +
         header(
           'speed',
@@ -456,7 +487,13 @@
           '$/audio hr',
           'USD API tariffs, vendor token-cost estimates, or estimated local compute. Converted tariffs use the dated FX rate in Details; sorting uses unrounded USD. Unknown/version-unverified prices stay last. Ranges sort by the higher cost (slower clip); not a confidence bound.',
           '$/hr'
-        )
+        ) +
+        header('download', 'Download (MB)', 'Reported artifact size in decimal MB') +
+        result.comparisonColumns
+          .map(({ id, label, test }) =>
+            header('benchmark-' + id, label, test.label + ' · WER %, lower is better')
+          )
+          .join('')
       );
     }
     return (
@@ -497,9 +534,11 @@
   function renderRows(result, data, unscored = false) {
     const rankedRows = unscored
       ? result.unscoredRows
-      : result.rows.filter((row) => finite(row.benchmarkValue));
+      : result.rows.filter((row) =>
+          result.compact ? hasVisibleScore(row) : finite(row.benchmarkValue)
+        );
     if (!rankedRows.length)
-      return `<tr><td colspan="${result.columns.length + (result.compact ? 5 : 6)}">No models match these filters.</td></tr>`;
+      return `<tr><td colspan="${6 + result.columns.length + result.comparisonColumns.length}">No models match these filters.</td></tr>`;
     return rankedRows
       .map((row) => {
         const source = data.sources[row.provenance?.source_id];
@@ -529,12 +568,40 @@
             : '') +
           `<p>${esc(result.test.note)}</p><ul>${result.test.metrics
             .filter((metric) => row.scores[metric.id])
-            .map(
-              (metric) =>
-                `<li>${esc(metric.label)}: ${link(data.sources[row.scores[metric.id].source_id], row.scores[metric.id].value.toFixed(2) + '%')}</li>`
-            )
+            .map((metric) => {
+              const record = row.scores[metric.id];
+              const alternatives = (
+                data.resultsByKey[row.id + '|' + result.test.id + ':' + metric.id] || []
+              ).filter((other) => Rank.rankable(other) && other.value !== record.value);
+              const alternateText = alternatives
+                .map((other) => {
+                  const source = data.sources[other.source_id];
+                  return link(
+                    source,
+                    other.value + '% (' + (source?.title || other.source_id) + ')'
+                  );
+                })
+                .join(' · ');
+              return `<li>${esc(metric.label)}: ${link(data.sources[record.source_id], record.value.toFixed(2) + '%')}${alternateText ? ' · Other published results: ' + alternateText : ''}</li>`;
+            })
             .join('')}</ul>` +
           (source ? `<p>${link(source, source.title)}. ${esc(source.note)}</p>` : '') +
+          result.comparisonColumns
+            .filter(({ id }) => Rank.rankable(row.comparisonScores[id]))
+            .map(({ id, label, test }) => {
+              const score = row.comparisonScores[id];
+              const components = score.components
+                .map((item) =>
+                  link(
+                    data.sources[item.source_id],
+                    item.label + ': ' + item.value.toFixed(2) + '%',
+                    evidenceLabel(item) + ' · Measurement operator: ' + item.measurement_operator
+                  )
+                )
+                .join(' · ');
+              return `<p><strong>${esc(label)}: ${score.value.toFixed(2)}% WER</strong> · ${components}. ${esc(test.note)}</p>`;
+            })
+            .join('') +
           `<p><strong>Size:</strong> ${finite(row.size?.download_mb) ? row.size.download_mb.toLocaleString('en-US', { maximumFractionDigits: 0 }) + ' MB download' : 'Download not reported'} · ${finite(row.size?.parameters_million) ? row.size.parameters_million.toLocaleString('en-US', { maximumFractionDigits: 0 }) + ' M parameters' : 'Parameters not reported'}. Metadata only, never accuracy weights.</p>` +
           deploymentDetails(row, data, result) +
           ((data.throughput || []).some((record) => record.model === row.id)
@@ -600,6 +667,15 @@
           })
           .join('');
         const detailsButton = `<button type="button" class="rank-marker speech-details" popovertarget="${esc(infoId)}" title="Evidence, prices and qualifications" aria-label="Evidence and qualifications for ${esc(row.name)}" aria-describedby="${esc(infoId)}">ⓘ</button>`;
+        const comparisonCells = result.comparisonColumns
+          .map(({ id, label, test }) => {
+            const score = row.comparisonScores[id];
+            if (!Rank.rankable(score)) return '<td class="score">—</td>';
+            const value = score.value.toFixed(2);
+            const scoreLabel = `${row.name} · ${label}: ${value}% WER · evidence`;
+            return `<td class="score"><button type="button" class="speech-score-details" popovertarget="${esc(infoId)}" aria-label="${esc(scoreLabel)}" title="${esc(test.label + ' · ' + evidenceLabel({ evidence: score.publication_evidence }))}">${value}</button></td>`;
+          })
+          .join('');
         const memory = row.deployment?.memory;
         const memoryLine = memory
           ? `<small class="model-memory" title="FP16 weights-only floor, not total VRAM or RAM. Runtime requires additional memory; see Details.">FP16 weights ≈${number(memory.fp16_weights_gb)} GB + runtime</small>`
@@ -611,7 +687,9 @@
           (result.compact ? rankCell + modelCell : modelCell + rankCell) +
           `<td class="index" title="${esc(meanTitle)}">${finite(row.benchmarkValue) ? row.benchmarkValue.toFixed(2) : '—'}</td>` +
           (result.compact
-            ? renderDecisionCells(row, data, result)
+            ? renderDecisionCells(row, data, result) +
+              renderSizeCell(row.size, data, 'download_mb') +
+              comparisonCells
             : renderSizeCells(row.size, data)) +
           cells +
           (result.compact

@@ -5,6 +5,7 @@ const Speech = require('../src/assets/js/speech.js');
 const Matrix = require('../src/assets/js/speech-matrix.js');
 const data = loadSTT();
 const find = (result, id) => result.rows.find((row) => row.id === id);
+const defaultColumnCount = 5 + data.config.comparison_tests.length;
 
 test('Phonon ranks above Niagara by shared English WER without inventing an overall index', () => {
   const small = Matrix.build(data, { view: 'small' });
@@ -175,7 +176,7 @@ async function pageHarness(hash = '') {
 }
 
 test('single-selector navigation handles partial links, sortable headers and reset', async () => {
-  const { element, location, request } = await pageHarness('#small');
+  const { element, location, request, result } = await pageHarness('#small');
   assert.equal(request.url, '/stt/data.json');
   assert.equal(request.options.cache, 'no-cache');
   const select = (value) => {
@@ -205,7 +206,15 @@ test('single-selector navigation handles partial links, sortable headers and res
   element('speechSearch').value = '';
   element('speechSearch').handlers.input();
   await new Promise((resolve) => setTimeout(resolve, 120));
-  for (const key of ['rank', 'name', 'score', 'speed', 'price']) {
+  for (const key of [
+    'rank',
+    'name',
+    'score',
+    'speed',
+    'price',
+    'download',
+    'benchmark-handy-fleurs-en'
+  ]) {
     sort(key);
     assert.match(
       element('speechHead').innerHTML,
@@ -230,14 +239,23 @@ test('single-selector navigation handles partial links, sortable headers and res
   assert.equal(element('speechAccess').value, 'all');
   assert.equal(location.hash, '');
   assert.equal(Number(element('historyRange').value), Number(element('historyRange').max));
-  assert.match(element('speechStatus').textContent, /65 ranked/);
-  assert.match(element('speechUnscoredSummary').textContent, /114 configurations/);
+  assert.match(
+    element('speechStatus').textContent,
+    new RegExp('^' + result().benchmarkCount + ' ranked')
+  );
+  assert.match(
+    element('speechUnscoredSummary').textContent,
+    new RegExp('^' + result().unscoredRows.length + ' configurations')
+  );
   assert.ok(
     element('speechBody').innerHTML.indexOf('>Phonon-2</a>') <
       element('speechBody').innerHTML.indexOf('>gemma-4-E4B-it</a>')
   );
-  assert.doesNotMatch(element('speechBody').innerHTML, /GGUF Q8_0/);
-  assert.match(element('speechUnscoredList').innerHTML, /GGUF Q8_0/);
+  assert.match(element('speechBody').innerHTML, /Cohere Transcribe 2 Nano · GGUF Q8_0/);
+  assert.doesNotMatch(
+    element('speechUnscoredList').innerHTML,
+    /Cohere Transcribe 2 Nano · GGUF Q8_0/
+  );
 });
 
 test('legacy hashes resolve to the single accuracy selector', async () => {
@@ -321,17 +339,29 @@ test('server template starts in English accuracy, including without JavaScript',
   assert.doesNotMatch(template, /id="speechMissing"/);
 });
 
-test('compact leaderboard preserves ranks and evidence with only five visible columns', () => {
+test('compact leaderboard preserves English ranks and shows separate benchmarks side by side', () => {
   const compact = Speech.build(data, { compact: true });
   const full = Speech.build(data);
   assert.deepEqual(
-    compact.rows.map((row) => [row.id, row.benchmarkRank, row.benchmarkValue]),
+    compact.rows
+      .filter((row) => row.benchmarkRank)
+      .map((row) => [row.id, row.benchmarkRank, row.benchmarkValue]),
     full.rows.map((row) => [row.id, row.benchmarkRank, row.benchmarkValue])
   );
   assert.equal(compact.columns.length, 0);
   const head = Speech.renderHead(compact),
     body = Speech.renderRows(compact, data);
-  assert.equal((head.match(/<th /g) || []).length, 5);
+  assert.equal((head.match(/<th /g) || []).length, defaultColumnCount);
+  assert.match(head, /Download \(MB\)/);
+  assert.match(head, /CORAAL/);
+  assert.match(head, /FLEURS · 5 languages/);
+  assert.match(head, /GGUF Q8 · Libri clean/);
+  const nano = find(compact, 'stt-handy-cohere-transcribe-2-0-nano-q8-0');
+  assert.equal(nano.benchmarkRank, undefined);
+  assert.equal(nano.benchmarkValue, null);
+  assert.equal(nano.comparisonScores['handy-librispeech-clean'].value, 1.59);
+  assert.equal(nano.comparisonScores['handy-fleurs-en'].value, 4.05);
+  assert.match(body, /Cohere Transcribe 2 Nano.+4\.05% WER · evidence/);
   assert.match(head, /data-sort-key="rank"/);
   assert.ok(head.indexOf('data-sort-key="rank"') < head.indexOf('data-sort-key="name"'));
   assert.match(body, /LibriSpeech test.clean/);
@@ -357,7 +387,10 @@ test('main numeric headers sort in both directions with unknowns last and fixed 
     rank: (row) => row.benchmarkRank,
     score: (row) => row.benchmarkValue,
     speed: (row) => row.deployment?.speed?.low,
-    price: (row) => Speech.costSortValue(row)
+    price: (row) => Speech.costSortValue(row),
+    download: (row) => row.size?.download_mb,
+    'benchmark-handy-librispeech-clean': (row) =>
+      row.comparisonScores['handy-librispeech-clean']?.value
   };
   for (const [sort, value] of Object.entries(valueFor))
     for (const sortDirection of ['asc', 'desc']) {
@@ -380,7 +413,7 @@ test('main numeric headers sort in both directions with unknowns last and fixed 
         previous = current;
       }
       const head = Speech.renderHead(result);
-      assert.equal((head.match(/<th /g) || []).length, 5);
+      assert.equal((head.match(/<th /g) || []).length, defaultColumnCount);
       assert.match(
         head,
         new RegExp('aria-sort="' + (sortDirection === 'asc' ? 'ascending' : 'descending') + '"')
@@ -395,7 +428,7 @@ test('main numeric headers sort in both directions with unknowns last and fixed 
     assert.deepEqual(names, ordered);
   }
   const head = Speech.renderHead(Speech.build(data, { compact: true }));
-  for (const key of ['rank', 'name', 'score', 'speed', 'price'])
+  for (const key of ['rank', 'name', 'score', 'speed', 'price', 'download'])
     assert.match(head, new RegExp('<button[^>]*type="button"[^>]*data-sort-key="' + key + '"'));
 });
 
@@ -412,7 +445,8 @@ test('compact Details rounds size labels only and preserves precise size metadat
     html,
     /popovertarget="[^"]+"[^>]*aria-label="Evidence and qualifications for [^"]+"[^>]*>ⓘ<\/button>/
   );
-  assert.doesNotMatch(Speech.renderHead(result), /Download \(MB\)|Parameters \(M\)/);
+  assert.match(Speech.renderHead(result), /Download \(MB\)/);
+  assert.doesNotMatch(Speech.renderHead(result), /Parameters \(M\)/);
   assert.equal(row.size.download_mb, 1234.56789);
   assert.equal(row.size.parameters_million, 9.8);
 });
@@ -420,7 +454,7 @@ test('compact Details rounds size labels only and preserves precise size metadat
 test('M4 speed spans distinguish exact-upstream and reviewed-lineage English proxies from measured Q8 configurations', () => {
   const english = Speech.build(data, { compact: true });
   assert.equal(english.speedLabel, 'M4 speed ×');
-  const proxies = english.rows.filter((row) => row.deployment?.speed);
+  const proxies = english.rows.filter((row) => row.benchmarkRank && row.deployment?.speed);
   for (const row of proxies) {
     const speed = row.deployment.speed;
     assert.equal(speed.proxy, true);
@@ -479,7 +513,7 @@ test('browser hourly rate changes only local scenario costs and reset restores o
   }
   assert.match(element('speechBody').innerHTML, /est\. local/);
   assert.match(element('speechBody').innerHTML, /100% utilization/);
-  assert.equal((element('speechHead').innerHTML.match(/<th /g) || []).length, 5);
+  assert.equal((element('speechHead').innerHTML.match(/<th /g) || []).length, defaultColumnCount);
   element('speechHourlyRate').value = '3';
   element('speechHourlyRate').handlers.change();
   assert.equal(

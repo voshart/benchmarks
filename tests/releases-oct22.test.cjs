@@ -28,7 +28,10 @@ test('October release audit adds bounded identities without mixing task catalogs
     'LibriSpeech clean'
   );
   assert.match(fs.readFileSync('src/stt/index.njk', 'utf8'), /test.summary_label/);
-  assert.equal(stt.config.snapshot_date, '2026-10-22');
+  assert.ok(
+    stt.config.snapshot_date >= '2026-10-22',
+    'Current speech snapshot includes the historical release audit'
+  );
   assert.ok(
     ocr.config.snapshot_date >= '2026-10-22',
     'Current OCR snapshot includes the historical release audit'

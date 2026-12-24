@@ -622,6 +622,51 @@ h2 {
 .speech-table .column-sort:hover {
   text-decoration: underline;
 }
+.speech-table .speech-score-details {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.speech-page .speech-table.speech-comparison {
+  min-width: 55rem;
+  table-layout: fixed;
+}
+.speech-page .speech-table.speech-comparison thead th:nth-child(n + 2) {
+  width: auto;
+}
+.speech-page .speech-table.speech-comparison thead th:nth-child(2) {
+  width: 14rem;
+}
+.speech-comparison .column-sort {
+  white-space: normal;
+}
+.speech-page .speech-table.speech-comparison thead th:first-child {
+  width: 2.65rem;
+  left: auto;
+  z-index: 3;
+}
+.speech-comparison thead th:nth-child(2),
+.speech-comparison tbody th {
+  position: sticky;
+  left: 0;
+  background: var(--paper);
+}
+.speech-comparison thead th:nth-child(2) {
+  z-index: 4;
+}
+.speech-comparison tbody th {
+  z-index: 1;
+}
+.speech-comparison tbody th > a {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .speech-table th[aria-sort='ascending'],
 .speech-table th[aria-sort='descending'] {
   color: var(--ink);
@@ -705,6 +750,9 @@ h2 {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+  .speech-page .speech-table.speech-comparison thead th:nth-child(2) {
+    width: 9.5rem;
   }
 }
 

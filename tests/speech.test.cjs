@@ -80,6 +80,43 @@ test('speech rows reproduce the pinned CSV per dataset without importing its cha
   }
 });
 
+test('preferred October 21 WER reproduces the revised rows and preserves October 17 evidence', () => {
+  const snapshot = (day) =>
+    csvRows(fs.readFileSync(`data/stt/evidence/open-asr-2026-10-${day}.csv`, 'utf8'));
+  const previous = new Map(snapshot(17).map((record) => [record.model, record]));
+  const latest = new Map(snapshot(21).map((record) => [record.model, record]));
+  const protocol = data.accuracyTests.find((test) => test.id === official);
+  const expectedModels = [...previous.keys()].filter(
+    (name) =>
+      name.includes('fast-gpu-asr') &&
+      protocol.metrics.some(
+        ({ source_column }) => previous.get(name)[source_column] !== latest.get(name)[source_column]
+      )
+  );
+  assert.equal(expectedModels.length, 4);
+  for (const id of [official, 'open-asr-robustness']) {
+    const panel = data.accuracyTests.find((test) => test.id === id);
+    const revised = data.rawRecords.filter(
+      (record) => record.benchmark === id && record.source_id === 'open-asr-2026-10-21-fast-gpu'
+    );
+    assert.deepEqual(revised.map((record) => record.source_model).sort(), expectedModels.sort());
+    for (const record of revised) {
+      const summary = Speech.summarize(data, panel, record.model);
+      for (const { id: metric, source_column } of panel.metrics) {
+        const before = previous.get(record.source_model)[source_column];
+        const after = latest.get(record.source_model)[source_column];
+        const observations = data.resultsByKey[`${record.model}|${id}:${metric}`];
+        assert.equal(record.metrics[metric], after ? Number(after) : null);
+        assert.equal(
+          observations.find((item) => item.source_id === 'open-asr-2026-10-17').value,
+          before ? Number(before) : null
+        );
+        if (after) assert.equal(summary.scores[metric].source_id, record.source_id);
+      }
+    }
+  }
+});
+
 test('maintainer and launch observations stay separate and never become two ranking families', () => {
   const current = Speech.build(data);
   const original = Speech.build(data, { test: launch });
@@ -313,8 +350,14 @@ test('speech UI switches its single benchmark selector and applies a download bu
     context
   );
   await new Promise((resolve) => setImmediate(resolve));
-  assert.match(element('speechStatus').textContent, /65 ranked/);
-  assert.equal((element('speechHead').innerHTML.match(/<th /g) || []).length, 5);
+  assert.match(
+    element('speechStatus').textContent,
+    new RegExp('^' + Speech.build(data).benchmarkCount + ' ranked')
+  );
+  assert.equal(
+    (element('speechHead').innerHTML.match(/<th /g) || []).length,
+    5 + data.config.comparison_tests.length
+  );
   assert.match(element('speechHead').innerHTML, /Rank/);
   assert.match(element('speechHead').innerHTML, /Error %/);
   assert.match(element('speechBody').innerHTML, /e85ed601d17ab0e008721a19fc9cba36b4ee9c9c/);
@@ -331,7 +374,8 @@ test('speech UI switches its single benchmark selector and applies a download bu
   assert.doesNotMatch(element('speechBody').innerHTML, /Canary 180M/);
   assert.match(element('speechHead').innerHTML, /M4 speed ×/);
   assert.match(element('speechHead').innerHTML, /\$\/audio hr/);
-  assert.doesNotMatch(element('speechHead').innerHTML, /Download|Parameters/);
+  assert.match(element('speechHead').innerHTML, /Download \(MB\)/);
+  assert.doesNotMatch(element('speechHead').innerHTML, /Parameters/);
 });
 
 test('speech rendering escapes model and source text', () => {

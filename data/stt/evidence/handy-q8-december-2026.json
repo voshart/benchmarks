@@ -1,0 +1,912 @@
+{
+  "revision": "fcdf11ce393741db1bf7a84c9d3b6d74c6684866",
+  "verified_on": "2026-12-24",
+  "scope": "Q8_0 downloads, English LibriSpeech test-clean and FLEURS test WER, and JFK/dots timings for three catalog configurations.",
+  "entries": [
+    {
+      "schema": "transcribe-catalog-v1",
+      "variant": "cohere-transcribe-2.0",
+      "family": "cohere_v2",
+      "display_name": "Cohere Transcribe 2",
+      "params": 2147302279,
+      "license": {
+        "spdx": "apache-2.0",
+        "display": "Apache-2.0"
+      },
+      "upstream_repo": "CohereLabs/cohere-transcribe-2.0",
+      "upstream_commit": "2562dea",
+      "published_repo": "handy-computer/cohere-transcribe-2.0-gguf",
+      "docs_page": "cohere-v2.md",
+      "languages": [
+        "en",
+        "fr",
+        "de",
+        "it",
+        "es",
+        "pt",
+        "el",
+        "nl",
+        "pl",
+        "zh",
+        "ja",
+        "ko",
+        "vi",
+        "ar"
+      ],
+      "language_tag_form": "bare-bcp47",
+      "long_form_strategy": "chunked-unbounded",
+      "max_audio_s": null,
+      "capabilities": {
+        "transcribe": {
+          "supported": true,
+          "verified": true
+        },
+        "translate": {
+          "supported": false
+        },
+        "lang_detect": {
+          "supported": true,
+          "verified": false
+        },
+        "timestamps": {
+          "supported": true,
+          "verified": true,
+          "granularities": [
+            "word"
+          ]
+        },
+        "streaming": {
+          "supported": false
+        },
+        "diarize": {
+          "supported": false
+        },
+        "batching": {
+          "supported": true,
+          "verified": true
+        }
+      },
+      "downloads": [
+        {
+          "quant": "Q8_0",
+          "filename": "cohere-transcribe-2.0-Q8_0.gguf",
+          "size_bytes": 2352361856
+        }
+      ],
+      "accuracy_benchmarks": [
+        {
+          "dataset": "librispeech",
+          "split": "test-clean",
+          "language": "en",
+          "language_hint": "en",
+          "backend": "cuda",
+          "quant": "Q8_0",
+          "metric": "wer",
+          "err_pct": 1.37,
+          "ci95": [
+            1.24,
+            1.5
+          ],
+          "n_utts": 2620,
+          "batch_size": 8,
+          "timestamps": "none",
+          "engine_sha": "4a4e08f9",
+          "publication_profile": "asr-publication-v2",
+          "measured_on": null,
+          "errors": {
+            "sub": 553,
+            "del": 113,
+            "ins": 57
+          },
+          "empty_hyp": 0,
+          "utts_over_50pct": 2
+        },
+        {
+          "dataset": "fleurs",
+          "split": "test",
+          "language": "en",
+          "language_hint": "en",
+          "backend": "cuda",
+          "quant": "Q8_0",
+          "metric": "wer",
+          "err_pct": 3.27,
+          "ci95": [
+            2.88,
+            3.67
+          ],
+          "n_utts": 647,
+          "batch_size": 8,
+          "timestamps": "none",
+          "engine_sha": "4a4e08f9",
+          "publication_profile": "asr-publication-v2",
+          "measured_on": null,
+          "errors": {
+            "sub": 273,
+            "del": 133,
+            "ins": 67
+          },
+          "empty_hyp": 0,
+          "utts_over_50pct": 0
+        }
+      ],
+      "headline_benchmark": {
+        "dataset": "librispeech",
+        "split": "test-clean",
+        "language": "en",
+        "metric": "wer",
+        "batch_size": 8,
+        "timestamps": "none"
+      },
+      "speed_benchmarks": [
+        {
+          "machine": "ryzen-4750u",
+          "backend": "cpu",
+          "quant": "Q8_0",
+          "sample": "dots",
+          "sample_duration_s": 35.332,
+          "total_ms": 7690.9,
+          "xrt_compute": 4.59,
+          "wall_ms": 7748.3,
+          "xrt_wall": 4.56,
+          "load_ms": 66.7,
+          "mel_ms": 19.7,
+          "encode_ms": 6612.4,
+          "decode_ms": 1058.8,
+          "engine_sha": "4a4e08f9",
+          "publication_profile": "asr-publication-v2",
+          "measured_on": "2026-11-29",
+          "thermal_gated": null
+        },
+        {
+          "machine": "ryzen-4750u",
+          "backend": "cpu",
+          "quant": "Q8_0",
+          "sample": "jfk",
+          "sample_duration_s": 11.0,
+          "total_ms": 1971.7,
+          "xrt_compute": 5.58,
+          "wall_ms": 1988.0,
+          "xrt_wall": 5.53,
+          "load_ms": 62.1,
+          "mel_ms": 6.3,
+          "encode_ms": 1761.2,
+          "decode_ms": 204.2,
+          "engine_sha": "4a4e08f9",
+          "publication_profile": "asr-publication-v2",
+          "measured_on": "2026-11-29",
+          "thermal_gated": null
+        },
+        {
+          "machine": "ryzen-4750u",
+          "backend": "vulkan",
+          "quant": "Q8_0",
+          "sample": "dots",
+          "sample_duration_s": 35.332,
+          "total_ms": 3859.7,
+          "xrt_compute": 9.15,
+          "wall_ms": 3885.0,
+          "xrt_wall": 9.09,
+          "load_ms": 1035.3,
+          "mel_ms": 27.4,
+          "encode_ms": 2909.0,
+          "decode_ms": 923.2,
+          "engine_sha": "4a4e08f9",
+          "publication_profile": "asr-publication-v2",
+          "measured_on": "2026-11-29",
+          "thermal_gated": null
+        },
+        {
+          "machine": "ryzen-4750u",
+          "backend": "vulkan",
+          "quant": "Q8_0",
+          "sample": "jfk",
+          "sample_duration_s": 11.0,
+          "total_ms": 1137.3,
+          "xrt_compute": 9.67,
+          "wall_ms": 1147.4,
+          "xrt_wall": 9.59,
+          "load_ms": 1018.2,
+          "mel_ms": 6.8,
+          "encode_ms": 951.3,
+          "decode_ms": 179.2,
+          "engine_sha": "4a4e08f9",
+          "publication_profile": "asr-publication-v2",
+          "measured_on": "2026-11-29",
+          "thermal_gated": null
+        }
+      ],
+      "benchmark_exceptions": [
+        {
+          "kind": "speed",
+          "match": {
+            "machine": "m4"
+          },
+          "reason": "No base Apple M4 was available at release; speed is published for the Ryzen 7 PRO 4750U."
+        },
+        {
+          "kind": "speed",
+          "match": {
+            "machine": "m4-max"
+          },
+          "reason": "No Apple M4 Max timings were taken for the release; speed is published for the Ryzen 7 PRO 4750U."
+        }
+      ]
+    },
+    {
+      "schema": "transcribe-catalog-v1",
+      "variant": "cohere-transcribe-2.0-nano",
+      "family": "cohere_v2",
+      "display_name": "Cohere Transcribe 2 Nano",
+      "params": 456018823,
+      "license": {
+        "spdx": "apache-2.0",
+        "display": "Apache-2.0"
+      },
+      "upstream_repo": "CohereLabs/cohere-transcribe-2.0-nano",
+      "upstream_commit": "f99c597",
+      "published_repo": "handy-computer/cohere-transcribe-2.0-nano-gguf",
+      "docs_page": "cohere-v2.md",
+      "languages": [
+        "en",
+        "fr",
+        "de",
+        "it",
+        "es",
+        "pt",
+        "el",
+        "nl",
+        "pl",
+        "zh",
+        "ja",
+        "ko",
+        "vi",
+        "ar"
+      ],
+      "language_tag_form": "bare-bcp47",
+      "long_form_strategy": "chunked-unbounded",
+      "max_audio_s": null,
+      "capabilities": {
+        "transcribe": {
+          "supported": true,
+          "verified": true
+        },
+        "translate": {
+          "supported": false
+        },
+        "lang_detect": {
+          "supported": true,
+          "verified": false
+        },
+        "timestamps": {
+          "supported": true,
+          "verified": true,
+          "granularities": [
+            "word"
+          ]
+        },
+        "streaming": {
+          "supported": false
+        },
+        "diarize": {
+          "supported": false
+        },
+        "batching": {
+          "supported": true,
+          "verified": true
+        }
+      },
+      "downloads": [
+        {
+          "quant": "Q8_0",
+          "filename": "cohere-transcribe-2.0-nano-Q8_0.gguf",
+          "size_bytes": 527797280
+        }
+      ],
+      "accuracy_benchmarks": [
+        {
+          "dataset": "librispeech",
+          "split": "test-clean",
+          "language": "en",
+          "language_hint": "en",
+          "backend": "cuda",
+          "quant": "Q8_0",
+          "metric": "wer",
+          "err_pct": 1.59,
+          "ci95": [
+            1.45,
+            1.74
+          ],
+          "n_utts": 2620,
+          "batch_size": 8,
+          "timestamps": "none",
+          "engine_sha": "4a4e08f9",
+          "publication_profile": "asr-publication-v2",
+          "measured_on": null,
+          "errors": {
+            "sub": 656,
+            "del": 117,
+            "ins": 69
+          },
+          "empty_hyp": 0,
+          "utts_over_50pct": 6
+        },
+        {
+          "dataset": "fleurs",
+          "split": "test",
+          "language": "en",
+          "language_hint": "en",
+          "backend": "cuda",
+          "quant": "Q8_0",
+          "metric": "wer",
+          "err_pct": 4.05,
+          "ci95": [
+            3.62,
+            4.53
+          ],
+          "n_utts": 647,
+          "batch_size": 8,
+          "timestamps": "none",
+          "engine_sha": "4a4e08f9",
+          "publication_profile": "asr-publication-v2",
+          "measured_on": null,
+          "errors": {
+            "sub": 386,
+            "del": 118,
+            "ins": 82
+          },
+          "empty_hyp": 0,
+          "utts_over_50pct": 0
+        }
+      ],
+      "headline_benchmark": {
+        "dataset": "librispeech",
+        "split": "test-clean",
+        "language": "en",
+        "metric": "wer",
+        "batch_size": 8,
+        "timestamps": "none"
+      },
+      "speed_benchmarks": [
+        {
+          "machine": "ryzen-4750u",
+          "backend": "cpu",
+          "quant": "Q8_0",
+          "sample": "dots",
+          "sample_duration_s": 35.332,
+          "total_ms": 2077.6,
+          "xrt_compute": 17.01,
+          "wall_ms": 2124.1,
+          "xrt_wall": 16.63,
+          "load_ms": 56.1,
+          "mel_ms": 19.6,
+          "encode_ms": 1497.6,
+          "decode_ms": 560.4,
+          "engine_sha": "4a4e08f9",
+          "publication_profile": "asr-publication-v2",
+          "measured_on": "2026-11-29",
+          "thermal_gated": null
+        },
+        {
+          "machine": "ryzen-4750u",
+          "backend": "cpu",
+          "quant": "Q8_0",
+          "sample": "jfk",
+          "sample_duration_s": 11.0,
+          "total_ms": 527.9,
+          "xrt_compute": 20.84,
+          "wall_ms": 543.8,
+          "xrt_wall": 20.23,
+          "load_ms": 53.3,
+          "mel_ms": 7.0,
+          "encode_ms": 412.0,
+          "decode_ms": 108.9,
+          "engine_sha": "4a4e08f9",
+          "publication_profile": "asr-publication-v2",
+          "measured_on": "2026-11-29",
+          "thermal_gated": null
+        },
+        {
+          "machine": "ryzen-4750u",
+          "backend": "vulkan",
+          "quant": "Q8_0",
+          "sample": "dots",
+          "sample_duration_s": 35.332,
+          "total_ms": 1170.8,
+          "xrt_compute": 30.18,
+          "wall_ms": 1199.8,
+          "xrt_wall": 29.45,
+          "load_ms": 248.6,
+          "mel_ms": 22.5,
+          "encode_ms": 681.6,
+          "decode_ms": 466.7,
+          "engine_sha": "4a4e08f9",
+          "publication_profile": "asr-publication-v2",
+          "measured_on": "2026-11-29",
+          "thermal_gated": null
+        },
+        {
+          "machine": "ryzen-4750u",
+          "backend": "vulkan",
+          "quant": "Q8_0",
+          "sample": "jfk",
+          "sample_duration_s": 11.0,
+          "total_ms": 338.5,
+          "xrt_compute": 32.5,
+          "wall_ms": 348.0,
+          "xrt_wall": 31.61,
+          "load_ms": 249.7,
+          "mel_ms": 6.8,
+          "encode_ms": 239.2,
+          "decode_ms": 92.5,
+          "engine_sha": "4a4e08f9",
+          "publication_profile": "asr-publication-v2",
+          "measured_on": "2026-11-29",
+          "thermal_gated": null
+        }
+      ],
+      "benchmark_exceptions": [
+        {
+          "kind": "speed",
+          "match": {
+            "machine": "m4"
+          },
+          "reason": "No base Apple M4 was available at release; speed is published for the Ryzen 7 PRO 4750U."
+        },
+        {
+          "kind": "speed",
+          "match": {
+            "machine": "m4-max"
+          },
+          "reason": "No Apple M4 Max timings were taken for the release; speed is published for the Ryzen 7 PRO 4750U."
+        }
+      ]
+    },
+    {
+      "schema": "transcribe-catalog-v1",
+      "variant": "nemotron-labs-unified-asr-0.6b",
+      "family": "parakeet",
+      "display_name": "Nemotron Labs Unified ASR",
+      "params": 626702592,
+      "license": {
+        "spdx": "other",
+        "display": "OpenMDW-1.1"
+      },
+      "upstream_repo": "nvidia/nemotron-labs-unified-asr-0.6b",
+      "upstream_commit": "023ce90",
+      "published_repo": "handy-computer/nemotron-labs-unified-asr-0.6b-gguf",
+      "docs_page": "nemotron-labs-unified-asr-0.6b.md",
+      "languages": [
+        "bg",
+        "hr",
+        "cs",
+        "da",
+        "nl",
+        "en",
+        "et",
+        "fi",
+        "fr",
+        "de",
+        "el",
+        "hu",
+        "it",
+        "lv",
+        "lt",
+        "mt",
+        "pl",
+        "pt",
+        "ro",
+        "sk",
+        "sl",
+        "es",
+        "sv",
+        "ru",
+        "uk"
+      ],
+      "language_tag_form": "bare-bcp47",
+      "long_form_strategy": "chunked-unbounded",
+      "max_audio_s": null,
+      "speed_opt_in": [
+        "m1"
+      ],
+      "benchmark_exceptions": [
+        {
+          "kind": "speed",
+          "match": {
+            "machine": "m4"
+          },
+          "reason": "No base Apple M4 was available when this model was published; speed is published for the Apple M4 Max, the Ryzen 7 PRO 4750U, and an Apple M1 as a stand-in (speed_opt_in)."
+        }
+      ],
+      "capabilities": {
+        "transcribe": {
+          "supported": true,
+          "verified": true
+        },
+        "translate": {
+          "supported": false
+        },
+        "lang_detect": {
+          "supported": true,
+          "verified": false
+        },
+        "timestamps": {
+          "supported": true,
+          "verified": true,
+          "granularities": [
+            "token"
+          ],
+          "note": "word times equal NeMo 3.1 transcribe(timestamps=True) on fleurs-fr/fleurs-es/jfk (63/63 words, 0 ms difference)"
+        },
+        "streaming": {
+          "supported": true,
+          "verified": true,
+          "note": "per-chunk parity and transcripts vs NeMo speech_to_text_streaming_infer_rnnt.py (target_lang) at 70-13-13, 70-7-7, 70-2-5, 70-1-1; language prompt applied per chunk",
+          "mode": "buffered",
+          "presets": [
+            {
+              "name": "70-1-1",
+              "left_ms": 5600,
+              "chunk_ms": 80,
+              "right_ms": 80,
+              "lookahead_ms": 160,
+              "is_default": false
+            },
+            {
+              "name": "70-1-2",
+              "left_ms": 5600,
+              "chunk_ms": 80,
+              "right_ms": 160,
+              "lookahead_ms": 240,
+              "is_default": false
+            },
+            {
+              "name": "70-1-3",
+              "left_ms": 5600,
+              "chunk_ms": 80,
+              "right_ms": 240,
+              "lookahead_ms": 320,
+              "is_default": false
+            },
+            {
+              "name": "70-2-5",
+              "left_ms": 5600,
+              "chunk_ms": 160,
+              "right_ms": 400,
+              "lookahead_ms": 560,
+              "is_default": false
+            },
+            {
+              "name": "70-7-7",
+              "left_ms": 5600,
+              "chunk_ms": 560,
+              "right_ms": 560,
+              "lookahead_ms": 1120,
+              "is_default": false
+            },
+            {
+              "name": "70-13-13",
+              "left_ms": 5600,
+              "chunk_ms": 1040,
+              "right_ms": 1040,
+              "lookahead_ms": 2080,
+              "is_default": true
+            }
+          ]
+        },
+        "diarize": {
+          "supported": false
+        },
+        "batching": {
+          "supported": true,
+          "verified": true,
+          "note": "batch 2/4/8 byte-equal to serial on CPU and Metal; CUDA batch 8 WER equals batch 1 (Modal L4)"
+        },
+        "punctuation": {
+          "supported": true,
+          "verified": true
+        }
+      },
+      "downloads": [
+        {
+          "quant": "Q8_0",
+          "filename": "nemotron-labs-unified-asr-0.6b-Q8_0.gguf",
+          "size_bytes": 740361088
+        }
+      ],
+      "accuracy_benchmarks": [
+        {
+          "dataset": "librispeech",
+          "split": "test-clean",
+          "language": "en",
+          "language_hint": "en",
+          "backend": "cuda",
+          "quant": "Q8_0",
+          "metric": "wer",
+          "err_pct": 1.69,
+          "ci95": [
+            1.56,
+            1.83
+          ],
+          "n_utts": 2620,
+          "batch_size": 8,
+          "timestamps": "none",
+          "engine_sha": "88401d9c",
+          "publication_profile": "asr-publication-v2",
+          "measured_on": null,
+          "errors": {
+            "sub": 703,
+            "del": 101,
+            "ins": 91
+          },
+          "empty_hyp": 0,
+          "utts_over_50pct": 2
+        },
+        {
+          "dataset": "fleurs",
+          "split": "test",
+          "language": "en",
+          "language_hint": "en",
+          "backend": "cuda",
+          "quant": "Q8_0",
+          "metric": "wer",
+          "err_pct": 4.74,
+          "ci95": [
+            4.33,
+            5.23
+          ],
+          "n_utts": 647,
+          "batch_size": 8,
+          "timestamps": "none",
+          "engine_sha": "88401d9c",
+          "publication_profile": "asr-publication-v2",
+          "measured_on": null,
+          "errors": {
+            "sub": 490,
+            "del": 141,
+            "ins": 56
+          },
+          "empty_hyp": 0,
+          "utts_over_50pct": 0
+        }
+      ],
+      "headline_benchmark": {
+        "dataset": "librispeech",
+        "split": "test-clean",
+        "language": "en",
+        "metric": "wer",
+        "batch_size": 8,
+        "timestamps": "none"
+      },
+      "speed_benchmarks": [
+        {
+          "machine": "ryzen-4750u",
+          "backend": "cpu",
+          "quant": "Q8_0",
+          "sample": "dots",
+          "sample_duration_s": 35.332,
+          "total_ms": 2935.6,
+          "xrt_compute": 12.04,
+          "wall_ms": 2962.6,
+          "xrt_wall": 11.93,
+          "load_ms": 368.0,
+          "mel_ms": 13.8,
+          "encode_ms": 2528.7,
+          "decode_ms": 393.2,
+          "engine_sha": "205af375",
+          "publication_profile": "asr-publication-v2",
+          "measured_on": "2026-12-03",
+          "thermal_gated": null
+        },
+        {
+          "machine": "ryzen-4750u",
+          "backend": "cpu",
+          "quant": "Q8_0",
+          "sample": "jfk",
+          "sample_duration_s": 11.0,
+          "total_ms": 786.6,
+          "xrt_compute": 13.98,
+          "wall_ms": 798.0,
+          "xrt_wall": 13.78,
+          "load_ms": 375.0,
+          "mel_ms": 4.6,
+          "encode_ms": 695.9,
+          "decode_ms": 86.1,
+          "engine_sha": "205af375",
+          "publication_profile": "asr-publication-v2",
+          "measured_on": "2026-12-03",
+          "thermal_gated": null
+        },
+        {
+          "machine": "ryzen-4750u",
+          "backend": "vulkan",
+          "quant": "Q8_0",
+          "sample": "dots",
+          "sample_duration_s": 35.332,
+          "total_ms": 1494.4,
+          "xrt_compute": 23.64,
+          "wall_ms": 1509.5,
+          "xrt_wall": 23.41,
+          "load_ms": 356.1,
+          "mel_ms": 14.4,
+          "encode_ms": 1090.5,
+          "decode_ms": 389.4,
+          "engine_sha": "205af375",
+          "publication_profile": "asr-publication-v2",
+          "measured_on": "2026-12-03",
+          "thermal_gated": null
+        },
+        {
+          "machine": "ryzen-4750u",
+          "backend": "vulkan",
+          "quant": "Q8_0",
+          "sample": "jfk",
+          "sample_duration_s": 11.0,
+          "total_ms": 456.4,
+          "xrt_compute": 24.1,
+          "wall_ms": 468.9,
+          "xrt_wall": 23.46,
+          "load_ms": 365.2,
+          "mel_ms": 4.0,
+          "encode_ms": 364.8,
+          "decode_ms": 87.6,
+          "engine_sha": "205af375",
+          "publication_profile": "asr-publication-v2",
+          "measured_on": "2026-12-03",
+          "thermal_gated": null
+        },
+        {
+          "machine": "m1",
+          "backend": "cpu",
+          "quant": "Q8_0",
+          "sample": "dots",
+          "sample_duration_s": 35.332,
+          "total_ms": 2618.9,
+          "xrt_compute": 13.49,
+          "wall_ms": 2624.8,
+          "xrt_wall": 13.46,
+          "load_ms": 318.5,
+          "mel_ms": 4.2,
+          "encode_ms": 2209.4,
+          "decode_ms": 405.2,
+          "engine_sha": "c19938cd",
+          "publication_profile": "asr-publication-v2",
+          "measured_on": "2026-12-03",
+          "thermal_gated": null
+        },
+        {
+          "machine": "m1",
+          "backend": "cpu",
+          "quant": "Q8_0",
+          "sample": "jfk",
+          "sample_duration_s": 11.0,
+          "total_ms": 957.8,
+          "xrt_compute": 11.48,
+          "wall_ms": 959.9,
+          "xrt_wall": 11.46,
+          "load_ms": 119.4,
+          "mel_ms": 1.2,
+          "encode_ms": 871.5,
+          "decode_ms": 85.2,
+          "engine_sha": "c19938cd",
+          "publication_profile": "asr-publication-v2",
+          "measured_on": "2026-12-03",
+          "thermal_gated": null
+        },
+        {
+          "machine": "m1",
+          "backend": "metal",
+          "quant": "Q8_0",
+          "sample": "dots",
+          "sample_duration_s": 35.332,
+          "total_ms": 1050.3,
+          "xrt_compute": 33.64,
+          "wall_ms": 1066.9,
+          "xrt_wall": 33.12,
+          "load_ms": 67.6,
+          "mel_ms": 3.5,
+          "encode_ms": 648.7,
+          "decode_ms": 398.1,
+          "engine_sha": "c19938cd",
+          "publication_profile": "asr-publication-v2",
+          "measured_on": "2026-12-03",
+          "thermal_gated": null
+        },
+        {
+          "machine": "m1",
+          "backend": "metal",
+          "quant": "Q8_0",
+          "sample": "jfk",
+          "sample_duration_s": 11.0,
+          "total_ms": 304.3,
+          "xrt_compute": 36.15,
+          "wall_ms": 310.6,
+          "xrt_wall": 35.41,
+          "load_ms": 68.7,
+          "mel_ms": 1.2,
+          "encode_ms": 197.8,
+          "decode_ms": 105.3,
+          "engine_sha": "c19938cd",
+          "publication_profile": "asr-publication-v2",
+          "measured_on": "2026-12-03",
+          "thermal_gated": null
+        },
+        {
+          "machine": "m4-max",
+          "backend": "cpu",
+          "quant": "Q8_0",
+          "sample": "dots",
+          "sample_duration_s": 35.332,
+          "total_ms": 728.6,
+          "xrt_compute": 48.5,
+          "wall_ms": 731.8,
+          "xrt_wall": 48.28,
+          "load_ms": 192.9,
+          "mel_ms": 2.1,
+          "encode_ms": 672.6,
+          "decode_ms": 53.8,
+          "engine_sha": "049e0c13",
+          "publication_profile": "asr-publication-v2",
+          "measured_on": "2026-12-03",
+          "thermal_gated": null
+        },
+        {
+          "machine": "m4-max",
+          "backend": "cpu",
+          "quant": "Q8_0",
+          "sample": "jfk",
+          "sample_duration_s": 11.0,
+          "total_ms": 216.4,
+          "xrt_compute": 50.82,
+          "wall_ms": 218.1,
+          "xrt_wall": 50.44,
+          "load_ms": 87.0,
+          "mel_ms": 0.784,
+          "encode_ms": 203.2,
+          "decode_ms": 12.5,
+          "engine_sha": "049e0c13",
+          "publication_profile": "asr-publication-v2",
+          "measured_on": "2026-12-03",
+          "thermal_gated": null
+        },
+        {
+          "machine": "m4-max",
+          "backend": "metal",
+          "quant": "Q8_0",
+          "sample": "dots",
+          "sample_duration_s": 35.332,
+          "total_ms": 164.2,
+          "xrt_compute": 215.2,
+          "wall_ms": 171.9,
+          "xrt_wall": 205.55,
+          "load_ms": 49.8,
+          "mel_ms": 2.1,
+          "encode_ms": 108.6,
+          "decode_ms": 53.5,
+          "engine_sha": "049e0c13",
+          "publication_profile": "asr-publication-v2",
+          "measured_on": "2026-12-03",
+          "thermal_gated": null
+        },
+        {
+          "machine": "m4-max",
+          "backend": "metal",
+          "quant": "Q8_0",
+          "sample": "jfk",
+          "sample_duration_s": 11.0,
+          "total_ms": 56.2,
+          "xrt_compute": 195.67,
+          "wall_ms": 60.8,
+          "xrt_wall": 181.05,
+          "load_ms": 46.9,
+          "mel_ms": 0.807,
+          "encode_ms": 42.9,
+          "decode_ms": 12.5,
+          "engine_sha": "049e0c13",
+          "publication_profile": "asr-publication-v2",
+          "measured_on": "2026-12-03",
+          "thermal_gated": null
+        }
+      ]
+    }
+  ]
+}

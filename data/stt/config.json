@@ -1,7 +1,7 @@
 {
   "title": "Speech-to-text evidence benchmark",
   "description": "Compare published accuracy, model sizes and API rates.",
-  "snapshot_date": "2026-10-22",
+  "snapshot_date": "2026-12-24",
   "path": "/stt/",
   "language": "multilingual",
   "default_test": "open-asr-english-2026-10-17",
@@ -31,6 +31,13 @@
     "open-asr-english-2026-10-17",
     "open-asr-longform",
     "open-asr-fleurs"
+  ],
+  "comparison_tests": [
+    "open-asr-english-2026-10-17",
+    "open-asr-longform",
+    "open-asr-fleurs",
+    "handy-librispeech-clean",
+    "handy-fleurs-en"
   ],
   "small_tests": [
     "open-asr-english-2026-10-17",

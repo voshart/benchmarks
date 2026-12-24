@@ -1,6 +1,6 @@
 {
   "id": "open-asr-english-2026-10-17",
-  "label": "Open ASR · October 17, 2026",
+  "label": "Open ASR · English short-form",
   "task": "transcription",
   "direction": "lower",
   "family": "open-asr-english",
@@ -168,7 +168,7 @@
     "spgispeech",
     "voxpopuli"
   ],
-  "note": "Fixed seven-column WER mean from the pinned October 17 maintainer CSV. All seven matched measurements are required. Noise/Monsoon extras never alter it. This is one family; individual dataset splits and alternate launch tables do not create extra votes. Run operators/model commits are not specified in the CSV.",
+  "note": "Fixed seven-column WER mean from pinned maintainer snapshots. All seven matched measurements must come from one source. The October 21 revision supplies the new Granite and revised fast-gpu-asr rows. Noise/Monsoon extras never alter the mean. This is one family; individual dataset splits and alternate launch tables do not create extra votes. Run operators/model commits are not specified in the CSVs.",
   "primary": true,
   "short": "English · 7 sets",
   "rank_priority": 0

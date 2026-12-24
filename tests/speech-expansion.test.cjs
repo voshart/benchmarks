@@ -272,6 +272,48 @@ test('timing remains separate from accuracy and matches exact sample, engine and
   );
 });
 
+test('December catalog entries preserve Q8 weights, English WER and fixed-clip timing', () => {
+  const snapshot = require('../data/stt/evidence/handy-q8-december-2026.json');
+  for (const entry of snapshot.entries) {
+    const model = byHub(entry.published_repo);
+    const source = data.sources[model.source_id];
+    assert.equal(source.revision, snapshot.revision);
+    assert.equal(model.upstream_hub_id, entry.upstream_repo);
+    assert.equal(model.upstream_commit, entry.upstream_commit);
+    assert.equal(model.release_date, null);
+    const size = Speech.selectSize(data, model.id);
+    assert.equal(
+      size.download_bytes,
+      entry.downloads.find(({ quant }) => quant === 'Q8_0').size_bytes
+    );
+    assert.equal(size.parameters_million, entry.params / 1e6);
+    for (const cell of entry.accuracy_benchmarks) {
+      const test = cell.dataset === 'librispeech' ? 'handy-librispeech-clean' : 'handy-fleurs-en';
+      const observation = data.rawRecords.find(
+        (record) => record.model === model.id && record.benchmark === test
+      );
+      assert.equal(observation.source_id, model.source_id);
+      assert.equal(observation.metrics.wer, cell.err_pct);
+      assert.equal(observation.configuration.engine_sha, cell.engine_sha);
+      assert.equal(observation.configuration.batch_size, cell.batch_size);
+      assert.deepEqual(observation.uncertainty.ci95, cell.ci95);
+    }
+    const timing = data.throughput.filter((record) => record.model === model.id);
+    assert.equal(timing.length, entry.speed_benchmarks.length);
+    for (const record of timing) {
+      const cell = entry.speed_benchmarks.find(
+        (item) =>
+          item.machine === record.hardware &&
+          item.sample === record.sample &&
+          record.runtime === `transcribe.cpp ${item.backend} / Q8_0`
+      );
+      assert.equal(record.rtfx, cell.xrt_wall);
+      assert.equal(record.rtfx_compute, cell.xrt_compute);
+      assert.equal(record.engine_sha, cell.engine_sha);
+    }
+  }
+});
+
 test('price units, currencies, current endpoints and token meters cannot be substituted', () => {
   const gladia = data.pricing.find((row) => row.provider === 'Gladia' && row.mode === 'async');
   assert.equal(gladia.currency, 'USD');

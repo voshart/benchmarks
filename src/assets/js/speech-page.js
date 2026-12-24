@@ -42,7 +42,7 @@
     $('speechBody').innerHTML = BenchmarkSpeech.renderRows(result, data);
     $('speechUnscoredList').innerHTML = BenchmarkSpeech.renderUnscored(result, data);
     $('speechUnscoredSummary').textContent =
-      `${result.unscoredRows.length} configurations without a matched accuracy score`;
+      `${result.unscoredRows.length} configurations without a score in these columns`;
     $('speechBenchmarkNote').textContent = 'Lower error and price. Higher speed.';
     $('speechProtocolNote').textContent = result.test.note;
     const rate = Number(controls.hourlyRate.value);
@@ -55,7 +55,11 @@
       score: 'error',
       name: 'model name',
       speed: result.speedLabel,
-      price: 'USD/audio hour'
+      price: 'USD/audio hour',
+      download: 'download size',
+      ...Object.fromEntries(
+        result.comparisonColumns.map(({ id, label }) => ['benchmark-' + id, label])
+      )
     };
     $('speechStatus').textContent =
       `${result.rows.filter((row) => row.benchmarkRank).length} ranked · ${sort === 'score' && sortDirection === 'asc' ? 'best accuracy first' : labels[sort] + ' ' + (sortDirection === 'asc' ? '↑' : '↓')} · ${result.speedCount} speed scenarios · ${result.priceCount} API rates · ${result.localCostCount} local estimates`;
@@ -81,18 +85,20 @@
   // Number inputs must update immediately while typing, not only on blur.
   controls.hourlyRate.addEventListener('input', render);
   const sortColumn = (event) => {
-    const button = event.target.closest('[data-sort-key]');
-    if (!button || !['rank', 'name', 'score', 'speed', 'price'].includes(button.dataset.sortKey))
-      return;
-    if (sort === button.dataset.sortKey) sortDirection = sortDirection === 'asc' ? 'desc' : 'asc';
+    const key = event.target.closest('[data-sort-key]')?.dataset.sortKey;
+    if (!key || !data) return;
+    if (sort === key) sortDirection = sortDirection === 'asc' ? 'desc' : 'asc';
     else {
-      sort = button.dataset.sortKey;
+      sort = key;
       sortDirection = sort === 'speed' ? 'desc' : 'asc';
     }
     render();
     // Re-rendered buttons retain keyboard focus after activation.
     const head = event.currentTarget;
-    if (head?.querySelector) head.querySelector(`[data-sort-key="${sort}"]`)?.focus();
+    if (head?.querySelector)
+      Array.from(head.querySelectorAll('[data-sort-key]'))
+        .find((button) => button.dataset.sortKey === sort)
+        ?.focus();
   };
   $('speechHead').addEventListener('click', sortColumn);
   $('speechUnscoredHead').addEventListener('click', sortColumn);

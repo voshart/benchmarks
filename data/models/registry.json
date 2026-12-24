@@ -5475,5 +5475,56 @@
     "release_source_id": "lumen-parse-flash-release",
     "source_id": "lumen-parse-flash-release",
     "configuration": "Datalab fast API. Reported worker processing times exclude upload and queue time."
+  },
+  {
+    "id": "stt-handy-cohere-transcribe-2-0-q8-0",
+    "name": "Cohere Transcribe 2 · GGUF Q8_0",
+    "organization": "Cohere Labs",
+    "topics": [
+      "stt"
+    ],
+    "access": "open",
+    "license": "apache-2.0",
+    "release_date": null,
+    "release_provenance": "unknown",
+    "source_id": "handy-cohere-transcribe-2-0",
+    "hub_id": "handy-computer/cohere-transcribe-2.0-gguf",
+    "upstream_hub_id": "CohereLabs/cohere-transcribe-2.0",
+    "upstream_commit": "2562dea",
+    "configuration": "transcribe.cpp GGUF Q8_0 conversion; exact upstream revision from the runtime catalog. Conversion availability date unverified."
+  },
+  {
+    "id": "stt-handy-cohere-transcribe-2-0-nano-q8-0",
+    "name": "Cohere Transcribe 2 Nano · GGUF Q8_0",
+    "organization": "Cohere Labs",
+    "topics": [
+      "stt"
+    ],
+    "access": "open",
+    "license": "apache-2.0",
+    "release_date": null,
+    "release_provenance": "unknown",
+    "source_id": "handy-cohere-transcribe-2-0-nano",
+    "hub_id": "handy-computer/cohere-transcribe-2.0-nano-gguf",
+    "upstream_hub_id": "CohereLabs/cohere-transcribe-2.0-nano",
+    "upstream_commit": "f99c597",
+    "configuration": "transcribe.cpp GGUF Q8_0 conversion; exact upstream revision from the runtime catalog. Conversion availability date unverified."
+  },
+  {
+    "id": "stt-handy-nemotron-labs-unified-asr-0-6b-q8-0",
+    "name": "Nemotron Labs Unified ASR · GGUF Q8_0",
+    "organization": "NVIDIA",
+    "topics": [
+      "stt"
+    ],
+    "access": "open",
+    "license": "other",
+    "release_date": null,
+    "release_provenance": "unknown",
+    "source_id": "handy-nemotron-labs-unified-asr-0-6b",
+    "hub_id": "handy-computer/nemotron-labs-unified-asr-0.6b-gguf",
+    "upstream_hub_id": "nvidia/nemotron-labs-unified-asr-0.6b",
+    "upstream_commit": "023ce90",
+    "configuration": "transcribe.cpp GGUF Q8_0 conversion; exact upstream revision from the runtime catalog. Conversion availability date unverified."
   }
 ]

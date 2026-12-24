@@ -2,16 +2,17 @@
 
 This is the current speech schema and `speech-distinct-corpora-v1` ranking policy. Common evidence rules live in [AGENTS.md](../../AGENTS.md); the [maintenance guide](../../docs/maintenance.md) gives the update workflow. Run `npm run summary` for current counts. The index contains published evidence; no transcription model is executed by this repository.
 
-The current page opens on English accuracy: the complete fixed seven-set WER panel, sorted by unrounded error with shared ranks for ties. One selector exposes complete protocols and individual datasets/languages. Models without a complete matched score appear in a separate expandable list, not as zero or last-place numeric ranks. Search, access, artifact-size and parameter filters, verified-release replay and deployment scenarios operate in the browser; initial English rows are rendered statically. Aggregate matrix calculations remain available in the shared adapter and tests, but do not order this landing table.
+The current page opens on English accuracy: the complete fixed seven-set WER panel, sorted by unrounded error with shared ranks for ties. The table shows sortable download sizes and named comparison panels side by side. The selector changes the ranked protocol or dataset. Configurations with scores only in comparison columns have a blank selected-benchmark rank. Those with no displayed scores appear in an expandable list. Search, access, artifact-size and parameter filters, verified-release replay and deployment scenarios operate in the browser. Initial comparison rows are rendered statically. The aggregate adapter remains available in the shared code and tests.
 
 ## Files and identity
 
-- `config.json`: views, fixed panels, dates and the explicit `speech-distinct-corpora-v1` index policy.
+- `config.json`: views, fixed panels, dates and the explicit `speech-distinct-corpora-v1` index policy. `comparison_tests` controls the headline WER columns shown alongside the selected benchmark. It does not affect ranks or aggregate eligibility.
 - `tests/*.json`: one protocol or timing workload, exact dataset/split/column labels, metric unit, corpus family and aggregate eligibility. Unspecified revisions remain null.
 - `results/<protocol>.jsonl`: one published model row per source. Different language source files can supply different explicitly named components in a fixed panel. Raw observations never contain a dashboard-derived mean or rank.
 - `sources.json`: direct source links, pinned revisions where available, checked dates, quotes, publication operator, execution operator and caveats. A maintainer publication does not establish who executed a run.
 - `evidence/*.csv`: complete opened/pinned English, long-form and language tables for audit.
 - `evidence/handy-q8-catalog.json`: opened catalog entries at commit `9f102d1ab18d01c0e21f9b3465531360c888251d`, retaining original accuracy, uncertainty, quantization and timing fields. Only explicitly matched Q8_0 English cells and timing configurations enter observations.
+- `evidence/handy-q8-december-2026.json`: pinned December catalog evidence for Cohere Transcribe 2, Cohere Transcribe 2 Nano, and Nemotron Labs Unified ASR 0.6B. It preserves the exact Q8_0 weight bytes, English LibriSpeech test-clean and FLEURS test WER cells, and JFK/dots timing cells. Accuracy is CUDA batch 8; timing is per warm clip on the listed hardware.
 - `sizes.jsonl`: sourced artifact/download sizes or parameter counts, never estimated RAM or bytes derived from parameter count.
 - `throughput.jsonl`: hardware, backend, workload/sample, batch size, wall/compute timing, loading boundary and engine revision where published.
 - `latency.jsonl`: end-of-utterance response latency, with the source's unspecified statistic retained. These are not p50/p95 or TTFT measurements.
@@ -43,6 +44,8 @@ Speech and OCR have distinct thresholds and eligibility policies; follow the [cu
 ## Exact sources and protocol limits
 
 The [English CSV](https://huggingface.co/datasets/hf-audio/open-asr-leaderboard-results/blob/e85ed601d17ab0e008721a19fc9cba36b4ee9c9c/english_short_latest.csv) supplies all 64 published rows. Its changing `avg` column is not silently treated as the original seven-set panel. Cleaned AMI/GigaSpeech and Artificial Analysis Earnings22/VoxPopuli labels remain explicit. OtterAI public results are contributor-reported per the maintainer version log; publication and execution attribution remain separate.
+
+The [October 21 revision](./evidence/open-asr-2026-10-21.csv) supplies Granite Speech 5.0 2B and revised WER for two Parakeet and two Zipformer `fast-gpu-asr` configurations. Its named WER columns take precedence for those exact rows. The source's `selection_priority` orders tied evidence classes before selection. Earlier observations remain in the data and in model details. RTFx stays in the source snapshot because hardware, batch size, and timing boundaries are unspecified. The default still uses the same seven named WER columns.
 
 The [long-form CSV](https://huggingface.co/datasets/hf-audio/leaderboard_longform/blob/4f164c2c904b630d9777323b5d2e7f1f549d0143/longform_latest.csv) supplies 27 rows. CORAAL alone is selected for aggregate use, preventing the English panel's Earnings22 speech from being counted again. Missing CORAAL stays null. Negative throughput sentinels are not imported.
 

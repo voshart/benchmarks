@@ -152,8 +152,8 @@ permalink: /stt/index.html
         $1/device-hour, fully utilized.
       </p>
       <section id="speechMatrixPanel" aria-label="Speech accuracy leaderboard">
-        <div class="table-scroll">
-          <table id="speechTable" class="speech-table compact">
+        <div class="table-scroll" role="region" aria-label="Speech benchmark results" tabindex="0">
+          <table id="speechTable" class="speech-table compact speech-comparison">
             <thead>
               <tr id="speechHead">
                 {{ stt.protocolInitial | speechHead | safe }}
@@ -166,15 +166,17 @@ permalink: /stt/index.html
         </div>
         <details id="speechUnscored" class="comparison-note">
           <summary id="speechUnscoredSummary">
-            {{ stt.protocolInitial.unscoredRows.length }} configurations without a matched accuracy
-            score
+            {{ stt.protocolInitial.unscoredRows.length }} configurations without a score in these
+            columns
           </summary>
-          <p>
-            No complete, comparable result for this benchmark. These models are not scored as worse;
-            other benchmarks may be available.
-          </p>
-          <div class="table-scroll">
-            <table class="speech-table compact">
+          <p>Other published benchmarks may be available in each model’s details.</p>
+          <div
+            class="table-scroll"
+            role="region"
+            aria-label="Additional configurations"
+            tabindex="0"
+          >
+            <table class="speech-table compact speech-comparison">
               <thead>
                 <tr id="speechUnscoredHead">
                   {{ stt.protocolInitial | speechHead | safe }}
@@ -187,8 +189,9 @@ permalink: /stt/index.html
           </div>
         </details>
         <p class="key speech-legend">
-          WER / OI-WER = word-error metrics · × = realtime throughput, higher is faster · prices in
-          USD · ≈ / est. = approximate price or deployment estimate · — = unsupported / unavailable
+          Rank uses the selected benchmark. Comparison scores are WER percentages. Download uses
+          decimal MB. × = realtime throughput · prices in USD · ≈ / est. = estimate · — =
+          unavailable
         </p>
         <noscript
           ><p>
@@ -213,9 +216,9 @@ permalink: /stt/index.html
 
         <p>
           The default is English accuracy: ascending unrounded seven-set mean WER, with tied results
-          sharing a rank. Download sizes and parameter counts are metadata, not ranking weights.
-          Missing scores appear separately without a numeric rank. This English-focused order is not
-          a universal multilingual, long-form or streaming ranking.
+          sharing a rank. The adjacent columns show matched CORAAL, five-language FLEURS, and GGUF
+          Q8 results. A configuration with only a comparison score has a blank selected-benchmark
+          rank. Download sizes and parameter counts are metadata and do not affect rank.
         </p>
         <p>
           The benchmark selector contains both complete panels and individual datasets/languages.
@@ -236,11 +239,12 @@ permalink: /stt/index.html
         </p>
         <p>
           Source preference within a matched protocol is maintainer publication, independent third
-          party, community, model author, then vendor/secondary evidence. Alternative observations
-          are preserved; conflicts are not averaged. Assumed, incompatible and
-          private/vendor-internal values cannot supply core coverage, maturity or index. FFASR’s
-          private corpus is not assigned a core vote. The original Phonon-2 164 MB package and its
-          approximately 740 MB GGUF Q8_0 artifact are different configurations.
+          party, community, model author, then vendor/secondary evidence. Explicitly preferred
+          revisions break ties within the same evidence class. Alternative observations remain in
+          Details and the source data. Assumed, incompatible and private/vendor-internal values
+          cannot supply core coverage, maturity or index. FFASR’s private corpus is not assigned a
+          core vote. The original Phonon-2 164 MB package and its approximately 740 MB GGUF Q8_0
+          artifact are different configurations.
         </p>
         <p>
           Model sizes are checked separately from accuracy results. Downloads refer to the linked
