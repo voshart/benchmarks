@@ -148,8 +148,8 @@ permalink: /stt/index.html
         <button type="button" class="quiet" id="speechReset">Reset</button>
       </div>
       <p class="speech-context" id="speechSpeedNote">
-        Speed: M4 Max Q8 deployment spans. Cost: API rates or estimated local compute at
-        $1/device-hour, fully utilized.
+        Speed: published M4-family timings, with chip and runtime per row. Cost: API rates or
+        reference M4 Max compute at $1/device-hour, fully utilized.
       </p>
       <section id="speechMatrixPanel" aria-label="Speech accuracy leaderboard">
         <div class="table-scroll" role="region" aria-label="Speech benchmark results" tabindex="0">
@@ -217,8 +217,9 @@ permalink: /stt/index.html
         <p>
           The default is English accuracy: ascending unrounded seven-set mean WER, with tied results
           sharing a rank. The adjacent columns show matched CORAAL, five-language FLEURS, and GGUF
-          Q8 results. A configuration with only a comparison score has a blank selected-benchmark
-          rank. Download sizes and parameter counts are metadata and do not affect rank.
+          Q8 results. Partial rows show the number of matched test sets. Partial and comparison-only
+          rows have a blank selected-benchmark rank. Download sizes and parameter counts do not
+          affect rank.
         </p>
         <p>
           The benchmark selector contains both complete panels and individual datasets/languages.

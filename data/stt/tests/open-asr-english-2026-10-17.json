@@ -168,7 +168,7 @@
     "spgispeech",
     "voxpopuli"
   ],
-  "note": "Fixed seven-column WER mean from pinned maintainer snapshots. All seven matched measurements must come from one source. The October 21 revision supplies the new Granite and revised fast-gpu-asr rows. Noise/Monsoon extras never alter the mean. This is one family; individual dataset splits and alternate launch tables do not create extra votes. Run operators/model commits are not specified in the CSVs.",
+  "note": "Fixed seven-column WER mean from pinned maintainer snapshots and sourced benchmark submissions. All seven matched measurements must come from one source. The October 21 revision supplies the Granite and revised fast-gpu-asr rows. Results from newer submissions are ranked only with both LibriSpeech splits and all five other fixed splits. Noise and Monsoon never alter the mean. Run operators and evaluated revisions are recorded where published.",
   "primary": true,
   "short": "English · 7 sets",
   "rank_priority": 0

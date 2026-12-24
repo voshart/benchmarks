@@ -7,5 +7,5 @@
   "primary": false,
   "source": "handy-protocol",
   "unit": "audio_seconds_per_wall_second",
-  "note": "Published Q8_0 wall-time RTFx on jfk (11s) and dots (35.332s), exact hardware/backend/engine revision per row. Tiny speed checks; not dataset accuracy or aggregate votes. Warm-load inference excludes model loading."
+  "note": "Published Q8_0 wall-time RTFx on JFK (11s) and dots (35.332s), or a named language's short/long pair where the catalog uses localized clips. Each row retains the hardware, backend and engine revision. Warm inference excludes model loading."
 }

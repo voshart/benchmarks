@@ -1,0 +1,12 @@
+{
+  "id": "tidy-parrot-m4-pro-warm-clips",
+  "label": "tidy-parrot · warm English clips on M4 Pro",
+  "task": "throughput",
+  "family": "runtime-throughput",
+  "core": false,
+  "primary": false,
+  "source": "tidy-parrot-m4-pro-warm-clips",
+  "unit": "audio_seconds_per_wall_second",
+  "m4_deployment": true,
+  "note": "Four published warm English clip medians from a 13-clip mixed FLEURS/synthetic set. RTFx divides the labeled clip durations by their median wall times."
+}

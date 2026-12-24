@@ -239,7 +239,9 @@
   }
 
   const hasVisibleScore = (row) =>
-    finite(row.benchmarkValue) || Object.values(row.comparisonScores).some(Rank.rankable);
+    finite(row.benchmarkValue) ||
+    row.partialCount > 0 ||
+    Object.values(row.comparisonScores).some(Rank.rankable);
 
   const number = (value) =>
     value.toLocaleString('en-US', { maximumFractionDigits: value < 1 ? 2 : 1 });
@@ -258,12 +260,12 @@
       memory = deployment?.memory,
       cost = deployment?.cost;
     return (
-      `<p><strong>Speed column:</strong> ${esc(result.speedNote)} ${speed ? (speed.proxy ? 'Estimated deployment proxy: ' : 'Measured configuration: ') + esc(speed.model) + '. ' + speed.records.map((record) => link(data.sources[record.source_id], record.sample + ': ' + record.rtfx + '×')).join(' · ') + (speed.proxy ? ' This is a separately converted Q8 model linked by ' + (speed.lineage ? 'reviewed official conversion lineage' : 'exact upstream Hub identity') + ', not a measurement of the accuracy checkpoint. Quantization/runtime may change accuracy. The displayed error score remains the original source result.' : '') : 'No supported deployment proxy or matched measurement.'}</p>` +
+      `<p><strong>Speed column:</strong> ${esc(result.speedNote)} ${speed ? (speed.proxy ? 'Alternate deployment: ' : 'Measured configuration: ') + esc(speed.model) + ' · ' + esc(speed.hardware_label) + ' · ' + esc(speed.runtime) + '. ' + speed.records.map((record) => link(data.sources[record.source_id], record.sample + ': ' + (record.approximate ? '≈' : '') + record.rtfx + '×', record.note)).join(' · ') + '. ' + esc(speed.note) + (speed.named_upstream_only ? ' The link uses the named upstream model. The accuracy run and timing use their own runtime and weight revision metadata.' : '') : 'No sourced M4-family timing or reviewed deployment is available.'}</p>` +
       (speed?.lineage
         ? `<p><strong>Deployment lineage:</strong> ${esc(speed.lineage.note)} Checked ${esc(speed.lineage.verified_on)}. ${speed.lineage.sources.map((url, i) => link({ url }, i === 0 ? 'Official model card' : 'Conversion / runtime source')).join(' · ')}. Q8 upstream revision: ${esc(speed.upstream_commit || 'unverified')}.</p>`
         : '') +
       (memory
-        ? `<p><strong>Memory:</strong> ≈${number(memory.fp16_weights_gb)} GB for FP16 weights alone (reported total parameters × 2 bytes). This is an assumed all-resident weight-memory floor, NOT required VRAM/RAM. Activations, caches, quantization metadata, runtime workspace and copies are extra. The speed scenario is Q8, not FP16; Apple M4 uses unified memory, not dedicated VRAM. ${memory.documented_vram ? link({ url: memory.documented_vram.source_url }, 'OpenAI planning guidance') + ': approximately ' + memory.documented_vram.gb + ' GB VRAM for the separate OpenAI PyTorch configuration, not the Q8 speed scenario.' : 'No supported full runtime-memory requirement is available.'}</p>`
+        ? `<p><strong>Memory:</strong> ≈${number(memory.fp16_weights_gb)} GB for FP16 weights alone (reported total parameters × 2 bytes). Activations, caches, quantization metadata, runtime workspace and copies are extra. Apple M4 uses unified memory. ${memory.documented_vram ? link({ url: memory.documented_vram.source_url }, 'OpenAI planning guidance') + ': approximately ' + memory.documented_vram.gb + ' GB VRAM for OpenAI PyTorch.' : ''}</p>`
         : '') +
       (cost
         ? `<p><strong>Estimated local compute:</strong> $${dollars(cost.low)}–$${dollars(cost.high)} / audio hour = illustrative $${number(cost.hourlyRate)} / device-hour ÷ throughput, at 100% utilization. The assumed rate is adjustable under More filters; it is NOT a verified M4 rental price or API tariff. Startup/loading, idle time, minimum billing, tax and other charges are excluded. Lower utilization increases cost; the clip span is not a confidence interval.</p>`
@@ -276,10 +278,14 @@
     const speedCell = speed
       ? link(
           data.sources[speed.records[0].source_id],
-          (speed.proxy ? '≈' : '') + speedNumber(speed.low) + '–' + speedNumber(speed.high) + '×',
-          result.speedNote
-        ) + `<small class="metric-kind">${speed.proxy ? 'est. Q8' : 'measured Q8'}</small>`
-      : '—';
+          (speed.proxy || speed.approximate ? '≈' : '') +
+            speedNumber(speed.low) +
+            (speed.low === speed.high ? '' : '–' + speedNumber(speed.high)) +
+            '×',
+          [speed.hardware_label, speed.runtime, speed.note].join(' · ')
+        ) +
+        `<small class="metric-kind">${esc(speed.hardware_label)} · ${speed.proxy ? 'alt. ' : ''}${speed.kind === 'two_clip_span' ? (speed.runtime.includes(' cpu ') ? 'CPU Q8' : 'Metal Q8') : 'MLX INT8'}</small>`
+      : '<span title="No sourced M4-family timing available">—</span>';
     const priceCell = usdPrice(row)
       ? link(
           data.sources[row.price.source_id],
@@ -331,7 +337,7 @@
       : [];
     const speedLabel = 'M4 speed ×';
     const speedNote =
-      'M4 Max · Metal Q8_0 · batch 1 · two short clips, loading excluded. Ranges are observed clip spans, not confidence intervals or streaming latency.';
+      'Published warm M4-family throughput. Hardware, runtime and workload vary by cell. Alternate deployments use related weights and a different runtime or precision.';
     const enteredRate = Number(options.hourlyRate);
     const hourlyRate =
       Number.isFinite(enteredRate) && enteredRate > 0 && enteredRate <= 1000 ? enteredRate : 1;
@@ -353,6 +359,10 @@
           size,
           rank: null,
           benchmarkValue: Rank.rankable(rankRecord) ? rankRecord.value : null,
+          partialCount:
+            !rankMetric && selected.mean == null && test.mean_metrics.length > 1
+              ? test.mean_metrics.filter((key) => Rank.rankable(selected.scores[key])).length
+              : 0,
           comparisonScores: Object.fromEntries(
             comparisonColumns.map(({ id, test: protocol }) => [
               id,
@@ -445,9 +455,7 @@
       sortDirection,
       speedLabel,
       speedNote,
-      speedCount: rows.filter(
-        (row) => finite(row.benchmarkValue) && finite(row.deployment?.speed?.low)
-      ).length,
+      speedCount: rows.filter((row) => finite(row.deployment?.speed?.low)).length,
       priceCount: rows.filter(
         (row) =>
           finite(row.benchmarkValue) &&
@@ -479,7 +487,7 @@
         header(
           'speed',
           result.speedLabel,
-          result.speedNote + ' Sorts by the lower throughput in the span; higher is faster.',
+          result.speedNote + ' Sorts by the lower throughput in the span.',
           result.speedLabel.replace(' speed', '')
         ) +
         header(
@@ -685,7 +693,7 @@
         return (
           '<tr>' +
           (result.compact ? rankCell + modelCell : modelCell + rankCell) +
-          `<td class="index" title="${esc(meanTitle)}">${finite(row.benchmarkValue) ? row.benchmarkValue.toFixed(2) : '—'}</td>` +
+          `<td class="index" title="${esc(meanTitle)}">${finite(row.benchmarkValue) ? row.benchmarkValue.toFixed(2) : '—'}${result.compact && row.partialCount ? `<small class="metric-kind">${row.partialCount}/${result.test.mean_metrics.length} sets</small>` : ''}</td>` +
           (result.compact
             ? renderDecisionCells(row, data, result) +
               renderSizeCell(row.size, data, 'download_mb') +

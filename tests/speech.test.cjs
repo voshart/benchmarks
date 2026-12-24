@@ -117,6 +117,45 @@ test('preferred October 21 WER reproduces the revised rows and preserves October
   }
 });
 
+test('December English reports retain missing splits and rank only complete matched observations', () => {
+  const snapshot = require('../data/stt/evidence/open-asr-english-december-audit.json');
+  const table = Speech.build(data, { compact: true });
+  const rows = new Map(table.rows.map((record) => [record.id, record]));
+  for (const entry of snapshot.entries) {
+    const record = data.rawRecords.find(
+      (item) =>
+        item.benchmark === official &&
+        item.model === entry.model &&
+        item.source_id === entry.source_id
+    );
+    assert.deepEqual(record.metrics, entry.metrics);
+    assert.equal(data.sources[entry.source_id].url, entry.url);
+    const keys = table.test.mean_metrics;
+    const values = keys.map((id) => entry.metrics[id]).filter(Number.isFinite);
+    const displayed = rows.get(entry.model);
+    if (values.length === keys.length) {
+      assert.equal(
+        displayed.benchmarkValue,
+        values.reduce((total, value) => total + value, 0) / keys.length
+      );
+      assert.ok(displayed.benchmarkRank);
+    } else {
+      assert.equal(displayed.benchmarkRank, undefined);
+      assert.equal(displayed.benchmarkValue, null);
+      assert.equal(displayed.partialCount, values.length);
+    }
+  }
+  const qwen = rows.get('qwen3-asr-1-7b-hf');
+  for (const id of ['stt-ishiki-asr-1-0', 'stt-aispeech-asr-1206-hf', 'stt-orukqwen-asr-1-7b'])
+    assert.ok(rows.get(id).benchmarkRank < qwen.benchmarkRank);
+  const cohere = rows.get('stt-cohere-transcribe-2-fast-gpu');
+  assert.equal(cohere.scores.ls_clean, null);
+  assert.equal(cohere.scores.ls_other, null);
+  for (const id of ['ami', 'earnings22', 'gigaspeech', 'spgispeech', 'voxpopuli'])
+    assert.ok(cohere.scores[id].value < qwen.scores[id].value);
+  assert.match(Speech.renderRows({ ...table, rows: [cohere] }, data), /5\/7 sets/);
+});
+
 test('maintainer and launch observations stay separate and never become two ranking families', () => {
   const current = Speech.build(data);
   const original = Speech.build(data, { test: launch });

@@ -13,6 +13,7 @@
     runtime: 'transcribe.cpp metal / Q8_0',
     batch_size: 1
   });
+  const m4Names = { 'm4-max': 'M4 Max', 'm4-pro': 'M4 Pro', m4: 'M4' };
   const whisperSource = 'https://github.com/openai/whisper#available-models-and-languages';
 
   // Reviewed format conversions only; never strip suffixes or infer family identity.
@@ -76,49 +77,90 @@
     };
   }
 
-  function clipSpan(data, model) {
+  function measure(model, records, { reference = false, clipSpan = false } = {}) {
+    const first = records[0];
+    return {
+      low: Math.min(...records.map((record) => record.rtfx)),
+      high: Math.max(...records.map((record) => record.rtfx)),
+      unit: 'rtfx',
+      model: model.id,
+      records,
+      hardware: first.hardware,
+      hardware_label: m4Names[first.hardware],
+      runtime: first.runtime,
+      batch_size: first.batch_size,
+      engine_sha: first.engine_sha,
+      kind: clipSpan ? 'two_clip_span' : 'published_m4_workload',
+      reference,
+      approximate: records.some((record) => record.approximate),
+      confidence_interval: false,
+      load_time_included: false,
+      note: clipSpan ? 'Observed span of two short clips.' : first.note
+    };
+  }
+
+  function measuredM4(data, model) {
     const records = (data.throughput || []).filter(
       (r) =>
         r.model === model.id &&
-        r.test_id === 'handy-single-clip-speed' &&
-        r.hardware === reference.hardware &&
-        r.runtime === reference.runtime &&
+        Object.hasOwn(m4Names, r.hardware) &&
         r.batch_size === 1 &&
         r.status === 'observed' &&
         r.evidence !== 'assumed' &&
         r.load_time_included === false &&
         r.feature_extraction_included === true &&
-        ['jfk', 'dots'].includes(r.sample) &&
         positive(r.rtfx)
     );
-    // Ambiguous duplicate measurements or mismatched engine revisions are not
-    // silently pooled. A future panel needs an explicit version-selection rule.
-    if (
-      records.length !== 2 ||
-      new Set(records.map((r) => r.sample)).size !== 2 ||
-      !records[0].engine_sha ||
-      records[0].engine_sha !== records[1].engine_sha
-    )
-      return null;
-    return {
-      low: Math.min(...records.map((r) => r.rtfx)),
-      high: Math.max(...records.map((r) => r.rtfx)),
-      unit: 'rtfx',
-      model: model.id,
-      records: records.slice(),
-      ...reference,
-      engine_sha: records[0].engine_sha,
-      kind: 'two_clip_span',
-      confidence_interval: false,
-      load_time_included: false,
-      note: 'Observed span of two short clips; not a prediction interval, streaming latency or long-form benchmark.'
-    };
+    for (const hardware of ['m4-max', 'm4']) {
+      for (const backend of ['metal', 'cpu']) {
+        const runtime = `transcribe.cpp ${backend} / Q8_0`;
+        const clips = records.filter(
+          (r) =>
+            r.test_id === 'handy-single-clip-speed' &&
+            r.hardware === hardware &&
+            r.runtime === runtime
+        );
+        if (
+          clips.length !== 2 ||
+          !clips[0].engine_sha ||
+          clips[0].engine_sha !== clips[1].engine_sha
+        )
+          continue;
+        // A pair is the reference clips, or one explicit catalog language's short/long pair.
+        const samples = clips
+          .map((r) => r.sample)
+          .sort()
+          .join('/');
+        const standard = samples === 'dots/jfk';
+        if (!standard && !/^([a-z-]+)-long\/\1-short$/.test(samples)) continue;
+        return measure(model, clips, {
+          reference: standard && hardware === reference.hardware && runtime === reference.runtime,
+          clipSpan: true
+        });
+      }
+    }
+    for (const test of data.tests || []) {
+      if (test.m4_deployment !== true) continue;
+      const timings = records.filter((r) => r.test_id === test.id && r.source_id === test.source);
+      const first = timings[0];
+      if (
+        first &&
+        timings.every(
+          (r) =>
+            r.runtime === first.runtime &&
+            r.hardware === first.hardware &&
+            r.engine_sha === first.engine_sha
+        )
+      )
+        return measure(model, timings);
+    }
+    return null;
   }
 
   function getDeployment(data, model, size, { hourlyRate = 1 } = {}) {
     if (typeof model === 'string') model = (data.models || []).find((m) => m.id === model);
     if (!model || model.access !== 'open') return null;
-    let speed = clipSpan(data, model);
+    let speed = measuredM4(data, model);
     if (speed) speed = { ...speed, status: 'observed', proxy: false };
     else if (model.configuration_kind !== 'runtime_conversion' && hub(model.hub_id)) {
       const reviewed = reviewedLineages[hub(model.hub_id)];
@@ -134,7 +176,7 @@
               model.model_revision.toLowerCase().startsWith(m.upstream_commit.toLowerCase())))
       );
       if (candidates.length === 1) {
-        const span = clipSpan(data, candidates[0]);
+        const span = measuredM4(data, candidates[0]);
         if (span)
           speed = {
             ...span,
@@ -143,12 +185,26 @@
             upstream_hub_id: candidates[0].upstream_hub_id,
             upstream_commit: candidates[0].upstream_commit || null,
             lineage: lineage ? { ...lineage, sources: lineage.sources.slice() } : null,
-            note: 'Alternate Q8 deployment proxy, not the accuracy-tested configuration. Two short-clip span, not a confidence interval.'
+            note: span.note
           };
       }
     }
+    if (!speed && model.m4_deployment_id) {
+      const alternate = (data.models || []).find((m) => m.id === model.m4_deployment_id);
+      const upstream = hub(model.upstream_hub_id || model.hub_id);
+      if (
+        upstream &&
+        alternate?.access === 'open' &&
+        alternate.configuration_kind === 'runtime_conversion' &&
+        hub(alternate.upstream_hub_id) === upstream
+      ) {
+        const reported = measuredM4(data, alternate);
+        if (reported)
+          speed = { ...reported, status: 'assumed', proxy: true, named_upstream_only: true };
+      }
+    }
     const cost =
-      speed && positive(hourlyRate)
+      speed?.reference && positive(hourlyRate)
         ? {
             status: 'assumed',
             low: hourlyRate / speed.high,

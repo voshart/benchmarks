@@ -72,19 +72,65 @@ test('panel rejects incomplete, wrong hardware, runtime, batch, assumed and mixe
     { rtfx: 0 },
     { load_time_included: true }
   ]) {
-    const throughput = data.throughput.map((r) =>
-      r.model === 'stt-handy-whisper-large-v3-q8-0' &&
-      r.sample === 'jfk' &&
-      r.hardware === 'm4-max' &&
-      r.runtime.includes('metal')
-        ? { ...r, ...change }
-        : r
-    );
+    const throughput = data.throughput
+      .filter((r) => r.hardware === 'm4-max' && r.runtime.includes('metal'))
+      .map((r) =>
+        r.model === 'stt-handy-whisper-large-v3-q8-0' && r.sample === 'jfk'
+          ? { ...r, ...change }
+          : r
+      );
     assert.equal(
       Estimates.getDeployment({ ...data, throughput }, model, size).speed,
       null,
       JSON.stringify(change)
     );
+  }
+});
+
+test('M4 fallbacks retain their documented workload and leave reference cost empty', () => {
+  const variant = 'stt-handy-whisper-large-v3-q8-0';
+  const throughput = data.throughput.filter((record) => record.hardware === 'm4');
+  const base = Estimates.getDeployment({ ...data, throughput }, variant, null);
+  assert.equal(base.speed.hardware_label, 'M4');
+  assert.equal(base.speed.proxy, false);
+  assert.equal(base.cost, null);
+
+  const cohere = Estimates.getDeployment(data, 'stt-cohere-transcribe-2-fast-gpu', null);
+  assert.equal(cohere.speed.status, 'assumed');
+  assert.equal(cohere.speed.hardware_label, 'M4 Pro');
+  assert.equal(cohere.speed.low, 86);
+  assert.equal(cohere.speed.high, 86);
+  assert.equal(cohere.speed.model, 'stt-fonia-cohere-transcribe-2-int8');
+  assert.equal(cohere.cost, null);
+
+  const nano = Estimates.getDeployment(data, 'stt-cohere-transcribe-2-nano-fast-gpu', null);
+  assert.equal(nano.speed.hardware_label, 'M4 Pro');
+  assert.ok(nano.speed.approximate);
+  assert.ok(
+    nano.speed.records.every((record) => record.source_id === 'tidy-parrot-m4-pro-warm-clips')
+  );
+});
+
+test('additional M4 catalog cells preserve exact revision, hardware, backend and wall timings', () => {
+  const snapshot = require('../data/stt/evidence/handy-m4-catalog-followup.json');
+  const models = new Map(data.models.map((record) => [record.id, record]));
+  for (const entry of snapshot.entries) {
+    const model = models.get(entry.model);
+    assert.equal(model.upstream_commit, entry.upstream_commit);
+    assert.equal(data.sources[entry.source_id].revision, snapshot.revision);
+    const timing = data.throughput.filter((record) => record.source_id === entry.source_id);
+    assert.equal(timing.length, entry.cells.length);
+    for (const record of timing) {
+      const cell = entry.cells.find(
+        (item) =>
+          item.machine === record.hardware &&
+          item.sample === record.sample &&
+          record.runtime === `transcribe.cpp ${item.backend} / Q8_0`
+      );
+      assert.equal(record.rtfx, cell.xrt_wall);
+      assert.equal(record.wall_ms, cell.wall_ms);
+      assert.equal(record.engine_sha, cell.engine_sha);
+    }
   }
 });
 

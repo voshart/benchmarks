@@ -346,7 +346,9 @@ test('compact leaderboard preserves English ranks and shows separate benchmarks 
     compact.rows
       .filter((row) => row.benchmarkRank)
       .map((row) => [row.id, row.benchmarkRank, row.benchmarkValue]),
-    full.rows.map((row) => [row.id, row.benchmarkRank, row.benchmarkValue])
+    full.rows
+      .filter((row) => row.benchmarkRank)
+      .map((row) => [row.id, row.benchmarkRank, row.benchmarkValue])
   );
   assert.equal(compact.columns.length, 0);
   const head = Speech.renderHead(compact),
@@ -462,7 +464,11 @@ test('M4 speed spans distinguish exact-upstream and reviewed-lineage English pro
     const conversion = data.models.find((model) => model.id === speed.model);
     assert.equal(
       conversion.upstream_hub_id.toLowerCase(),
-      (speed.lineage?.upstream_hub_id || row.model.hub_id).toLowerCase()
+      (
+        speed.lineage?.upstream_hub_id ||
+        row.model.upstream_hub_id ||
+        row.model.hub_id
+      ).toLowerCase()
     );
     assert.equal(speed.hardware, 'm4-max');
     assert.equal(speed.batch_size, 1);
@@ -484,9 +490,14 @@ test('M4 speed spans distinguish exact-upstream and reviewed-lineage English pro
   const id = 'stt-handy-whisper-large-v3-q8-0';
   for (const change of [{ hardware: 'm5' }, { runtime: 'cpu' }, { status: 'assumed' }]) {
     const altered = structuredClone(data);
-    altered.throughput = altered.throughput.map((record) =>
-      record.model === id && record.sample === 'jfk' ? { ...record, ...change } : record
-    );
+    altered.throughput = altered.throughput
+      .filter(
+        (record) =>
+          record.model !== id || (record.hardware === 'm4-max' && record.runtime.includes('metal'))
+      )
+      .map((record) =>
+        record.model === id && record.sample === 'jfk' ? { ...record, ...change } : record
+      );
     assert.equal(find(Speech.build(altered), 'stt-openai-whisper-large-v3').deployment.speed, null);
   }
 });

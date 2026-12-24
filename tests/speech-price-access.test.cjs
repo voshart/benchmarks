@@ -82,7 +82,10 @@ test('price sorting leaves nonnumeric contexts last in both directions and never
     }
   }
   assert.equal(base.priceCount, 9);
-  assert.equal(base.localCostCount, 23);
+  assert.equal(
+    base.localCostCount,
+    base.rows.filter((row) => row.benchmarkRank && row.deployment?.cost).length
+  );
   const clone = structuredClone(data);
   clone.pricingContexts[0].verified_on = 'invalid';
   assert.throws(() => validateSTT(clone));

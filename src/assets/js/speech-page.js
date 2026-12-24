@@ -47,7 +47,7 @@
     $('speechProtocolNote').textContent = result.test.note;
     const rate = Number(controls.hourlyRate.value);
     $('speechSpeedNote').textContent =
-      'Speed: M4 Max Q8 deployment spans. Cost: API rates or estimated local compute at $' +
+      'Speed: published M4-family timings, with chip and runtime per row. Cost: API rates or reference M4 Max compute at $' +
       (Number.isFinite(rate) && rate > 0 && rate <= 1000 ? rate : 1) +
       '/device-hour, fully utilized.';
     const labels = {

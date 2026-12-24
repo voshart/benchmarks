@@ -4252,7 +4252,9 @@
     "configuration": "Separate decoding/runtime configuration: nvidia/parakeet-tdt-0.6b-v2 (fast-gpu-asr). It never substitutes for the standard checkpoint and does not add another reference-cohort entry for the same weights.",
     "license": "cc-by-4.0",
     "lineage": "stt-runtime-nvidia-parakeet-tdt-0-6b-v2",
-    "cohort_priority": 10
+    "cohort_priority": 10,
+    "upstream_hub_id": "nvidia/parakeet-tdt-0.6b-v2",
+    "m4_deployment_id": "stt-handy-parakeet-tdt-0-6b-v2-q8-0"
   },
   {
     "id": "stt-nvidia-parakeet-tdt-0-6b-v3-fast-gpu-asr",
@@ -4269,7 +4271,9 @@
     "configuration": "Separate decoding/runtime configuration: nvidia/parakeet-tdt-0.6b-v3 (fast-gpu-asr). It never substitutes for the standard checkpoint and does not add another reference-cohort entry for the same weights.",
     "license": "cc-by-4.0",
     "lineage": "stt-runtime-nvidia-parakeet-tdt-0-6b-v3",
-    "cohort_priority": 10
+    "cohort_priority": 10,
+    "upstream_hub_id": "nvidia/parakeet-tdt-0.6b-v3",
+    "m4_deployment_id": "stt-handy-parakeet-tdt-0-6b-v3-q8-0"
   },
   {
     "id": "stt-sophea-asr-k1-preview",
@@ -5491,7 +5495,9 @@
     "hub_id": "handy-computer/cohere-transcribe-2.0-gguf",
     "upstream_hub_id": "CohereLabs/cohere-transcribe-2.0",
     "upstream_commit": "2562dea",
-    "configuration": "transcribe.cpp GGUF Q8_0 conversion; exact upstream revision from the runtime catalog. Conversion availability date unverified."
+    "configuration": "transcribe.cpp GGUF Q8_0 conversion; exact upstream revision from the runtime catalog. Conversion availability date unverified.",
+    "configuration_kind": "runtime_conversion",
+    "m4_deployment_id": "stt-fonia-cohere-transcribe-2-int8"
   },
   {
     "id": "stt-handy-cohere-transcribe-2-0-nano-q8-0",
@@ -5508,7 +5514,9 @@
     "hub_id": "handy-computer/cohere-transcribe-2.0-nano-gguf",
     "upstream_hub_id": "CohereLabs/cohere-transcribe-2.0-nano",
     "upstream_commit": "f99c597",
-    "configuration": "transcribe.cpp GGUF Q8_0 conversion; exact upstream revision from the runtime catalog. Conversion availability date unverified."
+    "configuration": "transcribe.cpp GGUF Q8_0 conversion; exact upstream revision from the runtime catalog. Conversion availability date unverified.",
+    "configuration_kind": "runtime_conversion",
+    "m4_deployment_id": "stt-tidy-parrot-cohere-transcribe-2-nano-int8"
   },
   {
     "id": "stt-handy-nemotron-labs-unified-asr-0-6b-q8-0",
@@ -5525,6 +5533,278 @@
     "hub_id": "handy-computer/nemotron-labs-unified-asr-0.6b-gguf",
     "upstream_hub_id": "nvidia/nemotron-labs-unified-asr-0.6b",
     "upstream_commit": "023ce90",
-    "configuration": "transcribe.cpp GGUF Q8_0 conversion; exact upstream revision from the runtime catalog. Conversion availability date unverified."
+    "configuration": "transcribe.cpp GGUF Q8_0 conversion; exact upstream revision from the runtime catalog. Conversion availability date unverified.",
+    "configuration_kind": "runtime_conversion"
+  },
+  {
+    "id": "stt-ishiki-asr-1-0",
+    "name": "Ishiki-ASR-1.0",
+    "organization": "Ishiki Labs",
+    "topics": [
+      "stt"
+    ],
+    "access": "open",
+    "license": "cc-by-4.0",
+    "hub_id": "ishiki-labs/ishiki-asr-1.0",
+    "source_id": "open-asr-december-ishiki-asr-1-0",
+    "release_date": null,
+    "release_provenance": "unknown",
+    "configuration": "Author H100 run. Both LibriSpeech splits appear in this submission. The maintainer H200 rerun corroborates the five other matched splits within 0.02 points but does not report both LibriSpeech splits.",
+    "model_revision": "902d5c85ad46066c214895c0b8f2200c1800661a"
+  },
+  {
+    "id": "stt-aispeech-asr-1206-hf",
+    "name": "AISpeech ASR 1206 HF",
+    "organization": "AISpeech",
+    "topics": [
+      "stt"
+    ],
+    "access": "open",
+    "license": "apache-2.0",
+    "hub_id": "AISpeech/aispeech-ASR-1206-hf",
+    "source_id": "open-asr-december-aispeech-asr-1206-hf",
+    "release_date": null,
+    "release_provenance": "unknown",
+    "configuration": "Author A800 evaluation. The submission reports both LibriSpeech splits in addition to the newer public panel. The maintainer H200 rerun uses the same weights and corroborates the other five within 0.02 points.",
+    "model_revision": "c89f24c780f2fe01e806a51d820fde766a44f972"
+  },
+  {
+    "id": "stt-orukqwen-asr-1-7b",
+    "name": "OrukQwen ASR 1.7B",
+    "organization": "Oruk",
+    "topics": [
+      "stt"
+    ],
+    "access": "open",
+    "license": "apache-2.0",
+    "hub_id": "oruk/orukqwen-asr-1.7b",
+    "source_id": "open-asr-december-orukqwen-asr-1-7b",
+    "release_date": null,
+    "release_provenance": "unknown",
+    "configuration": "Author HF Jobs H200 run with the leaderboard normalizer and parent-session Earnings22 scoring. The maintainer rerun confirms the five other matched splits.",
+    "model_revision": "5925458e58e7b0ac81b9fc36e56d91800d21d987"
+  },
+  {
+    "id": "stt-trelis-streaming-transcription-1-offline",
+    "name": "Trelis Streaming Transcription 1 · offline",
+    "organization": "Trelis",
+    "topics": [
+      "stt"
+    ],
+    "access": "open",
+    "license": "apache-2.0",
+    "hub_id": "Trelis/streaming-transcription-1",
+    "source_id": "open-asr-december-trelis-streaming-transcription-1-offline",
+    "release_date": null,
+    "release_provenance": "unknown",
+    "configuration": "One author L40S batch-32 BF16 offline sweep reports LibriSpeech in the v1.5 section and the same five other matched configurations in the v2 section. The separate H200 rerun uses different settings and is not used for this row. This is not a streaming latency result.",
+    "model_revision": "5877b44b1217f7ec982df4780bd64cd96a9dbead"
+  },
+  {
+    "id": "stt-cohere-transcribe-2-fast-gpu",
+    "name": "Cohere Transcribe 2 · fast-gpu-asr",
+    "organization": "Cohere Labs",
+    "topics": [
+      "stt"
+    ],
+    "access": "open",
+    "license": "apache-2.0",
+    "hub_id": "CohereLabs/cohere-transcribe-2.0",
+    "source_id": "open-asr-december-cohere-transcribe-2-fast-gpu",
+    "release_date": null,
+    "release_provenance": "unknown",
+    "configuration": "Cohere H200 submission, BF16 with FP8-linear encoder, greedy and clean mode for SPGISpeech. The maintainer confirms publication. The published seven-set average includes URGENT2024 and Monsoon in place of both LibriSpeech splits.",
+    "m4_deployment_id": "stt-fonia-cohere-transcribe-2-int8",
+    "model_revision": "2562dea0dd1c526a942d5e5c2b53a2af53d8b401"
+  },
+  {
+    "id": "stt-cohere-transcribe-2-nano-fast-gpu",
+    "name": "Cohere Transcribe 2 Nano · fast-gpu-asr",
+    "organization": "Cohere Labs",
+    "topics": [
+      "stt"
+    ],
+    "access": "open",
+    "license": "apache-2.0",
+    "hub_id": "CohereLabs/cohere-transcribe-2.0-nano",
+    "source_id": "open-asr-december-cohere-transcribe-2-nano-fast-gpu",
+    "release_date": null,
+    "release_provenance": "unknown",
+    "configuration": "Cohere H200 submission, BF16 with FP8-linear encoder, greedy and clean mode for SPGISpeech. The published seven-set average includes URGENT2024 and Monsoon in place of both LibriSpeech splits.",
+    "model_revision": "f99c59783033a47d6258fc658ed64b6e9c2de",
+    "m4_deployment_id": "stt-tidy-parrot-cohere-transcribe-2-nano-int8"
+  },
+  {
+    "id": "stt-aispeech-asr-pro-1212-hf",
+    "name": "AISpeech ASR Pro 1212 HF · ensemble",
+    "organization": "AISpeech",
+    "topics": [
+      "stt"
+    ],
+    "access": "open",
+    "license": "other",
+    "hub_id": "AISpeech/aispeech-ASR-pro-1212-hf",
+    "source_id": "open-asr-december-aispeech-asr-pro-1212-hf",
+    "release_date": null,
+    "release_provenance": "unknown",
+    "configuration": "Maintainer H200 batch-256 rerun of a 20.39B ensemble with mixed component licenses. Neither LibriSpeech split appears in the rerun.",
+    "model_revision": "e4e9de5365f2aca13bab5e7f2efc0293d59c65a6"
+  },
+  {
+    "id": "stt-speroai-odesa-1-pro",
+    "name": "Odesa-1 Pro · open ensemble",
+    "organization": "SperoAI",
+    "topics": [
+      "stt"
+    ],
+    "access": "open",
+    "license": "cc-by-nc-4.0",
+    "hub_id": "SperoAI/odesa-1-pro",
+    "source_id": "open-asr-december-speroai-odesa-1-pro",
+    "release_date": null,
+    "release_provenance": "unknown",
+    "configuration": "Maintainer H200 rerun after the audio resampling fix. This 99.83B English multi-checkpoint ensemble uses noncommercial weights. Neither LibriSpeech split is reported.",
+    "model_revision": "60e09ead0dfc3aece23e8dfef9c9a7cdb41de1cf"
+  },
+  {
+    "id": "stt-qvac-transcribepsy2-0-6b-nemo",
+    "name": "TranscribePsy2 0.6B · NeMo",
+    "organization": "QVAC",
+    "topics": [
+      "stt"
+    ],
+    "access": "open",
+    "license": "apache-2.0",
+    "hub_id": "qvac/TranscribePsy2-0.6B",
+    "source_id": "open-asr-december-qvac-transcribepsy2-0-6b-nemo",
+    "release_date": null,
+    "release_provenance": "unknown",
+    "configuration": "Maintainer H200 rerun, NeMo beam 4 with clean mode on SPGISpeech. Neither LibriSpeech split is reported."
+  },
+  {
+    "id": "stt-qvac-transcribepsy2-250m-eu-nemo",
+    "name": "TranscribePsy2 250M EU · NeMo",
+    "organization": "QVAC",
+    "topics": [
+      "stt"
+    ],
+    "access": "open",
+    "license": "apache-2.0",
+    "hub_id": "qvac/TranscribePsy2-250M-EU-sub",
+    "source_id": "open-asr-december-qvac-transcribepsy2-250m-eu-nemo",
+    "release_date": null,
+    "release_provenance": "unknown",
+    "configuration": "Author H100 NeMo beam 6 run, verbatim on every split. Neither LibriSpeech split is reported."
+  },
+  {
+    "id": "stt-qvac-transcribepsy2-0-6b-fast-gpu",
+    "name": "TranscribePsy2 0.6B · fast-gpu-asr",
+    "organization": "QVAC",
+    "topics": [
+      "stt"
+    ],
+    "access": "open",
+    "license": "apache-2.0",
+    "hub_id": "qvac/TranscribePsy2-0.6B",
+    "source_id": "open-asr-december-qvac-transcribepsy2-0-6b-fast-gpu",
+    "release_date": null,
+    "release_provenance": "unknown",
+    "configuration": "Author H100 fast-gpu-asr runtime, modified beam 4 with verbatim on every split. Neither LibriSpeech split is reported."
+  },
+  {
+    "id": "stt-qvac-transcribepsy2-250m-eu-fast-gpu",
+    "name": "TranscribePsy2 250M EU · fast-gpu-asr",
+    "organization": "QVAC",
+    "topics": [
+      "stt"
+    ],
+    "access": "open",
+    "license": "apache-2.0",
+    "hub_id": "qvac/TranscribePsy2-250M-EU-sub",
+    "source_id": "open-asr-december-qvac-transcribepsy2-250m-eu-fast-gpu",
+    "release_date": null,
+    "release_provenance": "unknown",
+    "configuration": "Author H100 fast-gpu-asr runtime, modified beam 6 with verbatim on every split. Neither LibriSpeech split is reported."
+  },
+  {
+    "id": "stt-oruk-fourier-2b",
+    "name": "Oruk Fourier 2B",
+    "organization": "Oruk",
+    "topics": [
+      "stt"
+    ],
+    "access": "open",
+    "license": "cc-by-nc-4.0",
+    "hub_id": "oruk/oruk-fourier-2b",
+    "source_id": "open-asr-december-oruk-fourier-2b",
+    "release_date": null,
+    "release_provenance": "unknown",
+    "configuration": "Maintainer H200 rerun of the noncommercial weights. Neither LibriSpeech split is reported.",
+    "model_revision": "8c2a8871f1304aa2f634da4fb95e24438c4945b9"
+  },
+  {
+    "id": "stt-openwhispr-ribbon-1",
+    "name": "Ribbon 1",
+    "organization": "OpenWhispr",
+    "topics": [
+      "stt"
+    ],
+    "access": "open",
+    "license": "agpl-3.0",
+    "hub_id": "OpenWhispr/ribbon-1",
+    "source_id": "open-asr-december-openwhispr-ribbon-1",
+    "release_date": null,
+    "release_provenance": "unknown",
+    "configuration": "Maintainer H200 rerun, clean mode on SPGISpeech. Neither LibriSpeech split is reported.",
+    "model_revision": "cce3561247a90ecaf99e5a1891b7a2fb5659d45e"
+  },
+  {
+    "id": "stt-milk-labs-one-percent",
+    "name": "Milk Labs One Percent · W4A16 MBR",
+    "organization": "Milk Labs",
+    "topics": [
+      "stt"
+    ],
+    "access": "open",
+    "license": "apache-2.0",
+    "hub_id": "milk-labs/one-percent_cohere-transcribe-2.0",
+    "source_id": "open-asr-december-milk-labs-one-percent",
+    "release_date": null,
+    "release_provenance": "unknown",
+    "configuration": "Author H200 MBR column for the NF4 build. The maintainer rerun confirms the reported splits. Neither LibriSpeech split is reported.",
+    "model_revision": "5264c6ebb4b96401f6b918cfa4546b2a88e4648d"
+  },
+  {
+    "id": "stt-fonia-cohere-transcribe-2-int8",
+    "name": "Cohere Transcribe 2 · Fonia MLX INT8",
+    "organization": "Cohere Labs",
+    "topics": [
+      "stt"
+    ],
+    "access": "open",
+    "license": "apache-2.0",
+    "hub_id": "mlx-community/cohere-transcribe-2.0-8bit",
+    "source_id": "fonia-m4-pro-librispeech-chapter",
+    "release_date": null,
+    "release_provenance": "unknown",
+    "upstream_hub_id": "CohereLabs/cohere-transcribe-2.0",
+    "configuration_kind": "runtime_conversion",
+    "configuration": "Fonia batched MLX runtime with the linked 8-bit conversion. Exact upstream weight revision is unspecified in its timing report."
+  },
+  {
+    "id": "stt-tidy-parrot-cohere-transcribe-2-nano-int8",
+    "name": "Cohere Transcribe 2 Nano · tidy-parrot MLX INT8",
+    "organization": "Cohere Labs",
+    "topics": [
+      "stt"
+    ],
+    "access": "open",
+    "license": "apache-2.0",
+    "source_id": "tidy-parrot-m4-pro-warm-clips",
+    "release_date": null,
+    "release_provenance": "unknown",
+    "configuration_kind": "runtime_conversion",
+    "upstream_hub_id": "CohereLabs/cohere-transcribe-2.0-nano",
+    "configuration": "Community MLX 8-bit conversion, explicit English and clean mode. Exact conversion repository and weight revision are unspecified."
   }
 ]

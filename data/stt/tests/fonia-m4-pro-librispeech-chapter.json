@@ -1,0 +1,12 @@
+{
+  "id": "fonia-m4-pro-librispeech-chapter",
+  "label": "Fonia · LibriSpeech chapter on M4 Pro",
+  "task": "throughput",
+  "family": "runtime-throughput",
+  "core": false,
+  "primary": false,
+  "source": "fonia-m4-pro-librispeech-chapter",
+  "unit": "audio_seconds_per_wall_second",
+  "note": "One 185.89-second chapter from LibriSpeech test-clean, speaker 6930 chapter 75918. One warmup and two measured runs; Fonia batches the chapter chunks internally.",
+  "m4_deployment": true
+}
