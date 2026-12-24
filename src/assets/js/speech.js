@@ -259,8 +259,34 @@
       speed = deployment?.speed,
       memory = deployment?.memory,
       cost = deployment?.cost;
+    const speedDetails =
+      speed?.kind === 'm4_projection'
+        ? `<strong>Low-confidence estimate:</strong> ≈${Math.round(speed.estimate)}× realtime on ${esc(speed.hardware_label)}, with a planning range of ${Math.round(speed.low)}–${Math.round(speed.high)}×. Calculated from the midpoint of ${link(data.sources[speed.anchor.records[0].source_id], 'measured Qwen Q8 M4 Max timings')} times the median relative speed across five shared Open ASR splits (${speed.ratio.toFixed(2)}×). ${link(data.sources[speed.source_id], 'Candidate NVIDIA H200 results')} · ${link(data.sources[speed.reference_gpu_source], 'Qwen GPU reference CSV')}. The Qwen CSV omits hardware details. The range is a judgment of ×/÷${speed.range_factor} around the estimate, conditional on a working optimized single-stream Mac port. ${esc(speed.note)}`
+        : speed
+          ? (speed.proxy ? 'Alternate deployment: ' : 'Measured configuration: ') +
+            esc(speed.model) +
+            ' · ' +
+            esc(speed.hardware_label) +
+            ' · ' +
+            esc(speed.runtime) +
+            '. ' +
+            speed.records
+              .map((record) =>
+                link(
+                  data.sources[record.source_id],
+                  record.sample + ': ' + (record.approximate ? '≈' : '') + record.rtfx + '×',
+                  record.note
+                )
+              )
+              .join(' · ') +
+            '. ' +
+            esc(speed.note) +
+            (speed.named_upstream_only
+              ? ' The link uses the named upstream model. The accuracy run and timing use their own runtime and weight revision metadata.'
+              : '')
+          : 'No sourced M4-family timing or reviewed deployment is available.';
     return (
-      `<p><strong>Speed column:</strong> ${esc(result.speedNote)} ${speed ? (speed.proxy ? 'Alternate deployment: ' : 'Measured configuration: ') + esc(speed.model) + ' · ' + esc(speed.hardware_label) + ' · ' + esc(speed.runtime) + '. ' + speed.records.map((record) => link(data.sources[record.source_id], record.sample + ': ' + (record.approximate ? '≈' : '') + record.rtfx + '×', record.note)).join(' · ') + '. ' + esc(speed.note) + (speed.named_upstream_only ? ' The link uses the named upstream model. The accuracy run and timing use their own runtime and weight revision metadata.' : '') : 'No sourced M4-family timing or reviewed deployment is available.'}</p>` +
+      `<p><strong>Speed column:</strong> ${esc(result.speedNote)} ${speedDetails}</p>` +
       (speed?.lineage
         ? `<p><strong>Deployment lineage:</strong> ${esc(speed.lineage.note)} Checked ${esc(speed.lineage.verified_on)}. ${speed.lineage.sources.map((url, i) => link({ url }, i === 0 ? 'Official model card' : 'Conversion / runtime source')).join(' · ')}. Q8 upstream revision: ${esc(speed.upstream_commit || 'unverified')}.</p>`
         : '') +
@@ -275,17 +301,24 @@
   function renderDecisionCells(row, data, result) {
     const speed = row.deployment?.speed,
       cost = row.deployment?.cost;
-    const speedCell = speed
-      ? link(
-          data.sources[speed.records[0].source_id],
-          (speed.proxy || speed.approximate ? '≈' : '') +
-            speedNumber(speed.low) +
-            (speed.low === speed.high ? '' : '–' + speedNumber(speed.high)) +
-            '×',
-          [speed.hardware_label, speed.runtime, speed.note].join(' · ')
-        ) +
-        `<small class="metric-kind">${esc(speed.hardware_label)} · ${speed.proxy ? 'alt. ' : ''}${speed.kind === 'two_clip_span' ? (speed.runtime.includes(' cpu ') ? 'CPU Q8' : 'Metal Q8') : 'MLX INT8'}</small>`
-      : '<span title="No sourced M4-family timing available">—</span>';
+    const speedCell =
+      speed?.kind === 'm4_projection'
+        ? link(
+            data.sources[speed.source_id],
+            '≈' + Math.round(speed.estimate) + '×',
+            `Low-confidence ${speed.hardware_label} estimate. Planning range ${Math.round(speed.low)}–${Math.round(speed.high)}×. See model details for the inputs.`
+          ) + `<small class="metric-kind">${esc(speed.hardware_label)} · estimate</small>`
+        : speed
+          ? link(
+              data.sources[speed.records[0].source_id],
+              (speed.proxy || speed.approximate ? '≈' : '') +
+                speedNumber(speed.low) +
+                (speed.low === speed.high ? '' : '–' + speedNumber(speed.high)) +
+                '×',
+              [speed.hardware_label, speed.runtime, speed.note].join(' · ')
+            ) +
+            `<small class="metric-kind">${esc(speed.hardware_label)} · ${speed.proxy ? 'alt. ' : ''}${speed.kind === 'two_clip_span' ? (speed.runtime.includes(' cpu ') ? 'CPU Q8' : 'Metal Q8') : 'MLX INT8'}</small>`
+          : '<span title="No sourced M4-family timing available">—</span>';
     const priceCell = usdPrice(row)
       ? link(
           data.sources[row.price.source_id],
@@ -337,7 +370,7 @@
       : [];
     const speedLabel = 'M4 speed ×';
     const speedNote =
-      'Published warm M4-family throughput. Hardware, runtime and workload vary by cell. Alternate deployments use related weights and a different runtime or precision.';
+      'M4-family throughput with estimate and alternate-runtime labels. Hardware, runtime and workload vary by cell.';
     const enteredRate = Number(options.hourlyRate);
     const hourlyRate =
       Number.isFinite(enteredRate) && enteredRate > 0 && enteredRate <= 1000 ? enteredRate : 1;

@@ -456,7 +456,9 @@ test('compact Details rounds size labels only and preserves precise size metadat
 test('M4 speed spans distinguish exact-upstream and reviewed-lineage English proxies from measured Q8 configurations', () => {
   const english = Speech.build(data, { compact: true });
   assert.equal(english.speedLabel, 'M4 speed ×');
-  const proxies = english.rows.filter((row) => row.benchmarkRank && row.deployment?.speed);
+  const proxies = english.rows.filter(
+    (row) => row.benchmarkRank && row.deployment?.speed?.kind === 'two_clip_span'
+  );
   for (const row of proxies) {
     const speed = row.deployment.speed;
     assert.equal(speed.proxy, true);
@@ -482,7 +484,9 @@ test('M4 speed spans distinguish exact-upstream and reviewed-lineage English pro
   ])
     assert.equal(find(english, id)?.deployment?.speed ?? null, null, id);
   const handy = Speech.build(data, { test: 'handy-fleurs-en', compact: true });
-  const measured = handy.rows.filter((row) => row.deployment?.speed && !row.deployment.speed.proxy);
+  const measured = handy.rows.filter(
+    (row) => row.deployment?.speed?.kind === 'two_clip_span' && !row.deployment.speed.proxy
+  );
   for (const row of measured) {
     assert.equal(row.deployment.speed.model, row.id);
     assert.equal(row.deployment.speed.status, 'observed');

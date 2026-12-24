@@ -4343,5 +4343,35 @@
     "verified_on": "2026-12-24",
     "quote": "Times are the median of 3 warm runs.",
     "note": "Apple M4 Pro, mlx-audio 8-bit, explicit English and clean mode. Four published median wall times from a 13-clip mostly synthetic set. Audio durations are rounded, so derived RTFx is approximate."
+  },
+  "open-asr-m4-projection-ishiki-h200": {
+    "title": "Ishiki-ASR-1.0 · maintainer H200 rerun",
+    "url": "https://github.com/huggingface/open_asr_leaderboard/pull/291#issuecomment-7102513719",
+    "kind": "official",
+    "publication_operator": "benchmark_maintainer",
+    "measurement_operator": "Open ASR Leaderboard maintainers",
+    "verified_on": "2026-12-24",
+    "quote": "RTFx (mine, h200)",
+    "note": "H200 rerun of the tested Ishiki checkpoint. Five shared split RTFx values are inputs to the M4 estimate."
+  },
+  "open-asr-m4-projection-aispeech-h200": {
+    "title": "AISpeech ASR 1206 HF · maintainer H200 rerun",
+    "url": "https://github.com/huggingface/open_asr_leaderboard/pull/326#issuecomment-7675900616",
+    "kind": "official",
+    "publication_operator": "benchmark_maintainer",
+    "measurement_operator": "Open ASR Leaderboard maintainers",
+    "verified_on": "2026-12-24",
+    "quote": "num_beams=3",
+    "note": "H200 rerun with batch 64 on the shared splits. The author confirms identical weights and generation configuration between the two pinned Hub revisions."
+  },
+  "open-asr-m4-projection-oruk-h200": {
+    "title": "OrukQwen ASR 1.7B · maintainer H200 rerun",
+    "url": "https://github.com/huggingface/open_asr_leaderboard/pull/268#issuecomment-6923705856",
+    "kind": "official",
+    "publication_operator": "benchmark_maintainer",
+    "measurement_operator": "Open ASR Leaderboard maintainers",
+    "verified_on": "2026-12-24",
+    "quote": "RTFx (mine)",
+    "note": "H200 rerun of the submitted OrukQwen evaluation. Five shared split RTFx values are inputs to the M4 estimate."
   }
 }

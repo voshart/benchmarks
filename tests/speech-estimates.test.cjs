@@ -134,6 +134,50 @@ test('additional M4 catalog cells preserve exact revision, hardware, backend and
   }
 });
 
+test('GPU-derived M4 estimates stay conditional and yield to a measured workload', () => {
+  const inputs = data.m4Estimates;
+  const table = Speech.build(data, { compact: true });
+  const observedAnchor = [36.16, 44.31];
+  for (const [id, input] of Object.entries(inputs.models)) {
+    const row = table.rows.find((item) => item.id === id);
+    const speed = row.deployment.speed;
+    assert.equal(speed.status, 'assumed');
+    assert.equal(speed.kind, 'm4_projection');
+    assert.equal(speed.hardware_label, 'M4 Max');
+    assert.equal(row.deployment.cost, null);
+    assert.equal(speed.source_id, input.source);
+    assert.deepEqual([speed.anchor.low, speed.anchor.high], observedAnchor);
+    assert.equal(speed.low, speed.estimate / input.range_factor);
+    assert.equal(speed.high, speed.estimate * input.range_factor);
+    const midpoint = (observedAnchor[0] + observedAnchor[1]) / 2;
+    const ratios = Object.entries(inputs.reference_gpu_rtfx)
+      .map(([split, value]) => input.gpu_rtfx[split] / value)
+      .sort((a, b) => a - b);
+    assert.equal(speed.estimate, ratios[2] * midpoint);
+    const html = Speech.renderRows({ ...table, rows: [row] }, data);
+    assert.match(html, /M4 Max · estimate/);
+    assert.match(html, /Low-confidence estimate/);
+    assert.match(html, /Qwen CSV omits hardware details/);
+  }
+  const id = Object.keys(inputs.models)[0];
+  const anchorRows = data.throughput.filter(
+    (record) =>
+      record.model === inputs.reference_model &&
+      record.hardware === 'm4-max' &&
+      record.runtime.includes('metal')
+  );
+  const newMeasurement = {
+    ...data,
+    throughput: [...data.throughput, ...anchorRows.map((record) => ({ ...record, model: id }))]
+  };
+  assert.equal(Estimates.getDeployment(newMeasurement, id, null).speed.status, 'observed');
+  const missingAnchor = {
+    ...data,
+    throughput: data.throughput.filter((record) => record.model !== inputs.reference_model)
+  };
+  assert.equal(Estimates.getDeployment(missingAnchor, id, Speech.selectSize(data, id)).speed, null);
+});
+
 test('memory is a parameter floor, never file-size VRAM; exact Whisper documentation only', () => {
   const noSize = Estimates.getDeployment(data, model, { download_mb: 999 });
   assert.equal(noSize.memory, null);

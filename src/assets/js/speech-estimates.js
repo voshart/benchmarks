@@ -157,6 +157,36 @@
     return null;
   }
 
+  function projectedM4(data, model) {
+    const inputs = data.m4Estimates;
+    const target = inputs?.models[model.id];
+    if (!target) return null;
+    const anchor = measuredM4(data, { id: inputs.reference_model });
+    if (!anchor?.reference) return null;
+    const ratios = Object.entries(inputs.reference_gpu_rtfx)
+      .map(([split, rtfx]) => target.gpu_rtfx[split] / rtfx)
+      .sort((a, b) => a - b);
+    const ratio = ratios[Math.floor(ratios.length / 2)];
+    const estimate = ((anchor.low + anchor.high) / 2) * ratio;
+    return {
+      low: estimate / target.range_factor,
+      high: estimate * target.range_factor,
+      estimate,
+      model: model.id,
+      kind: 'm4_projection',
+      status: 'assumed',
+      approximate: true,
+      hardware_label: anchor.hardware_label,
+      runtime: 'Hypothetical optimized single-stream Mac runtime',
+      source_id: target.source,
+      reference_gpu_source: inputs.reference_gpu_source,
+      anchor,
+      ratio,
+      range_factor: target.range_factor,
+      note: target.note
+    };
+  }
+
   function getDeployment(data, model, size, { hourlyRate = 1 } = {}) {
     if (typeof model === 'string') model = (data.models || []).find((m) => m.id === model);
     if (!model || model.access !== 'open') return null;
@@ -203,6 +233,7 @@
           speed = { ...reported, status: 'assumed', proxy: true, named_upstream_only: true };
       }
     }
+    speed ??= projectedM4(data, model);
     const cost =
       speed?.reference && positive(hourlyRate)
         ? {

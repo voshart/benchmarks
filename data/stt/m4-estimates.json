@@ -1,0 +1,31 @@
+{
+  "reference_model": "stt-handy-qwen3-asr-1-7b-q8-0",
+  "reference_gpu_source": "open-asr-2026-10-17",
+  "reference_gpu_rtfx": {
+    "ami": 709.9597,
+    "earnings22": 446.0806,
+    "gigaspeech": 752.4185,
+    "spgispeech": 941.0222,
+    "voxpopuli": 398.2531
+  },
+  "models": {
+    "stt-ishiki-asr-1-0": {
+      "source": "open-asr-m4-projection-ishiki-h200",
+      "gpu_rtfx": {"ami": 187, "earnings22": 133, "gigaspeech": 269, "spgispeech": 310, "voxpopuli": 201},
+      "range_factor": 3,
+      "note": "The rerun used an NVIDIA H200. This 13.31B checkpoint routes and combines several component recognizers, so single-stream performance depends on the port, routing and available unified memory. The wider range reflects those additional unknowns."
+    },
+    "stt-aispeech-asr-1206-hf": {
+      "source": "open-asr-m4-projection-aispeech-h200",
+      "gpu_rtfx": {"ami": 255.7, "earnings22": 205.6, "gigaspeech": 260.5, "spgispeech": 325.3, "voxpopuli": 287.7},
+      "range_factor": 2,
+      "note": "The H200 source uses three-beam decoding and batch 64. A single-stream Mac port may scale differently, especially if it uses greedy decoding."
+    },
+    "stt-orukqwen-asr-1-7b": {
+      "source": "open-asr-m4-projection-oruk-h200",
+      "gpu_rtfx": {"ami": 657.55, "earnings22": 429.23, "gigaspeech": 690.04, "spgispeech": 763.23, "voxpopuli": 372.64},
+      "range_factor": 2,
+      "note": "OrukQwen uses the Qwen3-ASR architecture. Its H200 run uses BF16, batch 256 and greedy decoding. An optimized Mac port would use a different runtime and precision."
+    }
+  }
+}
