@@ -1,0 +1,214 @@
+---
+permalink: /extraction/index.html
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Web content extraction benchmarks · Voshart</title>
+    <meta
+      name="description"
+      content="Compare web article extractors on news, mixed pages, text loss and table structure. Inspect published scores, configurations and source differences."
+    />
+    <link rel="canonical" href="https://bench.voshart.com/extraction/" />
+    <link rel="stylesheet" href="{{ '/assets/css/benchmark.css' | assetUrl }}" />
+    <link rel="stylesheet" href="{{ '/assets/css/extraction.css' | assetUrl }}" />
+    <script>
+      (function () {
+        try {
+          document.documentElement.dataset.theme =
+            localStorage.getItem('bench-theme') ||
+            (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="extraction-page">
+    <main>
+      <header class="hero">
+        <div>
+          <small class="eyebrow"
+            ><a href="/">Voshart / Benchmarks</a> · <a href="/ocr/">OCR</a> ·
+            <a href="/stt/">Speech</a> · <a href="/svg/">SVG tracers</a></small
+          >
+          <h1>Web extraction benchmarks</h1>
+          <p>How much of a page survives when an extractor removes the clutter?</p>
+        </div>
+        <button
+          class="quiet interactive"
+          id="themeToggle"
+          type="button"
+          aria-label="Toggle light and dark mode"
+        >
+          Theme
+        </button>
+      </header>
+      <nav class="views" aria-label="Benchmark reports">
+        {% for report in extraction.reports %}
+          <a href="#{{ report.id }}">{{ report.tab }}</a>
+        {% endfor %}
+      </nav>
+      <div class="controls interactive">
+        <input
+          id="search"
+          type="search"
+          placeholder="Search extractors…"
+          aria-label="Search extractors and configurations"
+        />
+        <button type="button" id="reset">Reset</button>
+        <span role="status" id="status"></span>
+      </div>
+      {% for report in extraction.reports %}
+        <section class="report" id="{{ report.id }}" aria-labelledby="heading-{{ report.id }}">
+          <h2 id="heading-{{ report.id }}">{{ report.title }}</h2>
+          <p class="description">{{ report.summary }}</p>
+          <div
+            class="table-scroll"
+            tabindex="0"
+            role="region"
+            aria-label="{{ report.tab }} results, scroll for more columns"
+          >
+            <table style="--metrics: {{ report.columns.length }}">
+              <thead>
+                <tr>
+                  <th scope="col">
+                    <button type="button" data-sort="name" disabled>Extractor</button>
+                  </th>
+                  {% for col in report.columns %}
+                    <th
+                      scope="col"
+                      title="{{ col.description }}"
+                      {% if loop.first %}aria-sort="{% if col.lower %}ascending{% else %}descending{% endif %}"{% endif %}
+                    >
+                      <button
+                        type="button"
+                        data-sort="{{ loop.index }}"
+                        data-default="{% if col.lower %}ascending{% else %}descending{% endif %}"
+                        disabled
+                      >
+                        {{ col.label }} {% if col.lower %}↓{% else %}↑{% endif %}
+                      </button>
+                    </th>
+                  {% endfor %}
+                </tr>
+              </thead>
+              <tbody>
+                {% for row in report.rows %}
+                  {% set detail = report.id + '-row-' + loop.index %}
+                  <tr data-name="{{ row.name | escape }}" data-config="{{ row.config | escape }}">
+                    <th scope="row">
+                      <button
+                        type="button"
+                        class="extractor"
+                        popovertarget="{{ detail }}"
+                        aria-label="Details for {{ row.name | escape }}, {{ row.config | escape }}"
+                      >
+                        <span class="position">{{ row.rank or '—' }}</span>
+                        <span
+                          >{{ row.name | escape }} <span class="info">ⓘ</span
+                          ><small>{{ row.config | escape }}</small></span
+                        >
+                      </button>
+                      <div class="rank-note" id="{{ detail }}" popover>
+                        <button
+                          class="rank-note-close"
+                          type="button"
+                          popovertarget="{{ detail }}"
+                          popovertargetaction="hide"
+                          aria-label="Close details"
+                        >
+                          ×
+                        </button>
+                        <h3>{{ row.name | escape }}</h3>
+                        <p>{{ row.config | escape }} · {{ row.attribution }}</p>
+                        <dl>
+                          {% for cell in row.cells %}
+                            <dt>{{ report.columns[loop.index0].description }}</dt>
+                            <dd>
+                              {{ cell.label }}{% if cell.sd %}&nbsp;± {{ cell.sd }}{% endif %}
+                            </dd>
+                          {% endfor %}
+                        </dl>
+                        {% if report.spread %}
+                          <p>± {{ report.spread }} in percentage points.</p>
+                        {% endif %}
+                        <p>{{ report.note }}</p>
+                        <p>
+                          {{ report.operator }} ·
+                          <a href="{{ report.url }}">{{ report.location }}</a>
+                        </p>
+                      </div>
+                    </th>
+                    {% for cell in row.cells %}
+                      <td
+                        {% if cell.rank %}
+                          class="score" style="--shade: {{ cell.shade }}%"
+                          data-value="{{ cell.value }}" data-rank="{{ cell.rank }}"
+                        {% endif %}
+                      >
+                        {{ cell.label }}
+                      </td>
+                    {% endfor %}
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+            <p hidden class="empty">
+              No matching extractors in this report. Try another name or reset the search.
+            </p>
+          </div>
+          <p class="key">
+            ↑ higher is better · ↓ lower is better · — unavailable · ⓘ configuration and source
+          </p>
+          <p class="source">
+            {{ report.operator }} · <a href="{{ report.url }}">{{ report.location }}</a>
+          </p>
+          <details class="method">
+            <summary>Scoring and limitations</summary>
+            <p>{{ report.note }}</p>
+            <dl>
+              {% for col in report.columns %}
+                <dt>{{ col.label }}</dt>
+                <dd>{{ col.description }}</dd>
+              {% endfor %}
+            </dl>
+            <p>
+              Ranks follow the selected metric across the entire report. Ties share a rank. Search
+              keeps ranks and shading fixed. Blue intensity shows the range within each column.
+              Different studies use different scoring rules, even on the same pages.
+            </p>
+          </details>
+        </section>
+      {% endfor %}
+      <details class="method">
+        <summary>Reading these scores for research</summary>
+        <p>
+          Recall measures how much reference material survives. Precision measures how much of the
+          extracted text belongs in the reference. F1 balances the two. A converter that keeps a
+          whole page can score well on recall while retaining ads and navigation.
+        </p>
+        <p>
+          For reporting, check the byline, dates, captions, source links, corrections and quoted
+          passages against a saved copy of the original page. A high text score can hide a missing
+          sentence. These studies do not certify exact quotation or complete source preservation.
+        </p>
+        <p>
+          The results come from the linked publications. We have not rerun them. A report may
+          evaluate its authors’ own software alongside competing tools. Each configuration stays in
+          its published comparison group.
+        </p>
+      </details>
+      <footer>
+        Evidence snapshot {{ extraction.snapshot_date }} ·
+        <a href="/extraction/data.json" download="web-extraction-results.json">Download JSON</a> ·
+        <a href="https://github.com/voshart/benchmarks/tree/main/data/extraction"
+          >Source data & methodology</a
+        >
+        · <a href="/">All benchmarks</a>
+      </footer>
+    </main>
+    <script defer src="{{ '/assets/js/extraction-page.js' | assetUrl }}"></script>
+  </body>
+</html>

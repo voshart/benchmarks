@@ -21,3 +21,5 @@ console.log(
 );
 const svg = loadSVG();
 console.log(`Validated ${svg.runs.length} SVG comparison groups.`);
+const extraction = require('../lib/load-extraction.cjs').loadExtraction();
+console.log(`Validated ${extraction.reports.length} web extraction reports.`);

@@ -1,0 +1,261 @@
+{
+  "snapshot_date": "2026-12-25",
+  "unit": "percent",
+  "reports": [
+    {
+      "id": "mixed",
+      "tab": "Mixed web",
+      "title": "WebforAI · Main content",
+      "operator": "WebforAI team",
+      "url": "https://github.com/inaridiy/webforai/blob/88166b0d7f34b7eb0996fef434502b61502d4a01/site/docs/pages/benchmarks.mdx",
+      "location": "Reference sets and failure counts · 1 Dec 2026",
+      "summary": "Loss counts pages missing more than half the reference text. Miss counts pages with an F1 score below 20%.",
+      "note": "WCXB uses 511 held-out pages. WebMainBench uses 7,809 pages and helped guide development. WCEB covers 3,985 mostly older news pages, including Scrapinghub. Scores average token F1 across pages. Cached HTML omits live styles that Defuddle can use. Full-page conversion can retain unrelated text.",
+      "columns": [
+        {"id":"wcxb","label":"WCXB F1","description":"WCXB test · mean token F1","decimals":1,"lower":false},
+        {"id":"main","label":"WebMain F1","description":"WebMainBench · mean token F1","decimals":1,"lower":false},
+        {"id":"wceb","label":"WCEB F1","description":"WCEB · mean token F1","decimals":1,"lower":false},
+        {"id":"wcxbLoss","label":"WCXB loss","description":"WCXB test · pages with recall below 50%","decimals":1,"lower":true},
+        {"id":"mainLoss","label":"WebMain loss","description":"WebMainBench · pages with recall below 50%","decimals":1,"lower":true},
+        {"id":"wcxbMiss","label":"WCXB miss","description":"WCXB test · pages with F1 below 20%","decimals":1,"lower":true},
+        {"id":"mainMiss","label":"WebMain miss","description":"WebMainBench · pages with F1 below 20%","decimals":1,"lower":true}
+      ],
+      "rows": [
+        {"name":"WebforAI","config":"5.2 · default","attribution":"Author","values":[87.9,86.1,89.7,4.5,5,2,2.7]},
+        {"name":"WebforAI","config":"5.2 · comments","attribution":"Author","values":[87.2,86.4,92.3,null,null,null,null]},
+        {"name":"WebforAI","config":"5.2 · lite","attribution":"Author","values":[87.8,85.5,null,4.7,5.3,2.2,2.8]},
+        {"name":"Trafilatura","config":"2.3.1 · Markdown defaults","attribution":"Competitor baseline","values":[86,81.4,90,8,10.2,3.5,5.4]},
+        {"name":"Defuddle","config":"0.19.6 · linkedom 0.18.13, sync","attribution":"Competitor baseline","values":[85.5,77.8,82,7.8,11.5,3.9,9.5]},
+        {"name":"Readability + Turndown","config":"0.6.0 + 7.2.4 · jsdom 30.0.1, GFM","attribution":"Competitor baseline","values":[83.1,81,88,12.7,12.6,5.5,6.4]},
+        {"name":"Turndown","config":"7.2.4 · full page, GFM","attribution":"Competitor baseline","values":[71,64.3,67.6,1.6,2.5,4.7,10.3]}
+      ]
+    },
+    {
+      "id": "news",
+      "tab": "News",
+      "title": "Fundus · News articles",
+      "operator": "Fundus authors",
+      "url": "https://aclanthology.org/2024.acl-demos.29.pdf#page=5",
+      "location": "ACL 2024 · Table 4 and Appendix C",
+      "summary": "80 stories from 16 English-language publishers. The reference excludes headlines, captions and tables.",
+      "note": "The authors sampled five stories per supported publisher after writing the site rules. Each article gets its best ROUGE-LSum F1 over allowed choices of optional paragraphs. Reported values are article means. These scores do not establish performance on other outlets. Software versions are unspecified in the results table.",
+      "spread": "Standard deviation across articles",
+      "columns": [
+        {"id":"f1","label":"F1","description":"ROUGE-LSum F1","decimals":2,"lower":false},
+        {"id":"precision","label":"Precision","description":"ROUGE-LSum precision","decimals":2,"lower":false},
+        {"id":"recall","label":"Recall","description":"ROUGE-LSum recall","decimals":2,"lower":false}
+      ],
+      "rows": [
+        {"name":"Fundus","config":"Publisher-specific rules","attribution":"Author","values":[97.69,99.89,96.75],"sd":[9.75,0.57,12.75]},
+        {"name":"Trafilatura","config":"Generic · paper configuration","attribution":"Competitor baseline","values":[89.81,90.54,93.23],"sd":[23.69,18.86,23.81]},
+        {"name":"BTE","config":"Generic · paper configuration","attribution":"Competitor baseline","values":[87.14,81.09,98.23],"sd":[15.48,19.41,8.61]},
+        {"name":"jusText","config":"Generic · paper configuration","attribution":"Competitor baseline","values":[86.96,86.51,90.23],"sd":[19.76,18.92,20.61]},
+        {"name":"news-please","config":"Generic · paper configuration","attribution":"Competitor baseline","values":[85.81,92.26,86.38],"sd":[23.29,12.4,27.59]},
+        {"name":"BoilerNet","config":"Generic · paper configuration","attribution":"Competitor baseline","values":[85.77,84.73,90.66],"sd":[20.28,20.82,21.05]},
+        {"name":"Boilerpipe","config":"Generic · paper configuration","attribution":"Competitor baseline","values":[79.9,82.89,82.11],"sd":[25.86,20.65,29.99]}
+      ]
+    },
+    {
+      "id": "articles",
+      "tab": "Article body",
+      "title": "Scrapinghub · Article extraction",
+      "operator": "Scrapinghub / Zyte benchmark contributors",
+      "url": "https://github.com/scrapinghub/article-extraction-benchmark/blob/4a3bc979f76c0df73cb95fe272e2fc1b96f9f010/README.rst",
+      "location": "Latest evaluation table · revision 4a3bc97",
+      "summary": "181 articles. Recall measures how much of the article survived. Exact matches require the same words in order.",
+      "note": "Only the body is scored. The scorer compares overlapping groups of four words and takes the harmonic mean of average precision and recall. Exact matches ignore punctuation and whitespace. Generic HTML converters are included as baselines. Earlier runs are excluded. Individual execution operators are not identified in the table.",
+      "spread": "Bootstrap standard deviation",
+      "columns": [
+        {"id":"f1","label":"F1","description":"Four-word F1","decimals":1,"lower":false},
+        {"id":"precision","label":"Precision","description":"Share of extracted word groups in the reference","decimals":1,"lower":false},
+        {"id":"recall","label":"Recall","description":"Share of reference word groups recovered","decimals":1,"lower":false},
+        {"id":"exact","label":"Exact","description":"Articles with identical token sequences","decimals":1,"lower":false}
+      ],
+      "rows": [
+        {"name":"august","config":"2.4.0","attribution":"Published baseline","values":[47.1,31.2,95.5,0],"sd":[1.8,1.5,0.5,0]},
+        {"name":"beautifulsoup","config":"4.13.5","attribution":"Published baseline","values":[66.5,49.9,99.4,0],"sd":[1.5,1.7,0.1,0]},
+        {"name":"boilerpipe_rs","config":"0.6.0","attribution":"Published baseline","values":[73.9,76.1,71.7,0],"sd":[2.2,2.2,2.7,0]},
+        {"name":"dom_smoothie","config":"0.14.0","attribution":"Published baseline","values":[86.5,78.5,96.3,5.5],"sd":[0.8,1.2,0.5,1.8]},
+        {"name":"fast_html2md","config":"0.0.58","attribution":"Published baseline","values":[51.5,35.1,96.7,0],"sd":[1.8,1.6,0.3,0]},
+        {"name":"go_domdistiller","config":"25b8d04","attribution":"Published baseline","values":[92.7,90.1,95.6,6.1],"sd":[0.7,1,1,1.8]},
+        {"name":"go_readability","config":"9f5bf5c","attribution":"Published baseline","values":[93.4,90,97.1,18.8],"sd":[0.9,1.1,0.9,2.9]},
+        {"name":"Readeck Go Readability","config":"fb0fbc5","attribution":"Published baseline","values":[94.7,91.4,98.2,16.6],"sd":[0.5,0.8,0.4,2.7]},
+        {"name":"Go-Trafilatura","config":"ae7ea06","attribution":"Published baseline","values":[96,94,98,28.7],"sd":[0.7,0.9,0.6,3.3]},
+        {"name":"goose3","config":"3.1.20","attribution":"Published baseline","values":[89.6,94,85.6,23.2],"sd":[1.5,1.3,2,3.2]},
+        {"name":"htmd","config":"0.5.0","attribution":"Published baseline","values":[18.4,10.2,97,0],"sd":[1.4,0.8,0.3,0]},
+        {"name":"html-text","config":"0.7.0","attribution":"Published baseline","values":[66.5,50,99.4,0],"sd":[1.5,1.7,0.1,0]},
+        {"name":"html2md_rs","config":"0.10.2","attribution":"Published baseline","values":[15,14.2,16,0],"sd":[2.1,3.1,2.6,0]},
+        {"name":"html2text","config":"2025.4.15","attribution":"Published baseline","values":[66.2,49.9,98.3,0],"sd":[1.6,1.8,0.2,0]},
+        {"name":"html2text_rs","config":"0.16.7","attribution":"Published baseline","values":[43.8,28.3,96.5,0],"sd":[1.8,1.5,0.4,0]},
+        {"name":"inscriptis","config":"2.6.0","attribution":"Published baseline","values":[67.9,51.7,99.2,0],"sd":[1.5,1.8,0.1,0]},
+        {"name":"justext","config":"3.0.2","attribution":"Published baseline","values":[80.4,85.8,75.6,8.8],"sd":[1.8,1.6,2.8,2.1]},
+        {"name":"llm_readability","config":"0.0.13","attribution":"Published baseline","values":[82.9,85.1,80.9,7.7],"sd":[2,1.9,2.6,2]},
+        {"name":"mdka","config":"1.6.5","attribution":"Published baseline","values":[43.5,28.5,91.4,0],"sd":[1.8,1.5,1.4,0]},
+        {"name":"nanohtml2text","config":"0.2.1","attribution":"Published baseline","values":[46.9,30.9,97.3,0],"sd":[1.8,1.5,0.2,0]},
+        {"name":"Readability-lxml","config":"0.8.4.1","attribution":"Published baseline","values":[92.2,91.3,93.1,31.5],"sd":[1.3,1.4,1.5,3.4]},
+        {"name":"Mozilla Readability","config":"0.6.0","attribution":"Published baseline","values":[94.7,91.4,98.2,16.6],"sd":[0.5,0.8,0.3,2.8]},
+        {"name":"readability_rs","config":"0.3.0","attribution":"Published baseline","values":[87.3,90.6,84.3,22.7],"sd":[1.7,1.5,2.3,3.1]},
+        {"name":"readabilityrs","config":"0.1.2","attribution":"Published baseline","values":[83.2,74.5,94.3,2.8],"sd":[1.2,1.5,1.1,1.2]},
+        {"name":"readable_readability","config":"0.4.0","attribution":"Published baseline","values":[88.4,88.6,88.1,17.7],"sd":[1.5,1.5,2,2.8]},
+        {"name":"rs-trafilatura","config":"9261e08","attribution":"Published baseline","values":[97,95.1,99,28.7],"sd":[0.4,0.6,0.3,3.2]},
+        {"name":"Trafilatura","config":"2.0.0","attribution":"Published baseline","values":[95.8,93.8,97.8,29.3],"sd":[0.6,0.9,0.6,3.4]},
+        {"name":"xpath-text","config":"5.4.0","attribution":"Published baseline","values":[39.4,24.6,99.2,0],"sd":[1.9,1.5,0.1,0]}
+      ]
+    },
+    {
+      "id": "wcxb",
+      "tab": "WCXB site",
+      "title": "WCXB · Web Content Extraction Benchmark · Site",
+      "operator": "Murrough Foley · rs-trafilatura author",
+      "url": "https://webcontentextraction.org/",
+      "location": "WCXB website · leaderboard, page types, hybrid and held-out results",
+      "summary": "Word F1 on 511 held-out pages and 1,497 development pages. The seven page types break down the development set.",
+      "note": "The hybrid sends roughly 8% of pages to MinerU. The website and repository disagree on several scores, including the held-out rs-trafilatura result. Compare the reports separately. Unspecified builds may differ.",
+      "columns": [
+        {"id":"test","label":"Test","description":"Held-out set · 511 pages","decimals":1,"lower":false},
+        {"id":"dev","label":"Dev","description":"Development set · 1,497 pages","decimals":1,"lower":false},
+        {"id":"articles","label":"Articles","description":"Development · 793 articles","decimals":1,"lower":false},
+        {"id":"docs","label":"Docs","description":"Development · 91 docs","decimals":1,"lower":false},
+        {"id":"services","label":"Services","description":"Development · 165 services","decimals":1,"lower":false},
+        {"id":"forums","label":"Forums","description":"Development · 113 forums","decimals":1,"lower":false},
+        {"id":"collections","label":"Collections","description":"Development · 117 collections","decimals":1,"lower":false},
+        {"id":"listings","label":"Listings","description":"Development · 99 listings","decimals":1,"lower":false},
+        {"id":"products","label":"Products","description":"Development · 119 products","decimals":1,"lower":false}
+      ],
+      "rows": [
+        {"name":"rs-trafilatura","config":"Rule+ML · website","attribution":"Author","values":[90.3,85.9,93.2,93.1,84.3,79.2,71.3,70.4,67]},
+        {"name":"MinerU-HTML (0.6B)","config":"Neural · website","attribution":"Competitor baseline","values":[null,82.7,92.8,83.8,82.4,79.4,50.6,71,61.9]},
+        {"name":"Resiliparse","config":"Rule · website","attribution":"Competitor baseline","values":[81.7,79.7,87.1,88.3,81.5,75.8,58.6,62,60.8]},
+        {"name":"Trafilatura","config":"Rule · website","attribution":"Competitor baseline","values":[84.1,79.1,92.4,88.8,75.1,57.5,51.8,55,56.2]},
+        {"name":"dom-smoothie","config":"Rule · website","attribution":"Competitor baseline","values":[81.7,76.2,null,null,null,null,null,null,null]},
+        {"name":"ReaderLM-v2 (1.5B)","config":"Neural · website","attribution":"Competitor baseline","values":[null,74.1,88,77.6,70.8,58.9,41.5,57.8,46.4]},
+        {"name":"dom-content-extraction","config":"Rule · website","attribution":"Competitor baseline","values":[null,73.1,null,null,null,null,null,null,null]},
+        {"name":"Newspaper4k","config":"Rule · website","attribution":"Competitor baseline","values":[76.2,72,null,null,null,null,null,null,null]},
+        {"name":"magic-html","config":"Rule · website","attribution":"Competitor baseline","values":[null,71.9,null,null,null,null,null,null,null]},
+        {"name":"jusText","config":"Rule · website","attribution":"Competitor baseline","values":[null,70.7,null,null,null,null,null,null,null]},
+        {"name":"BoilerPy3","config":"Rule · website","attribution":"Competitor baseline","values":[null,68.7,null,null,null,null,null,null,null]},
+        {"name":"Readability","config":"Rule · website","attribution":"Competitor baseline","values":[73.6,67.4,null,null,null,null,null,null,null]},
+        {"name":"Goose3","config":"Rule · website","attribution":"Competitor baseline","values":[69.4,65.1,null,null,null,null,null,null,null]},
+        {"name":"rs-trafilatura + MinerU","config":"Hybrid · website","attribution":"Author","values":[91,86.2,null,null,null,null,null,null,null]}
+      ]
+    },
+    {
+      "id": "wcxb-repo",
+      "tab": "WCXB repo",
+      "title": "WCXB · Web Content Extraction Benchmark · Repository",
+      "operator": "Murrough Foley · rs-trafilatura author",
+      "url": "https://github.com/Murrough-Foley/web-content-extraction-benchmark/blob/c039d5ee9f5a3a984a0e167e63aacd04e76e78a9/README.md",
+      "location": "WCXB README · baseline results and held-out test",
+      "summary": "Word F1 on 511 held-out pages and 1,497 development pages. The seven page types break down the development set.",
+      "note": "The hybrid sends roughly 8% of pages to MinerU. The website and repository disagree on several scores, including the held-out rs-trafilatura result. Compare the reports separately. Unspecified builds may differ.",
+      "columns": [
+        {"id":"test","label":"Test","description":"Held-out set · 511 pages","decimals":1,"lower":false},
+        {"id":"dev","label":"Dev","description":"Development set · 1,497 pages","decimals":1,"lower":false},
+        {"id":"articles","label":"Articles","description":"Development · 793 articles","decimals":1,"lower":false},
+        {"id":"docs","label":"Docs","description":"Development · 91 docs","decimals":1,"lower":false},
+        {"id":"services","label":"Services","description":"Development · 165 services","decimals":1,"lower":false},
+        {"id":"forums","label":"Forums","description":"Development · 113 forums","decimals":1,"lower":false},
+        {"id":"collections","label":"Collections","description":"Development · 117 collections","decimals":1,"lower":false},
+        {"id":"listings","label":"Listings","description":"Development · 99 listings","decimals":1,"lower":false},
+        {"id":"products","label":"Products","description":"Development · 119 products","decimals":1,"lower":false}
+      ],
+      "rows": [
+        {"name":"rs-trafilatura","config":"Rule+ML · repository","attribution":"Author","values":[89.3,85.9,93.2,93.2,84.4,80.8,71.6,70.7,64.1]},
+        {"name":"MinerU-HTML (0.6B)","config":"Neural · repository","attribution":"Competitor baseline","values":[null,82.7,92.8,83.8,82.4,79.4,50.6,71,61.9]},
+        {"name":"Trafilatura","config":"Rule · repository","attribution":"Competitor baseline","values":[83.3,79.1,92.6,88.8,76.3,58.5,55.3,58.9,56.7]},
+        {"name":"dom-smoothie","config":"Rule · repository","attribution":"Competitor baseline","values":[80.8,76.2,90.8,86.8,71.4,53,50.4,59.6,50.2]},
+        {"name":"ReaderLM-v2 (1.5B)","config":"Neural · repository","attribution":"Competitor baseline","values":[null,74.1,null,null,null,null,null,null,null]},
+        {"name":"Newspaper4k","config":"Rule · repository","attribution":"Competitor baseline","values":[null,72,null,null,null,null,null,null,null]},
+        {"name":"magic-html","config":"Rule · repository","attribution":"Competitor baseline","values":[null,71.9,null,null,null,null,null,null,null]},
+        {"name":"jusText","config":"Rule · repository","attribution":"Competitor baseline","values":[null,70.7,null,null,null,null,null,null,null]},
+        {"name":"BoilerPy3","config":"Rule · repository","attribution":"Competitor baseline","values":[null,68.7,null,null,null,null,null,null,null]},
+        {"name":"Readability","config":"Rule · repository","attribution":"Competitor baseline","values":[72.6,67.5,82.5,73.6,60.4,46.6,44.5,49.6,40.7]},
+        {"name":"Goose3","config":"Rule · repository","attribution":"Competitor baseline","values":[null,65.2,null,null,null,null,null,null,null]}
+      ]
+    },
+    {
+      "id": "mineru",
+      "tab": "WebMainBench",
+      "title": "WebMainBench · MinerU-HTML",
+      "operator": "OpenDataLab · MinerU-HTML team",
+      "url": "https://github.com/opendatalab/MinerU-HTML/blob/4bdce7cafab44bfeba0b40f53714fe83daefcfd8/README.md",
+      "location": "MinerU-HTML v1.1 · primary evaluation",
+      "summary": "7,809 pages across 46 languages. ROUGE-N F1 measures overlap after conversion to Markdown.",
+      "note": "DeepSeek and GPT-5 classify HTML inside the MinerU pipeline. The WebMainBench repository labels its DeepSeek row V3.2 and reports a slightly different Readability score. Keep both reports separate. The source does not pin every baseline build or API snapshot.",
+      "columns": [
+        {"id":"rouge","label":"ROUGE-N F1","description":"WebMainBench v1.1 · ROUGE-N F1","decimals":2,"lower":false}
+      ],
+      "rows": [
+        {"name":"DeepSeek-V3","config":"MinerU pipeline","attribution":"Competitor baseline","values":[90.98]},
+        {"name":"GPT-5","config":"MinerU pipeline","attribution":"Competitor baseline","values":[90.24]},
+        {"name":"MinerU-HTML","config":"v1.1 · Qwen3.5-0.8B","attribution":"Author","values":[90.42]},
+        {"name":"MinerU-HTML","config":"v1.1 · Hunyuan-0.5B","attribution":"Author","values":[90.01]},
+        {"name":"Magic-HTML","config":"Version unreported","attribution":"Competitor baseline","values":[71.38]},
+        {"name":"Readability","config":"Version unreported","attribution":"Competitor baseline","values":[65.42]},
+        {"name":"Trafilatura","config":"Version unreported","attribution":"Competitor baseline","values":[64.02]},
+        {"name":"Resiliparse","config":"Version unreported","attribution":"Competitor baseline","values":[62.9]},
+        {"name":"html2text","config":"Version unreported","attribution":"Competitor baseline","values":[60.42]},
+        {"name":"BoilerPy3","config":"Version unreported","attribution":"Competitor baseline","values":[54.34]},
+        {"name":"GNE","config":"Version unreported","attribution":"Competitor baseline","values":[51.71]},
+        {"name":"news-please","config":"Version unreported","attribution":"Competitor baseline","values":[50.32]},
+        {"name":"justText","config":"Version unreported","attribution":"Competitor baseline","values":[47.82]},
+        {"name":"Goose3","config":"Version unreported","attribution":"Competitor baseline","values":[43.71]},
+        {"name":"ReaderLM-v2","config":"Version unreported","attribution":"Competitor baseline","values":[22.79]}
+      ]
+    },
+    {
+      "id": "difficulty",
+      "tab": "Difficulty",
+      "title": "WebMainBench · Difficulty",
+      "operator": "OpenDataLab · WebMainBench contributors",
+      "url": "https://github.com/opendatalab/WebMainBench/blob/4c9f1d945e3d6059f9cebc9422de7291b0ea7cdb/README.md",
+      "location": "WebMainBench README · full dataset, Dripper Table 2 and htmlsift addendum",
+      "summary": "ROUGE-N F1 on 7,809 pages, split by the benchmark’s three difficulty levels.",
+      "note": "DeepSeek, GPT-5 and Gemini replace the model inside Dripper. The project added htmlsift separately. The MinerU report uses a different DeepSeek label and Readability value. Where builds or run operators are unspecified, equivalence is unknown.",
+      "columns": [
+        {"id":"all","label":"All","description":"ROUGE-N F1 · All","decimals":2,"lower":false},
+        {"id":"simple","label":"Simple","description":"ROUGE-N F1 · Simple","decimals":2,"lower":false},
+        {"id":"mid","label":"Mid","description":"ROUGE-N F1 · Mid","decimals":2,"lower":false},
+        {"id":"hard","label":"Hard","description":"ROUGE-N F1 · Hard","decimals":2,"lower":false}
+      ],
+      "rows": [
+        {"name":"DeepSeek-V3.2","config":"Dripper pipeline","attribution":"Competitor baseline","values":[90.98,94.15,91.04,87.71]},
+        {"name":"GPT-5","config":"Dripper pipeline","attribution":"Competitor baseline","values":[90.24,93.82,90.42,86.38]},
+        {"name":"Gemini-2.5-Pro","config":"Dripper pipeline","attribution":"Competitor baseline","values":[89.79,93.45,89.78,86.1]},
+        {"name":"Dripper fallback","config":"Html+MD","attribution":"Author","values":[89.25,93.25,89.58,84.77]},
+        {"name":"Dripper (0.6B)","config":"Html+MD","attribution":"Author","values":[87.79,92.05,88.04,83.13]},
+        {"name":"htmlsift mini","config":"0.5.0 · CPU, zero-shot","attribution":"Additional published result","values":[85.1,89.22,85.24,80.76]},
+        {"name":"magic-html","config":"Html+MD","attribution":"Competitor baseline","values":[71.38,78.57,71.21,64.34]},
+        {"name":"Readability","config":"Html+MD","attribution":"Competitor baseline","values":[65.43,74.15,65.5,56.52]},
+        {"name":"Trafilatura","config":"Html+MD","attribution":"Competitor baseline","values":[64.02,73.09,64.17,54.66]},
+        {"name":"Resiliparse","config":"TEXT","attribution":"Competitor baseline","values":[62.9,71.4,63.23,53.88]}
+      ]
+    },
+    {
+      "id": "structure",
+      "tab": "Tables & code",
+      "title": "WebMainBench · Structured content",
+      "operator": "OpenDataLab · WebMainBench contributors",
+      "url": "https://github.com/opendatalab/WebMainBench/blob/4c9f1d945e3d6059f9cebc9422de7291b0ea7cdb/README.md",
+      "location": "WebMainBench README · fine-grained metrics",
+      "summary": "545 pages. Table text measures cell content, while TEDS measures similarity of table structure.",
+      "note": "Text, code, formulas and table text use normalized edit similarity. TEDS uses tree edits. Overall is the source’s mean of those five measures. These totals apply only to the structured subset. The table does not identify each run operator or every checkpoint.",
+      "columns": [
+        {"id":"overall","label":"Overall","description":"Reported mean of five measures","decimals":2,"lower":false},
+        {"id":"text","label":"Text","description":"Plain text similarity","decimals":2,"lower":false},
+        {"id":"table","label":"Table text","description":"Table text similarity","decimals":2,"lower":false},
+        {"id":"teds","label":"TEDS","description":"Table structure similarity","decimals":2,"lower":false},
+        {"id":"code","label":"Code","description":"Code similarity","decimals":2,"lower":false},
+        {"id":"formula","label":"Formulas","description":"Formula similarity","decimals":2,"lower":false}
+      ],
+      "rows": [
+        {"name":"mineru-html","config":"4.1.1","attribution":"Published baseline","values":[82.56,86.21,67.8,73.88,90.93,93.99]},
+        {"name":"htmlsift mini","config":"0.5.0","attribution":"Published baseline","values":[65.77,78.28,36.51,61.15,82.56,70.35]},
+        {"name":"magic-html","config":"0.1.5","attribution":"Published baseline","values":[49.96,78,26.38,40.06,41.5,63.85]},
+        {"name":"trafilatura (md)","config":"2.0.0","attribution":"Published baseline","values":[40.13,78.26,12.02,29.99,18.01,62.37]},
+        {"name":"resiliparse","config":"0.14.5","attribution":"Published baseline","values":[28.98,74.35,0,0,4.22,66.31]},
+        {"name":"trafilatura (txt)","config":"2.0.0","attribution":"Published baseline","values":[37.18,78.19,12.78,31.06,0,63.89]}
+      ]
+    }
+  ]
+}

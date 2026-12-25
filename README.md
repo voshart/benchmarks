@@ -1,12 +1,12 @@
 # Voshart Benchmarks
 
-Static, data-driven [OCR](https://bench.voshart.com/ocr/), [speech-to-text](https://bench.voshart.com/stt/) and [SVG tracer](https://bench.voshart.com/svg/) evidence indexes. Eleventy renders the initial pages; dependency-free browser JavaScript provides sorting, filtering and release replay. The site indexes published research and tariffs, plus attributed maintainer-run tracer measurements. It is not a shared model execution harness.
+Static, data-driven [OCR](https://bench.voshart.com/ocr/), [speech-to-text](https://bench.voshart.com/stt/), [SVG tracer](https://bench.voshart.com/svg/) and [web extraction](https://bench.voshart.com/extraction/) evidence indexes. Eleventy renders the initial pages. Dependency-free browser JavaScript provides sorting, filtering and release replay. The site indexes published research and tariffs, plus attributed maintainer-run tracer measurements.
 
 ## Start here
 
 - Contributors and LLM maintainers: read [AGENTS.md](AGENTS.md).
 - Update workflow and file map: [Maintenance](docs/maintenance.md).
-- Current schemas, eligibility and ranking: [OCR](data/ocr/README.md), [speech](data/stt/README.md) and [SVG tracers](data/svg/README.md).
+- Current schemas, eligibility and ranking: [OCR](data/ocr/README.md), [speech](data/stt/README.md), [SVG tracers](data/svg/README.md) and [web extraction](data/extraction/README.md).
 - Historical update narratives: [archived maintenance notes](docs/archive/maintenance-before-2026-10-24.md). Other source audits remain in `docs/` and `data/`.
 
 ## Local use
@@ -44,6 +44,6 @@ SVG uses a self-contained `data/svg/results.json` schema and aggregate evidence 
 
 ## Deployment
 
-Cloudflare Pages uses Git integration with production branch `main`, framework preset `None`, build command `npm run build`, output directory `_site` and a blank root directory. The canonical hostname is `bench.voshart.com`; routes are `/ocr/`, `/stt/` and `/svg/`. Pull requests can use preview deployments.
+Cloudflare Pages uses Git integration with production branch `main`, framework preset `None`, build command `npm run build`, output directory `_site` and a blank root directory. The canonical hostname is `bench.voshart.com`. Routes are `/ocr/`, `/stt/`, `/svg/` and `/extraction/`. Pull requests can use preview deployments.
 
 Publishing follows the standing authorization in [AGENTS.md](AGENTS.md). A push to `main` triggers production deployment. Verify the newest commit and the live pages; retrying an older deployment rebuilds that older source. Keep generated `_site/` and `node_modules/` out of Git.
