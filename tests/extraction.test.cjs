@@ -9,7 +9,7 @@ const {
   downloadLabel
 } = require('../lib/extraction-deployment.cjs');
 
-test('composite gives one vote per dataset in source order and preserves ties, zero and sparse rows', () => {
+test('ratings use the first shared protocol per pair, keeping ties, zero and sparse rows', () => {
   const panel = (id, values, lower = false) => ({
     id,
     columns: [{ id: 'quality', lower, decimals: 1 }],
@@ -45,11 +45,41 @@ test('composite gives one vote per dataset in source order and preserves ties, z
   const byName = Object.fromEntries(buildIndex(source).rows.map((r) => [r.name, r]));
   assert.equal(byName.A.evidence[0].report, 'primary');
   assert.equal(byName.A.evidence[0].score, '0.0%');
-  assert.equal(byName.A.values[0], (100 / 6 + 75) / 2);
-  assert.equal(byName.B.values[2], byName.C.values[2]);
+  assert(Number.isFinite(byName.A.values[0]));
+  assert.deepEqual(byName.A.values.slice(1), [2, 3, 100 / 3, 100]);
+  assert.deepEqual(
+    byName.A.evidence[0].opponents.map((o) => o.name),
+    ['B', 'C']
+  );
+  assert.deepEqual(
+    byName.A.evidence[1].opponents.map((o) => o.name),
+    ['D']
+  );
+  assert.equal(byName.B.evidence[0].ties, 1);
+  assert.equal(byName.B.evidence[0].wins, 1);
   assert.equal(byName.C.values[0], null);
   assert.equal(byName.D.evidence[0].report, 'alternate');
-  assert.deepEqual(byName.D.values, [null, 1, 62.5, null]);
+  assert.deepEqual(byName.D.values, [null, 1, 3, 200 / 3, null]);
+  const independent = () => buildIndex(source, { policy: 'independent' }).rows;
+  assert.deepEqual(independent(), []);
+  for (const report of source.reports) {
+    report.rows[0].attribution = 'Author';
+    report.rows[1].attribution = 'Independent';
+    report.rows[2].attribution = 'Independent';
+    report.rows[3].attribution = 'Competitor baseline';
+  }
+  assert.equal(buildIndex(source).rows.find((r) => r.name === 'A').provisional, true);
+  assert.deepEqual(
+    independent().map((r) => r.name),
+    ['B', 'C']
+  );
+  assert(independent().every((r) => r.values[3] === 50));
+  const external = buildIndex(source, { policy: 'external' }).rows;
+  assert.deepEqual(
+    external.map((r) => r.name),
+    ['B', 'C', 'D']
+  );
+  assert(external.every((r) => r.values[0] === null));
   source.reports[2].rows[1].values[0] = null;
   assert(buildIndex(source).rows.every((r) => r.values[0] === null));
   source.index.families[1].sources.push(['primary', 'quality']);
@@ -65,12 +95,30 @@ test('overview keeps independent report identities, excludes overlapping slices 
   assert.equal(view.id, 'overview');
   const t = download.overview.rows.find((r) => r.name === 'Trafilatura');
   assert.deepEqual(
-    t.evidence.map((e) => e.report),
-    ['news', 'articles', 'wcxb', 'mineru']
+    new Set(t.evidence.map((e) => e.report)),
+    new Set(['news', 'articles', 'wcxb', 'mineru', 'mixed', 'difficulty'])
   );
+  const opponents = t.evidence.flatMap((e) => e.opponents.map((o) => [e.family, o.name]));
+  assert.equal(new Set(opponents.map((p) => JSON.stringify(p))).size, opponents.length);
+  assert.equal(t.values[4], new Set(opponents.map((p) => p[1])).size);
   const web = view.rows.find((r) => r.name === 'WebforAI');
   assert(web.evidence.every((e) => e.config === '5.2 · default' && e.report === 'mixed'));
   assert.equal(web.cells[1].label, '2');
+  assert(web.selfOnly && web.provisional);
+  assert.match(web.config, /Provisional/);
+  const article = download.variants.find((v) => v.id === 'article-rating');
+  assert(
+    article.rows.every((r) => r.evidence.every((e) => ['news', 'articles'].includes(e.report)))
+  );
+  const fundus = article.rows.find((r) => r.name === 'Fundus');
+  assert(fundus.provisional && Number.isFinite(fundus.values[0]));
+  const external = download.variants.find((v) => v.id === 'overview-external');
+  assert(!external.rows.some((r) => r.name === 'WebforAI'));
+  assert(external.rows.every((r) => r.evidence.every((e) => e.attribution !== 'Author')));
+  for (const variant of download.variants) {
+    const rendered = prepareReport(variant);
+    assert(rendered.rows.every((r) => r.cells.length === variant.columns.length));
+  }
   assert.equal(view.rows.find((r) => r.name === 'Fundus').rank, null);
   assert.equal(view.rows.find((r) => r.name === 'Mozilla Readability').rank, null);
   assert.deepEqual(

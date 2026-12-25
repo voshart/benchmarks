@@ -2,6 +2,10 @@
   "snapshot_date": "2026-12-25",
   "unit": "percent",
   "index": {
+    "method": "Bradley–Terry",
+    "prior": 0.25,
+    "articleFamilies": ["news", "articles"],
+    "articleMinimum": 1,
     "minimum": 2,
     "families": [
       {

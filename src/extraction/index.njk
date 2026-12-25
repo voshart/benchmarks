@@ -48,19 +48,28 @@ permalink: /extraction/index.html
       <noscript>
         <nav class="views" aria-label="Benchmark reports">
           {% for report in extraction.reports %}
-            <a href="#{{ report.id }}">{{ report.tab }}</a>
+            {% if not report.policy or report.policy == 'all' %}
+              <a href="#{{ report.id }}">{{ report.tab }}</a>
+            {% endif %}
           {% endfor %}
         </nav>
       </noscript>
       <div class="controls interactive">
         <select id="report" aria-label="Benchmark view">
           {% for report in extraction.reports %}
-            <option value="{{ report.id }}">
-              {% if report.overview %}Overview · Composite index{% else %}{{ report.tab }}{% endif %}
-            </option>
+            {% if not report.policy or report.policy == 'all' %}
+              <option value="{{ report.id }}">
+                {% if report.overview %}Rating ·{% endif %}{{ report.tab }}
+              </option>
+            {% endif %}
           {% endfor %}
         </select>
         <a href="#overview" id="backToOverview" hidden>Overview</a>
+        <select id="policy" aria-label="Rating evidence">
+          <option value="all">All evidence</option>
+          <option value="external">Exclude self-tests</option>
+          <option value="independent">Independent only</option>
+        </select>
         <select id="speedProfile" aria-label="Speed reference">
           <option value="normalized">Generic CPU · estimate</option>
           <option value="measured">{{ extraction.deployment.cpu }} · measured</option>
@@ -79,258 +88,312 @@ permalink: /extraction/index.html
         <span role="status" id="status"></span>
       </div>
       {% for report in extraction.reports %}
-        <section class="report" id="{{ report.id }}" aria-labelledby="heading-{{ report.id }}">
-          <h2 id="heading-{{ report.id }}">{{ report.title }}</h2>
-          <p class="description">{{ report.summary }}</p>
+        <section
+          class="report"
+          id="{{ report.id }}"
+          aria-labelledby="heading-{{ report.id }}"
           {% if report.overview %}
-            <p class="speed-note">
-              <span id="estimateNote"
-                >Estimated pages/s · {{ extraction.deployment.anchor }} set to
-                {{ extraction.deployment.referencePagesPerSecond }} pages/s.</span
-              >
-              <span id="measuredNote" hidden
-                >Measured pages/s · {{ extraction.deployment.cpu }}.</span
-              >
-              One warm worker · {{ extraction.deployment.pages }} saved articles ·
-              <a href="#speedMethod">Measurement details</a>
-            </p>
+            data-scope="{{ report.scope }}" data-policy="{{ report.policy }}"
+            {% if report.policy != 'all' %}hidden{% endif %}
           {% endif %}
-          <div
-            class="table-scroll"
-            tabindex="0"
-            role="region"
-            aria-label="{{ report.tab }} results, scroll for more columns"
-          >
-            <table style="--metrics: {{ report.columns.length }}">
-              <thead>
-                <tr>
-                  <th scope="col">
-                    <button type="button" data-sort="name" disabled>Extractor</button>
-                  </th>
-                  {% for col in report.columns %}
-                    <th
-                      scope="col"
-                      title="{{ col.description }}"
-                      {% if loop.first %}aria-sort="{% if col.lower %}ascending{% else %}descending{% endif %}"{% endif %}
-                    >
-                      <button
-                        type="button"
-                        data-sort="{{ loop.index }}"
-                        {% if col.resource %}data-resource{% endif %}
-                        data-default="{% if col.lower %}ascending{% else %}descending{% endif %}"
-                        disabled
-                      >
-                        {{ col.label }} {% if col.lower %}↓{% else %}↑{% endif %}
-                      </button>
+        >
+          <h2 id="heading-{{ report.id }}">{{ report.title }}</h2>
+          {% if not report.rows.length %}
+            <p class="description">
+              No shared comparisons qualify. None of these reports verifies independent testing for
+              both tools in a pair. Choose “Exclude self-tests” to include competitor results and
+              runs with unidentified operators.
+            </p>
+          {% else %}
+            <p class="description">{{ report.summary }}</p>
+            {% if report.policy == 'external' %}
+              <p class="description">
+                Author results excluded. Competitor baselines and runs with unidentified operators
+                remain.
+              </p>
+            {% elif report.policy == 'independent' %}
+              <p class="description">Only verified independent results enter this rating.</p>
+            {% endif %}
+            {% if report.overview %}
+              <p class="speed-note">
+                <span class="estimateNote"
+                  >Estimated pages/s · {{ extraction.deployment.anchor }} set to
+                  {{ extraction.deployment.referencePagesPerSecond }} pages/s.</span
+                >
+                <span class="measuredNote" hidden
+                  >Measured pages/s · {{ extraction.deployment.cpu }}.</span
+                >
+                One warm worker · {{ extraction.deployment.pages }} saved articles ·
+                <a href="#speedMethod-{{ report.id }}">Measurement details</a>
+              </p>
+            {% endif %}
+            <div
+              class="table-scroll"
+              tabindex="0"
+              role="region"
+              aria-label="{{ report.tab }} results, scroll for more columns"
+            >
+              <table style="--metrics: {{ report.columns.length }}">
+                <thead>
+                  <tr>
+                    <th scope="col">
+                      <button type="button" data-sort="name" disabled>Extractor</button>
                     </th>
-                  {% endfor %}
-                </tr>
-              </thead>
-              <tbody>
-                {% for row in report.rows %}
-                  {% set detail = report.id + '-row-' + loop.index %}
-                  <tr
-                    data-name="{{ row.name | escape }}"
-                    data-config="{{ row.config | escape }} {{ row.searchText | escape }}"
-                    {% if report.overview and not row.rank %}data-single{% endif %}
-                  >
-                    <th scope="row">
-                      <button
-                        type="button"
-                        class="extractor"
-                        popovertarget="{{ detail }}"
-                        aria-label="Details for {{ row.name | escape }}, {{ row.config | escape }}"
+                    {% for col in report.columns %}
+                      <th
+                        scope="col"
+                        title="{{ col.description }}"
+                        {% if loop.first %}aria-sort="{% if col.lower %}ascending{% else %}descending{% endif %}"{% endif %}
                       >
-                        <span class="position">{{ row.rank or '—' }}</span>
-                        <span
-                          >{{ row.name | escape }} <span class="info">ⓘ</span
-                          ><small>{{ row.config | escape }}</small></span
-                        >
-                      </button>
-                      <div class="rank-note" id="{{ detail }}" popover>
                         <button
-                          class="rank-note-close"
                           type="button"
-                          popovertarget="{{ detail }}"
-                          popovertargetaction="hide"
-                          aria-label="Close details"
+                          data-sort="{{ loop.index }}"
+                          {% if col.resource %}data-resource{% endif %}
+                          {% if col.unit == 'rate' %}data-family{% endif %}
+                          data-default="{% if col.lower %}ascending{% else %}descending{% endif %}"
+                          disabled
                         >
-                          ×
+                          {{ col.label }} {% if col.lower %}↓{% else %}↑{% endif %}
                         </button>
-                        <h3>{{ row.name | escape }}</h3>
-                        {% if report.overview %}
-                          <p>
-                            {% if row.rank %}
-                              Index {{ row.cells[0].label }} / 100 · {{ row.cells[1].label }}
-                              datasets · {{ row.config }}
-                            {% else %}
-                              One dataset. More evidence is needed for an index.
-                            {% endif %}
-                          </p>
-                          {% if row.deployment %}
-                            {% set d = row.deployment %}
-                            <div class="contribution">
-                              <strong>Download · {{ d.download }}</strong>
-                              <div>
-                                <a href="{{ d.url }}"
-                                  >{{ d.tool | escape }} {{ d.version | escape }}</a
-                                >
-                                · {{ d.runtime }}
-                              </div>
-                              <div>{{ d.method }}</div>
-                              {% if d.kind == 'Rust' %}
-                                Estimated from our gzip-compressed Windows executable.
-                              {% elif d.kind == 'Weights' %}
-                                Tokenizer and inference software excluded.
-                              {% else %}
-                                Includes {{ d.kind }} dependencies. Runtime excluded.
-                              {% endif %}
-                              {% if d.measured %}
-                                <p>
-                                  <strong>{{ d.normalized.toFixed(1) }} pages/s</strong> · generic
-                                  CPU estimate<br />
-                                  {{ d.measured.toFixed(1) }} pages/s · {{ d.msPerPage.toFixed(2) }}
-                                  ms/page on {{ extraction.deployment.cpu }}<br />
-                                  {{ d.empty }} empty · {{ d.errors }} errors in the median pass of
-                                  {{ extraction.deployment.pages }} pages
-                                </p>
-                              {% else %}
-                                <p>Comparable CPU timing unavailable.</p>
-                              {% endif %}
-                            </div>
-                          {% endif %}
-                          {% for entry in row.evidence %}
-                            <div class="contribution">
-                              <strong
-                                >{{ entry.family }} · {{ entry.percentile.toFixed(1) }}
-                                points</strong
-                              >
-                              <div>{{ entry.name | escape }} · {{ entry.config | escape }}</div>
-                              <div>
-                                {{ entry.metric }} {{ entry.score }} · {{ entry.peers }} tools
-                                compared
-                              </div>
-                              <a href="{{ entry.url }}">{{ entry.operator }}</a> ·
-                              {{ entry.attribution }}
-                            </div>
-                          {% endfor %}
-                          <p>{{ report.note }}</p>
-                        {% else %}
-                          <p>{{ row.config | escape }} · {{ row.attribution }}</p>
-                          <dl>
-                            {% for cell in row.cells %}
-                              <dt>{{ report.columns[loop.index0].description }}</dt>
-                              <dd>
-                                {{ cell.label }}{% if cell.sd %}&nbsp;± {{ cell.sd }}{% endif %}
-                              </dd>
-                            {% endfor %}
-                          </dl>
-                          {% if report.spread %}
-                            <p>± {{ report.spread }} in percentage points.</p>
-                          {% endif %}
-                          <p>{{ report.note }}</p>
-                          <p>
-                            {{ report.operator }} ·
-                            <a href="{{ report.url }}">{{ report.location }}</a>
-                          </p>
-                        {% endif %}
-                      </div>
-                    </th>
-                    {% for cell in row.cells %}
-                      <td
-                        {% if cell.resource %}
-                          class="resource" data-value="{{ cell.value }}"
-                          {% if cell.measured %}
-                            data-measured="{{ cell.measured }}" data-normalized="{{ cell.label }}"
-                          {% endif %}
-                        {% elif cell.rank %}
-                          class="score" style="--shade: {{ cell.shade }}%"
-                          data-value="{{ cell.value }}" data-rank="{{ cell.rank }}"
-                        {% endif %}
-                      >
-                        {% if cell.measured %}<span>{{ cell.label }}</span>{% if cell.partial %}
-                          <sup title="Empty results or errors">†</sup>
-                        {% endif %}{% else %}{{ cell.label }}{% endif %}
-                      </td>
+                      </th>
                     {% endfor %}
                   </tr>
-                {% endfor %}
-              </tbody>
-            </table>
-            <p hidden class="empty">
-              No matching extractors in this report. Try another name or reset the search.
+                </thead>
+                <tbody>
+                  {% for row in report.rows %}
+                    {% set detail = report.id + '-row-' + loop.index %}
+                    <tr
+                      data-name="{{ row.name | escape }}"
+                      data-config="{{ row.config | escape }} {{ row.searchText | escape }}"
+                      {% if report.overview and row.values[1] == 1 %}data-single{% endif %}
+                    >
+                      <th scope="row">
+                        <button
+                          type="button"
+                          class="extractor"
+                          popovertarget="{{ detail }}"
+                          aria-label="Details for {{ row.name | escape }}, {{ row.config | escape }}"
+                        >
+                          <span class="position">{{ row.rank or '—' }}</span>
+                          <span
+                            >{{ row.name | escape }} <span class="info">ⓘ</span
+                            ><small>{{ row.config | escape }}</small></span
+                          >
+                        </button>
+                        <div class="rank-note" id="{{ detail }}" popover>
+                          <button
+                            class="rank-note-close"
+                            type="button"
+                            popovertarget="{{ detail }}"
+                            popovertargetaction="hide"
+                            aria-label="Close details"
+                          >
+                            ×
+                          </button>
+                          <h3>{{ row.name | escape }}</h3>
+                          {% if report.overview %}
+                            <p>
+                              {% if row.rank %}
+                                Rating {{ row.cells[0].label }} / 100 · {{ row.config }}
+                              {% elif not row.connected %}
+                                No shared opponent chain connects this tool to the main group.
+                              {% else %}
+                                One dataset. The overview requires two for a rating.
+                              {% endif %}
+                            </p>
+                            <p>
+                              {{ row.cells[1].label }}
+                              dataset{% if row.values[1] != 1 %}s{% endif %} ·
+                              {{ row.cells[4].label }} distinct
+                              opponent{% if row.values[4] != 1 %}s{% endif %} · {{ row.reports }}
+                              report{% if row.reports != 1 %}s{% endif %}
+                            </p>
+                            {% if row.selfOnly %}
+                              <p>Only the tool’s own authors reported these results.</p>
+                            {% endif %}
+                            {% if row.deployment %}
+                              {% set d = row.deployment %}
+                              <div class="contribution">
+                                <strong>Download · {{ d.download }}</strong>
+                                <div>
+                                  <a href="{{ d.url }}"
+                                    >{{ d.tool | escape }} {{ d.version | escape }}</a
+                                  >
+                                  · {{ d.runtime }}
+                                </div>
+                                <div>{{ d.method }}</div>
+                                {% if d.kind == 'Rust' %}
+                                  Estimated from our gzip-compressed Windows executable.
+                                {% elif d.kind == 'Weights' %}
+                                  Tokenizer and inference software excluded.
+                                {% else %}
+                                  Includes {{ d.kind }} dependencies. Runtime excluded.
+                                {% endif %}
+                                {% if d.measured %}
+                                  <p>
+                                    <strong>{{ d.normalized.toFixed(1) }} pages/s</strong> · generic
+                                    CPU estimate<br />
+                                    {{ d.measured.toFixed(1) }} pages/s ·
+                                    {{ d.msPerPage.toFixed(2) }} ms/page on
+                                    {{ extraction.deployment.cpu }}<br />
+                                    {{ d.empty }} empty · {{ d.errors }} errors in the median pass
+                                    of {{ extraction.deployment.pages }} pages
+                                  </p>
+                                {% else %}
+                                  <p>Comparable CPU timing unavailable.</p>
+                                {% endif %}
+                              </div>
+                            {% endif %}
+                            {% for entry in row.evidence %}
+                              <div class="contribution">
+                                <strong
+                                  >{{ entry.family }} · {{ entry.wins }} wins · {{ entry.losses }}
+                                  losses · {{ entry.ties }} ties</strong
+                                >
+                                <div>{{ entry.name | escape }} · {{ entry.config | escape }}</div>
+                                <div>{{ entry.metric }} {{ entry.score }}</div>
+                                <a href="{{ entry.url }}">{{ entry.operator }}</a> ·
+                                {{ entry.attribution }}
+                                <details>
+                                  <summary>
+                                    Compared with {{ entry.opponents.length }}
+                                    tool{% if entry.opponents.length != 1 %}s{% endif %}
+                                  </summary>
+                                  {% for opponent in entry.opponents %}
+                                    <div>
+                                      {% if opponent.outcome == 1 %}Win{% elif opponent.outcome == 0 %}Loss{% else %}Tie{% endif %}
+                                      · {{ opponent.name | escape }}
+                                    </div>
+                                  {% endfor %}
+                                </details>
+                              </div>
+                            {% endfor %}
+                            <p>{{ report.note }}</p>
+                          {% else %}
+                            <p>{{ row.config | escape }} · {{ row.attribution }}</p>
+                            <dl>
+                              {% for cell in row.cells %}
+                                <dt>{{ report.columns[loop.index0].description }}</dt>
+                                <dd>
+                                  {{ cell.label }}{% if cell.sd %}&nbsp;± {{ cell.sd }}{% endif %}
+                                </dd>
+                              {% endfor %}
+                            </dl>
+                            {% if report.spread %}
+                              <p>± {{ report.spread }} in percentage points.</p>
+                            {% endif %}
+                            <p>{{ report.note }}</p>
+                            <p>
+                              {{ report.operator }} ·
+                              <a href="{{ report.url }}">{{ report.location }}</a>
+                            </p>
+                          {% endif %}
+                        </div>
+                      </th>
+                      {% for cell in row.cells %}
+                        <td
+                          {% if cell.resource %}
+                            class="resource" data-value="{{ cell.value }}"
+                            {% if cell.measured %}
+                              data-measured="{{ cell.measured }}" data-normalized="{{ cell.label }}"
+                            {% endif %}
+                          {% elif cell.rank %}
+                            class="score" style="--shade: {{ cell.shade }}%"
+                            data-value="{{ cell.value }}" data-rank="{{ cell.rank }}"
+                          {% endif %}
+                        >
+                          {% if cell.measured %}<span>{{ cell.label }}</span>{% if cell.partial %}
+                            <sup title="Empty results or errors">†</sup>
+                          {% endif %}{% else %}{{ cell.label }}{% endif %}
+                        </td>
+                      {% endfor %}
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+              <p hidden class="empty">
+                No matching extractors in this report. Try another name or reset the search.
+              </p>
+            </div>
+            <p class="key">
+              ↑ higher is better · ↓ lower is better · — unavailable · ⓘ configuration and source
+              {% if report.overview %}· ≈ packaged build estimate · † empty results or errors{% endif %}
             </p>
-          </div>
-          <p class="key">
-            ↑ higher is better · ↓ lower is better · — unavailable · ⓘ configuration and source
-            {% if report.overview %}· ≈ packaged build estimate · † empty results or errors{% endif %}
-          </p>
-          {% if report.overview %}
-            <details class="method" id="speedMethod">
-              <summary>Download sizes and CPU speeds</summary>
-              <p>
-                The generic CPU is a planning estimate. We set {{ extraction.deployment.anchor }} to
-                {{ extraction.deployment.referencePagesPerSecond }} pages/s and scale every other
-                rate by its measured speed relative to that tool. Switch to
-                {{ extraction.deployment.cpu }} to see the measurements. Hardware, page mix and
-                output format can change these ratios.
+            {% if report.overview %}
+              <details class="method speedMethod" id="speedMethod-{{ report.id }}">
+                <summary>Download sizes and CPU speeds</summary>
+                <p>
+                  The generic CPU is a planning estimate. We set {{ extraction.deployment.anchor }}
+                  to {{ extraction.deployment.referencePagesPerSecond }} pages/s and scale every
+                  other rate by its measured speed relative to that tool. Switch to
+                  {{ extraction.deployment.cpu }} to see the measurements. Hardware, page mix and
+                  output format can change these ratios.
+                </p>
+                <p>
+                  We timed one worker processing the same
+                  <a href="{{ extraction.deployment.dataset }}"
+                    >{{ extraction.deployment.pages }} Scrapinghub articles</a
+                  >
+                  from memory on {{ extraction.deployment.os }}. After one warm-up pass we used the
+                  median time of three passes. Rates count all attempts, including errors and empty
+                  outputs. They include HTML parsing and each tool’s output conversion. They exclude
+                  startup, downloads, disk reads and browser rendering.
+                </p>
+                <p>
+                  Downloads use decimal units. Python and npm sizes include compressed dependency
+                  archives, excluding the interpreter. Rust estimates use our compressed Windows
+                  builds. Neural model sizes count only the named weights. These measurements use
+                  the versions in each tool’s details, which may differ from those in quality
+                  studies. Neither size nor speed affects the rating.
+                </p>
+              </details>
+            {% endif %}
+            {% if not report.overview %}
+              <p class="source">
+                {{ report.operator }} · <a href="{{ report.url }}">{{ report.location }}</a>
               </p>
+            {% endif %}
+            <details class="method">
+              <summary>
+                {% if report.overview %}How ratings work{% else %}Scoring and limitations{% endif %}
+              </summary>
+              <p>{{ report.note }}</p>
+              {% if report.overview %}
+                <p>
+                  Each tool splits its weight in each dataset across its opponents. Pair weights
+                  average the two allocations. Only the largest connected group receives ratings.
+                  The Tests column counts distinct datasets. News and Article body use published F1.
+                  {% if report.scope == 'overview' %}
+                    WCXB uses the held-out split, preferring the benchmark site, then its
+                    repository, then the Mixed web report. WebMain uses full WebMainBench scores,
+                    preferring the MinerU report, then Difficulty, then Mixed web. The first shared
+                    source wins even if another score is higher.
+                  {% endif %}
+                </p>
+                <p>
+                  WCEB overlaps the article set. Development scores, difficulty slices, table
+                  subsets and omission rates are available in the individual reports. None adds an
+                  extra vote. The dataset columns show the share of direct matchups won, with half
+                  credit for ties. Select a report above to see raw scores. Studies may use
+                  different software versions. Excluding self-tests retains competitor baselines and
+                  unknown operators. Independent only requires verified independent execution on
+                  both sides.
+                </p>
+              {% endif %}
+              <dl>
+                {% for col in report.columns %}
+                  <dt>{{ col.label }}</dt>
+                  <dd>{{ col.description }}</dd>
+                {% endfor %}
+              </dl>
               <p>
-                We timed one worker processing the same
-                <a href="{{ extraction.deployment.dataset }}"
-                  >{{ extraction.deployment.pages }} Scrapinghub articles</a
-                >
-                from memory on {{ extraction.deployment.os }}. After one warm-up pass we used the
-                median time of three passes. Rates count all attempts, including errors and empty
-                outputs. They include HTML parsing and each tool’s output conversion. They exclude
-                startup, downloads, disk reads and browser rendering.
-              </p>
-              <p>
-                Downloads use decimal units. Python and npm sizes include compressed dependency
-                archives, excluding the interpreter. Rust estimates use our compressed Windows
-                builds. Neural model sizes count only the named weights. These measurements use the
-                versions in each tool’s details, which may differ from those in quality studies.
-                Neither size nor speed affects the index.
+                Ranks follow the selected metric across the entire report. Ties share a rank. Search
+                keeps ranks and shading fixed.
+                {% if not report.overview %}Blue intensity shows the range within each column.{% endif %}
+                Different studies use different scoring rules, even on the same pages.
               </p>
             </details>
           {% endif %}
-          {% if not report.overview %}
-            <p class="source">
-              {{ report.operator }} · <a href="{{ report.url }}">{{ report.location }}</a>
-            </p>
-          {% endif %}
-          <details class="method">
-            <summary>
-              {% if report.overview %}How the composite works{% else %}Scoring and limitations{% endif %}
-            </summary>
-            <p>{{ report.note }}</p>
-            {% if report.overview %}
-              <p>
-                The Tests column counts distinct datasets. News and Article body use published F1.
-                WCXB uses the held-out split, preferring the benchmark site, then its repository,
-                then the Mixed web report. WebMain uses full WebMainBench scores, preferring the
-                MinerU report, then Difficulty, then Mixed web. The first available source wins even
-                if another score is higher.
-              </p>
-              <p>
-                WCEB overlaps the article set. Development scores, difficulty slices, table subsets
-                and omission rates are available in the individual reports. None adds an extra vote.
-                Blue shading follows percentile points. Select a report above to see raw scores.
-              </p>
-            {% endif %}
-            <dl>
-              {% for col in report.columns %}
-                <dt>{{ col.label }}</dt>
-                <dd>{{ col.description }}</dd>
-              {% endfor %}
-            </dl>
-            <p>
-              Ranks follow the selected metric across the entire report. Ties share a rank. Search
-              keeps ranks and shading fixed.
-              {% if not report.overview %}Blue intensity shows the range within each column.{% endif %}
-              Different studies use different scoring rules, even on the same pages.
-            </p>
-          </details>
         </section>
       {% endfor %}
       <details class="method">

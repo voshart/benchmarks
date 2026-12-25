@@ -41,10 +41,11 @@ body:not([data-enhanced]) .interactive {
 #backToOverview {
   color: var(--accent);
 }
-#overview td:nth-child(2) {
+[data-scope] td:nth-child(2) {
   font-weight: 700;
 }
-#overview td:nth-child(3) {
+[data-scope] td:nth-child(3),
+[data-scope] td:nth-child(6) {
   color: var(--muted);
 }
 .resource {
@@ -62,17 +63,17 @@ body:not([data-enhanced]) .interactive {
 .speed-note a {
   color: var(--accent);
 }
-#speedMethod {
+.speedMethod {
   margin-top: 0.65rem;
 }
-#speedMethod + .method {
+.speedMethod + .method {
   border-top: 0;
   margin-top: 0;
 }
-#overview .extractor {
+[data-scope] .extractor {
   padding: 0;
 }
-#overview tbody th {
+[data-scope] tbody th {
   padding-block: 0.38rem;
 }
 .contribution {
@@ -224,8 +225,10 @@ dd {
   .controls {
     gap: 0.35rem;
   }
-  #report {
-    flex: 1 1 65%;
+  #report,
+  #policy {
+    flex: 1 1 45%;
+    padding-inline: 0.25rem;
   }
   #speedProfile {
     flex: 1 1 55%;

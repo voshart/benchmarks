@@ -10,10 +10,11 @@ function initExtraction() {
   const singles = document.getElementById('singles');
   const overview = document.getElementById('backToOverview');
   const profile = document.getElementById('speedProfile');
+  const policy = document.getElementById('policy');
   function updateSpeed() {
     const measured = profile.value === 'measured';
-    document.getElementById('estimateNote').hidden = measured;
-    document.getElementById('measuredNote').hidden = !measured;
+    for (const note of document.querySelectorAll('.estimateNote')) note.hidden = measured;
+    for (const note of document.querySelectorAll('.measuredNote')) note.hidden = !measured;
     // Both profiles use the same positive scale factor, so full-precision ordering is unchanged.
     for (const cell of document.querySelectorAll('[data-measured]')) {
       cell.querySelector('span').textContent = cell.dataset[profile.value];
@@ -25,17 +26,23 @@ function initExtraction() {
   function filter() {
     const query = search.value.trim().toLowerCase();
     const rows = [...active.querySelectorAll('tbody tr')];
+    const showSingles = active.dataset.scope === 'overview' && rows.length > 0;
+    document.getElementById('singleFilter').hidden = !showSingles;
+    search.disabled = !rows.length;
+    if (!rows.length) {
+      status.textContent = '0 tools';
+      return;
+    }
     let count = 0;
     for (const row of rows) {
       row.hidden =
-        (!query && !singles.checked && row.hasAttribute('data-single')) ||
+        (showSingles && !query && !singles.checked && row.hasAttribute('data-single')) ||
         !(row.dataset.name + ' ' + row.dataset.config).toLowerCase().includes(query);
       if (!row.hidden) count++;
     }
     active.querySelector('.empty').hidden = count > 0;
     status.textContent =
-      count + ' of ' + rows.length + (active.id === 'overview' ? ' tools' : ' configurations');
-    document.getElementById('singleFilter').hidden = active.id !== 'overview';
+      count + ' of ' + rows.length + (active.dataset.scope ? ' tools' : ' configurations');
     singles.disabled = !!query;
     document.getElementById('singleLabel').textContent = query
       ? 'Searching all tools'
@@ -46,9 +53,8 @@ function initExtraction() {
     const th = button.parentElement;
     const key = button.dataset.sort;
     if (
-      active.id === 'overview' &&
-      Number(key) > 2 &&
-      !button.hasAttribute('data-resource') &&
+      active.dataset.scope === 'overview' &&
+      button.hasAttribute('data-family') &&
       !singles.checked
     ) {
       singles.checked = true;
@@ -92,12 +98,17 @@ function initExtraction() {
     table.closest('.table-scroll').scrollTop = 0;
   }
   function select() {
-    active = reports.find((r) => r.id === location.hash.slice(1)) || reports[0];
+    const id = location.hash.slice(1);
+    const speed = id === 'speedMethod' || id.startsWith('speedMethod-');
+    active = reports.find((r) => r.id === id.replace(/^speedMethod-/, '')) || reports[0];
     for (const report of reports) report.hidden = report !== active;
-    picker.value = active.id;
-    overview.hidden = active.id === 'overview';
-    profile.hidden = active.id !== 'overview';
-    if (location.hash === '#speedMethod') document.getElementById('speedMethod').open = true;
+    picker.value = active.dataset.scope || active.id;
+    overview.hidden = !!active.dataset.scope;
+    policy.hidden = !active.dataset.scope;
+    if (active.dataset.scope) policy.value = active.dataset.policy;
+    profile.hidden = !active.dataset.scope || !active.querySelector('table');
+    const method = active.querySelector('.speedMethod');
+    if (speed && method) method.open = true;
     filter();
   }
   for (const button of document.querySelectorAll('[data-sort]')) {
@@ -108,7 +119,15 @@ function initExtraction() {
     history.pushState(null, '', '#' + id);
     select();
   }
-  picker.addEventListener('change', () => navigate(picker.value));
+  function changeRating() {
+    const scope = picker.value;
+    const variant = reports.find(
+      (r) => r.dataset.scope === scope && r.dataset.policy === policy.value
+    );
+    navigate(variant?.id || scope);
+  }
+  picker.addEventListener('change', changeRating);
+  policy.addEventListener('change', changeRating);
   overview.addEventListener('click', (event) => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
@@ -117,14 +136,17 @@ function initExtraction() {
   });
   singles.addEventListener('change', filter);
   profile.addEventListener('change', updateSpeed);
-  document.querySelector('a[href="#speedMethod"]').addEventListener('click', () => {
-    document.getElementById('speedMethod').open = true;
-  });
+  for (const link of document.querySelectorAll('.speed-note a'))
+    link.addEventListener('click', () => {
+      active.querySelector('.speedMethod').open = true;
+    });
   window.addEventListener('hashchange', select);
   search.addEventListener('input', filter);
   document.getElementById('reset').addEventListener('click', () => {
     search.value = '';
     singles.checked = false;
+    policy.value = 'all';
+    if (active.dataset.scope && active.dataset.policy !== 'all') changeRating();
     profile.value = 'normalized';
     updateSpeed();
     sort(active.querySelector('[data-sort="1"]'), true);
