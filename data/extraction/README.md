@@ -1,6 +1,18 @@
 # Web extraction evidence
 
-`results.json` supplies `/extraction/` and the source snapshot at `/extraction/data.json`. Published results only. The site does not run extractors or send browsing data to them.
+`results.json` supplies published quality scores. `deployment.json` supplies a separate speed and download snapshot. The page and `/extraction/data.json` include both. The site does not run extractors or send browsing data to them.
+
+## Downloads and speed
+
+The overview joins one representative local deployment per tool after calculating quality. Its version and output mode appear in the tool details. This does not imply that other versions in the quality reports have the same deployment characteristics. Unmeasured cells stay blank. Sorting by download size or speed restores the index rank labels and leaves the quality scores unchanged.
+
+The generic CPU scenario sets Trafilatura 2.3.1 to 50 pages/s as a round planning assumption. For the same input count, a tool's estimate is 50 times the median Trafilatura batch duration divided by the tool's median batch duration. This assumes a uniform change in processor speed. It cannot predict the effects of cache, architecture, runtime, GPU acceleration, page mix or parallelism. The measured profile uses the original Ryzen CPU timings and no scaling.
+
+Each timing record contains three arrays of elapsed milliseconds, empty outputs and errors. They follow one untimed warm-up pass, with files decoded in memory before the run. The median-duration pass supplies the displayed counts and rate. All 181 inputs stay in the denominator, including empty results and errors. Invalid runs with more than 10% exceptions are excluded. An empty extraction can be fast. Speed measures attempts, not successful recoveries.
+
+`downloads.json` records compressed file sizes in bytes. npm tarballs count each distinct installed URL once, including DOM and Markdown helpers. Python totals count downloaded dependency archives in isolated Windows x64 environments. Interpreters, package indexes, caches, build tools and installed expansion are excluded. Rust values are deployment estimates from gzip level 9 on individual local release executables. They are not upstream binaries. Neural entries use exact file metadata at pinned Hub revisions and exclude tokenizers, runtime and other assets. The measurements do not establish RAM usage, executable availability for other platforms or browser bundle size.
+
+See [measurement notes](measurement/README.md) for the local test harness and input provenance.
 
 ## Composite index
 

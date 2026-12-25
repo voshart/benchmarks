@@ -1,0 +1,539 @@
+{
+  "measured": "2026-12-25",
+  "operator": "Local project run",
+  "cpu": "Ryzen 9 7945HX",
+  "os": "Windows x64 · build 26300",
+  "pages": 181,
+  "htmlBytes": 31459508,
+  "workers": 1,
+  "warmupPasses": 1,
+  "dataset": "https://github.com/scrapinghub/article-extraction-benchmark/tree/4a3bc979f76c0df73cb95fe272e2fc1b96f9f010/html",
+  "anchor": "Trafilatura",
+  "referencePagesPerSecond": 50,
+  "entries": [
+    {
+      "tool": "WebforAI",
+      "version": "5.2.0",
+      "runtime": "Node 24.22.3",
+      "method": "Default HTML to Markdown",
+      "url": "https://www.npmjs.com/package/webforai/v/5.2.0",
+      "kind": "npm",
+      "bytes": 1974845,
+      "rounds": [
+        [
+          4960.927,
+          0,
+          0
+        ],
+        [
+          5033.993,
+          0,
+          0
+        ],
+        [
+          4902.12,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "tool": "dom-smoothie",
+      "version": "0.14.0",
+      "runtime": "Rust 1.99.0 · release",
+      "method": "Readability parse to text",
+      "url": "https://crates.io/crates/dom_smoothie/0.14.0",
+      "kind": "Rust",
+      "bytes": 680320,
+      "rounds": [
+        [
+          363.982,
+          0,
+          0
+        ],
+        [
+          357.312,
+          0,
+          0
+        ],
+        [
+          357.0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "tool": "rs-trafilatura",
+      "version": "9261e08",
+      "runtime": "Rust 1.99.0 · release",
+      "method": "Default extraction to text",
+      "url": "https://github.com/Murrough-Foley/rs-trafilatura/tree/9261e087deca9c7a38ddc284a60dd62a47de7b33",
+      "kind": "Rust",
+      "bytes": 1774969,
+      "rounds": [
+        [
+          933.06,
+          0,
+          0
+        ],
+        [
+          913.56,
+          0,
+          0
+        ],
+        [
+          904.117,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "tool": "Trafilatura",
+      "version": "2.3.1",
+      "runtime": "CPython 3.12.9",
+      "method": "Default Markdown output",
+      "url": "https://pypi.org/project/trafilatura/2.3.1/",
+      "kind": "Python",
+      "bytes": 7246001,
+      "rounds": [
+        [
+          3049.329,
+          0,
+          0
+        ],
+        [
+          3066.522,
+          0,
+          0
+        ],
+        [
+          3045.133,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "tool": "Readability-lxml",
+      "version": "0.8.4.1",
+      "runtime": "CPython 3.12.9",
+      "method": "Partial HTML summary",
+      "url": "https://pypi.org/project/readability-lxml/0.8.4.1/",
+      "kind": "Python",
+      "bytes": 5516226,
+      "rounds": [
+        [
+          4013.245,
+          0,
+          0
+        ],
+        [
+          3758.597,
+          0,
+          0
+        ],
+        [
+          3756.953,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "tool": "Resiliparse",
+      "version": "2.1.0",
+      "runtime": "CPython 3.12.9",
+      "method": "Plain text with main_content enabled",
+      "url": "https://pypi.org/project/resiliparse/2.1.0/",
+      "kind": "Python",
+      "bytes": 3688587,
+      "rounds": [
+        [
+          157.919,
+          0,
+          0
+        ],
+        [
+          156.937,
+          0,
+          0
+        ],
+        [
+          155.401,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "tool": "jusText",
+      "version": "3.0.2",
+      "runtime": "CPython 3.12.9",
+      "method": "English stoplist and Scrapinghub thresholds",
+      "url": "https://pypi.org/project/jusText/3.0.2/",
+      "kind": "Python",
+      "bytes": 4927065,
+      "rounds": [
+        [
+          2186.009,
+          29,
+          0
+        ],
+        [
+          2198.463,
+          29,
+          0
+        ],
+        [
+          2224.369,
+          29,
+          0
+        ]
+      ]
+    },
+    {
+      "tool": "Defuddle",
+      "version": "0.19.6",
+      "runtime": "Node 24.22.3",
+      "method": "LinkeDOM 0.18.13, Markdown, useAsync disabled",
+      "url": "https://www.npmjs.com/package/defuddle/v/0.19.6",
+      "kind": "npm",
+      "bytes": 2359614,
+      "rounds": [
+        [
+          12003.409,
+          0,
+          0
+        ],
+        [
+          11695.065,
+          0,
+          0
+        ],
+        [
+          11625.551,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "tool": "Readability + Turndown",
+      "version": "0.6.0 + 7.2.4",
+      "runtime": "Node 24.22.3",
+      "method": "jsdom 30.0.1 plus Markdown with GFM 1.0.2",
+      "url": "https://www.npmjs.com/package/@mozilla/readability/v/0.6.0",
+      "kind": "npm",
+      "bytes": 4384542,
+      "rounds": [
+        [
+          10015.424,
+          0,
+          1
+        ],
+        [
+          10107.652,
+          0,
+          1
+        ],
+        [
+          9993.722,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "tool": "Mozilla Readability",
+      "version": "0.6.0",
+      "runtime": "Node 24.22.3",
+      "method": "jsdom 30.0.1, article text",
+      "url": "https://www.npmjs.com/package/@mozilla/readability/v/0.6.0",
+      "kind": "npm",
+      "bytes": 4223224,
+      "rounds": [
+        [
+          9880.421,
+          0,
+          1
+        ],
+        [
+          9691.915,
+          0,
+          1
+        ],
+        [
+          9737.445,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "tool": "Turndown (full page)",
+      "version": "7.2.4",
+      "runtime": "Node 24.22.3",
+      "method": "Full HTML to Markdown with GFM 1.0.2",
+      "url": "https://www.npmjs.com/package/turndown/v/7.2.4",
+      "kind": "npm",
+      "bytes": 161318,
+      "rounds": [
+        [
+          1516.464,
+          0,
+          0
+        ],
+        [
+          1524.14,
+          0,
+          0
+        ],
+        [
+          1521.982,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "tool": "html2text",
+      "version": "2025.4.15",
+      "runtime": "CPython 3.12.9",
+      "method": "Full page, images and links disabled",
+      "url": "https://pypi.org/project/html2text/2025.4.15/",
+      "kind": "Python",
+      "bytes": 34656,
+      "rounds": [
+        [
+          2490.988,
+          0,
+          0
+        ],
+        [
+          2483.55,
+          0,
+          0
+        ],
+        [
+          2481.107,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "tool": "Goose3",
+      "version": "3.1.20",
+      "runtime": "CPython 3.12.9",
+      "method": "Cleaned text, image fetching disabled",
+      "url": "https://pypi.org/project/goose3/3.1.20/",
+      "kind": "Python",
+      "bytes": 13789855,
+      "rounds": [
+        [
+          11095.205,
+          6,
+          0
+        ],
+        [
+          11070.359,
+          6,
+          0
+        ],
+        [
+          11630.772,
+          6,
+          0
+        ]
+      ]
+    },
+    {
+      "tool": "news-please",
+      "version": "1.6.16",
+      "runtime": "CPython 3.12.9",
+      "method": "Main text, image fetching disabled. Optional NLTK support was absent, causing an error on Korean text.",
+      "url": "https://pypi.org/project/news-please/1.6.16/",
+      "kind": "Python",
+      "bytes": 57077859,
+      "rounds": [
+        [
+          25202.931,
+          1,
+          4
+        ],
+        [
+          25542.047,
+          1,
+          4
+        ],
+        [
+          24816.334,
+          1,
+          4
+        ]
+      ]
+    },
+    {
+      "tool": "beautifulsoup",
+      "version": "4.13.5",
+      "runtime": "CPython 3.12.9",
+      "method": "HTML parser, full text",
+      "url": "https://pypi.org/project/beautifulsoup4/4.13.5/",
+      "kind": "Python",
+      "bytes": 216694,
+      "rounds": [
+        [
+          2523.91,
+          0,
+          0
+        ],
+        [
+          2460.997,
+          0,
+          0
+        ],
+        [
+          2471.686,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "tool": "inscriptis",
+      "version": "2.6.0",
+      "runtime": "CPython 3.12.9",
+      "method": "Full page to text",
+      "url": "https://pypi.org/project/inscriptis/2.6.0/",
+      "kind": "Python",
+      "bytes": 4736077,
+      "rounds": [
+        [
+          1119.266,
+          0,
+          0
+        ],
+        [
+          1118.983,
+          0,
+          0
+        ],
+        [
+          1111.278,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "tool": "BoilerPy3",
+      "version": "1.0.7",
+      "runtime": "CPython 3.12.9",
+      "method": "ArticleExtractor to text",
+      "url": "https://pypi.org/project/boilerpy3/1.0.7/",
+      "kind": "Python",
+      "bytes": 22963,
+      "rounds": [
+        [
+          1584.979,
+          0,
+          0
+        ],
+        [
+          1524.135,
+          0,
+          0
+        ],
+        [
+          1611.321,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "tool": "magic-html",
+      "version": "0.1.8",
+      "runtime": "CPython 3.12.9",
+      "method": "GeneralExtractor to HTML",
+      "url": "https://pypi.org/project/magic-html/0.1.8/",
+      "kind": "Python",
+      "bytes": 19311113,
+      "rounds": [
+        [
+          2985.015,
+          0,
+          0
+        ],
+        [
+          2986.35,
+          0,
+          0
+        ],
+        [
+          2979.667,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "tool": "html-text",
+      "version": "0.7.0",
+      "runtime": "CPython 3.12.9",
+      "method": "Full page to text",
+      "url": "https://pypi.org/project/html-text/0.7.0/",
+      "kind": "Python",
+      "bytes": 4097224,
+      "rounds": [
+        [
+          899.281,
+          0,
+          0
+        ],
+        [
+          921.427,
+          0,
+          0
+        ],
+        [
+          856.639,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "tool": "MinerU-HTML · Qwen3.5-0.8B",
+      "version": "65b51c7",
+      "runtime": "Safetensors",
+      "method": "Model weights only",
+      "url": "https://huggingface.co/opendatalab/MinerU-HTML-v1.1-qwen3.5-0.8B-compact/blob/65b51c740309408b70a7e55f9c4b79520c876339/model0_0.safetensors",
+      "kind": "Weights",
+      "bytes": 1706030528,
+      "rounds": null
+    },
+    {
+      "tool": "MinerU-HTML · Hunyuan-0.5B",
+      "version": "63dc254",
+      "runtime": "Safetensors",
+      "method": "Model weights only",
+      "url": "https://huggingface.co/opendatalab/MinerU-HTML-v1.1-hunyuan0.5B-compact/blob/63dc2543cd273bf23af1e156174477cdf5888476/model.safetensors",
+      "kind": "Weights",
+      "bytes": 1078050648,
+      "rounds": null
+    },
+    {
+      "tool": "ReaderLM-v2",
+      "version": "1d07078",
+      "runtime": "Safetensors",
+      "method": "Model weights only",
+      "url": "https://huggingface.co/jinaai/ReaderLM-v2/blob/1d07078459ee1e880a22d67387b5e683d50a6e4b/model.safetensors",
+      "kind": "Weights",
+      "bytes": 3087467144,
+      "rounds": null
+    }
+  ]
+}

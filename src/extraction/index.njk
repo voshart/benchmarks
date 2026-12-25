@@ -61,6 +61,10 @@ permalink: /extraction/index.html
           {% endfor %}
         </select>
         <a href="#overview" id="backToOverview" hidden>Overview</a>
+        <select id="speedProfile" aria-label="Speed reference">
+          <option value="normalized">Generic CPU · estimate</option>
+          <option value="measured">{{ extraction.deployment.cpu }} · measured</option>
+        </select>
         <input
           id="search"
           type="search"
@@ -78,6 +82,19 @@ permalink: /extraction/index.html
         <section class="report" id="{{ report.id }}" aria-labelledby="heading-{{ report.id }}">
           <h2 id="heading-{{ report.id }}">{{ report.title }}</h2>
           <p class="description">{{ report.summary }}</p>
+          {% if report.overview %}
+            <p class="speed-note">
+              <span id="estimateNote"
+                >Estimated pages/s · {{ extraction.deployment.anchor }} set to
+                {{ extraction.deployment.referencePagesPerSecond }} pages/s.</span
+              >
+              <span id="measuredNote" hidden
+                >Measured pages/s · {{ extraction.deployment.cpu }}.</span
+              >
+              One warm worker · {{ extraction.deployment.pages }} saved articles ·
+              <a href="#speedMethod">Measurement details</a>
+            </p>
+          {% endif %}
           <div
             class="table-scroll"
             tabindex="0"
@@ -99,6 +116,7 @@ permalink: /extraction/index.html
                       <button
                         type="button"
                         data-sort="{{ loop.index }}"
+                        {% if col.resource %}data-resource{% endif %}
                         data-default="{% if col.lower %}ascending{% else %}descending{% endif %}"
                         disabled
                       >
@@ -149,6 +167,38 @@ permalink: /extraction/index.html
                               One dataset. More evidence is needed for an index.
                             {% endif %}
                           </p>
+                          {% if row.deployment %}
+                            {% set d = row.deployment %}
+                            <div class="contribution">
+                              <strong>Download · {{ d.download }}</strong>
+                              <div>
+                                <a href="{{ d.url }}"
+                                  >{{ d.tool | escape }} {{ d.version | escape }}</a
+                                >
+                                · {{ d.runtime }}
+                              </div>
+                              <div>{{ d.method }}</div>
+                              {% if d.kind == 'Rust' %}
+                                Estimated from our gzip-compressed Windows executable.
+                              {% elif d.kind == 'Weights' %}
+                                Tokenizer and inference software excluded.
+                              {% else %}
+                                Includes {{ d.kind }} dependencies. Runtime excluded.
+                              {% endif %}
+                              {% if d.measured %}
+                                <p>
+                                  <strong>{{ d.normalized.toFixed(1) }} pages/s</strong> · generic
+                                  CPU estimate<br />
+                                  {{ d.measured.toFixed(1) }} pages/s · {{ d.msPerPage.toFixed(2) }}
+                                  ms/page on {{ extraction.deployment.cpu }}<br />
+                                  {{ d.empty }} empty · {{ d.errors }} errors in the median pass of
+                                  {{ extraction.deployment.pages }} pages
+                                </p>
+                              {% else %}
+                                <p>Comparable CPU timing unavailable.</p>
+                              {% endif %}
+                            </div>
+                          {% endif %}
                           {% for entry in row.evidence %}
                             <div class="contribution">
                               <strong
@@ -188,12 +238,19 @@ permalink: /extraction/index.html
                     </th>
                     {% for cell in row.cells %}
                       <td
-                        {% if cell.rank %}
+                        {% if cell.resource %}
+                          class="resource" data-value="{{ cell.value }}"
+                          {% if cell.measured %}
+                            data-measured="{{ cell.measured }}" data-normalized="{{ cell.label }}"
+                          {% endif %}
+                        {% elif cell.rank %}
                           class="score" style="--shade: {{ cell.shade }}%"
                           data-value="{{ cell.value }}" data-rank="{{ cell.rank }}"
                         {% endif %}
                       >
-                        {{ cell.label }}
+                        {% if cell.measured %}<span>{{ cell.label }}</span>{% if cell.partial %}
+                          <sup title="Empty results or errors">†</sup>
+                        {% endif %}{% else %}{{ cell.label }}{% endif %}
                       </td>
                     {% endfor %}
                   </tr>
@@ -206,7 +263,37 @@ permalink: /extraction/index.html
           </div>
           <p class="key">
             ↑ higher is better · ↓ lower is better · — unavailable · ⓘ configuration and source
+            {% if report.overview %}· ≈ packaged build estimate · † empty results or errors{% endif %}
           </p>
+          {% if report.overview %}
+            <details class="method" id="speedMethod">
+              <summary>Download sizes and CPU speeds</summary>
+              <p>
+                The generic CPU is a planning estimate. We set {{ extraction.deployment.anchor }} to
+                {{ extraction.deployment.referencePagesPerSecond }} pages/s and scale every other
+                rate by its measured speed relative to that tool. Switch to
+                {{ extraction.deployment.cpu }} to see the measurements. Hardware, page mix and
+                output format can change these ratios.
+              </p>
+              <p>
+                We timed one worker processing the same
+                <a href="{{ extraction.deployment.dataset }}"
+                  >{{ extraction.deployment.pages }} Scrapinghub articles</a
+                >
+                from memory on {{ extraction.deployment.os }}. After one warm-up pass we used the
+                median time of three passes. Rates count all attempts, including errors and empty
+                outputs. They include HTML parsing and each tool’s output conversion. They exclude
+                startup, downloads, disk reads and browser rendering.
+              </p>
+              <p>
+                Downloads use decimal units. Python and npm sizes include compressed dependency
+                archives, excluding the interpreter. Rust estimates use our compressed Windows
+                builds. Neural model sizes count only the named weights. These measurements use the
+                versions in each tool’s details, which may differ from those in quality studies.
+                Neither size nor speed affects the index.
+              </p>
+            </details>
+          {% endif %}
           {% if not report.overview %}
             <p class="source">
               {{ report.operator }} · <a href="{{ report.url }}">{{ report.location }}</a>
@@ -259,9 +346,9 @@ permalink: /extraction/index.html
           sentence. These studies do not certify exact quotation or complete source preservation.
         </p>
         <p>
-          The results come from the linked publications. We have not rerun them. A report may
-          evaluate its authors’ own software alongside competing tools. Each configuration stays in
-          its published comparison group.
+          Quality scores come from the linked publications. We measured speed separately. A report
+          may evaluate its authors’ own software alongside competing tools. Each configuration stays
+          in its published comparison group.
         </p>
       </details>
       <footer>

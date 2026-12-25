@@ -3,6 +3,11 @@ const assert = require('node:assert/strict');
 const { loadExtraction, prepareReport, validateExtraction } = require('../lib/load-extraction.cjs');
 const { compareResults } = require('../src/assets/js/extraction-page.js');
 const { buildIndex } = require('../lib/extraction-index.cjs');
+const {
+  prepareDeployment,
+  addDeployment,
+  downloadLabel
+} = require('../lib/extraction-deployment.cjs');
 
 test('composite gives one vote per dataset in source order and preserves ties, zero and sparse rows', () => {
   const panel = (id, values, lower = false) => ({
@@ -81,6 +86,95 @@ test('overview keeps independent report identities, excludes overlapping slices 
     assert.equal(row.values[1], new Set(row.evidence.map((e) => e.family)).size);
     assert.deepEqual(view.rows.find((r) => r.name === row.name).values, row.values);
   }
+});
+
+test('speed uses the median warm batch, including empties, and one profile scale', () => {
+  const base = {
+    kind: 'npm',
+    url: 'https://example.org',
+    version: '1',
+    runtime: 'Node',
+    method: 'text',
+    bytes: 1250000
+  };
+  const profile = {
+    pages: 20,
+    anchor: 'a',
+    referencePagesPerSecond: 50,
+    entries: [
+      {
+        ...base,
+        tool: 'a',
+        rounds: [
+          [3000, 0, 0],
+          [100, 0, 0],
+          [1000, 0, 0]
+        ]
+      },
+      {
+        ...base,
+        tool: 'b',
+        rounds: [
+          [500, 2, 1],
+          [480, 0, 0],
+          [600, 0, 0]
+        ]
+      },
+      { ...base, tool: 'c', rounds: null }
+    ]
+  };
+  const tools = new Set(['a', 'b', 'c']);
+  const measurements = prepareDeployment(profile, tools);
+  assert.equal(measurements.get('a').normalized, 50);
+  assert.equal(measurements.get('b').normalized, 100);
+  assert.equal(measurements.get('b').measured, 40);
+  assert.equal(measurements.get('b').empty, 2);
+  assert.equal(measurements.get('b').errors, 1);
+  assert.equal(measurements.get('c').normalized, undefined);
+  assert.equal(downloadLabel(1250000), '1.25 MB');
+  assert.equal(downloadLabel(3087467144), '3.09 GB');
+  for (const edit of [
+    (d) => d.entries.push(d.entries[0]),
+    (d) => (d.entries[1].rounds[1][0] = 0),
+    (d) => (d.entries[1].rounds[1][2] = 19),
+    (d) => (d.entries[0].bytes = -1),
+    (d) => (d.entries[0].rounds = null),
+    (d) => (d.entries[0].tool = 'other')
+  ]) {
+    const changed = structuredClone(profile);
+    edit(changed);
+    assert.throws(() => prepareDeployment(changed, tools));
+  }
+});
+
+test('deployment matches archive manifests and leaves every composite rank unchanged', () => {
+  const data = loadExtraction(),
+    quality = buildIndex(data);
+  const archives = require('../data/extraction/downloads.json');
+  for (const entry of data.deployment.entries) {
+    const files = Object.values(archives[entry.tool]);
+    assert(files.every((n) => Number.isSafeInteger(n) && n > 0));
+    assert.equal(
+      entry.bytes,
+      files.reduce((s, n) => s + n, 0),
+      entry.tool
+    );
+  }
+  const report = prepareReport(addDeployment(quality, data.deployment));
+  const base = prepareReport(quality);
+  assert.deepEqual(
+    report.rows.map((r) => [r.name, r.rank, r.values[0]]),
+    base.rows.map((r) => [r.name, r.rank, r.values[0]])
+  );
+  assert.deepEqual(
+    report.columns.slice(2, 4).map((c) => c.id),
+    ['download', 'speed']
+  );
+  const anchor = report.rows.find((r) => r.name === data.deployment.anchor);
+  assert.equal(anchor.cells[3].label, '50.0');
+  assert.equal(anchor.cells[2].label, '7.25 MB');
+  assert.equal(report.rows.find((r) => r.name === 'ReaderLM-v2').cells[3].label, '—');
+  assert.equal(report.rows.find((r) => r.name === 'jusText').cells[3].partial, true);
 });
 
 test('one cohort per metric, shared ranks, true zeros and absent observations', () => {

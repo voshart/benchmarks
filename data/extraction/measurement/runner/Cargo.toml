@@ -1,0 +1,8 @@
+[package]
+name="article-timing"
+version="0.1.0"
+edition="2021"
+
+[dependencies]
+dom_smoothie = "=0.14.0"
+rs-trafilatura = { git = "https://github.com/Murrough-Foley/rs-trafilatura", rev = "9261e087deca9c7a38ddc284a60dd62a47de7b33" }

@@ -9,6 +9,16 @@ function initExtraction() {
   const picker = document.getElementById('report');
   const singles = document.getElementById('singles');
   const overview = document.getElementById('backToOverview');
+  const profile = document.getElementById('speedProfile');
+  function updateSpeed() {
+    const measured = profile.value === 'measured';
+    document.getElementById('estimateNote').hidden = measured;
+    document.getElementById('measuredNote').hidden = !measured;
+    // Both profiles use the same positive scale factor, so full-precision ordering is unchanged.
+    for (const cell of document.querySelectorAll('[data-measured]')) {
+      cell.querySelector('span').textContent = cell.dataset[profile.value];
+    }
+  }
   const search = document.getElementById('search'),
     status = document.getElementById('status');
   let active;
@@ -35,7 +45,12 @@ function initExtraction() {
   function sort(button, reset = false) {
     const th = button.parentElement;
     const key = button.dataset.sort;
-    if (active.id === 'overview' && Number(key) > 2 && !singles.checked) {
+    if (
+      active.id === 'overview' &&
+      Number(key) > 2 &&
+      !button.hasAttribute('data-resource') &&
+      !singles.checked
+    ) {
       singles.checked = true;
       filter();
     }
@@ -60,8 +75,9 @@ function initExtraction() {
         a.dataset.name.localeCompare(b.dataset.name) ||
         a.dataset.config.localeCompare(b.dataset.config)
     );
-    const metric =
-      key === 'name'
+    const metric = button.hasAttribute('data-resource')
+      ? table.querySelector('[data-sort="1"]')
+      : key === 'name'
         ? table.querySelector('[data-rank-column]') || table.querySelector('[data-sort="1"]')
         : button;
     table.querySelector('[data-rank-column]')?.removeAttribute('data-rank-column');
@@ -80,6 +96,8 @@ function initExtraction() {
     for (const report of reports) report.hidden = report !== active;
     picker.value = active.id;
     overview.hidden = active.id === 'overview';
+    profile.hidden = active.id !== 'overview';
+    if (location.hash === '#speedMethod') document.getElementById('speedMethod').open = true;
     filter();
   }
   for (const button of document.querySelectorAll('[data-sort]')) {
@@ -98,11 +116,17 @@ function initExtraction() {
     picker.focus();
   });
   singles.addEventListener('change', filter);
+  profile.addEventListener('change', updateSpeed);
+  document.querySelector('a[href="#speedMethod"]').addEventListener('click', () => {
+    document.getElementById('speedMethod').open = true;
+  });
   window.addEventListener('hashchange', select);
   search.addEventListener('input', filter);
   document.getElementById('reset').addEventListener('click', () => {
     search.value = '';
     singles.checked = false;
+    profile.value = 'normalized';
+    updateSpeed();
     sort(active.querySelector('[data-sort="1"]'), true);
     active.querySelector('.table-scroll').scrollLeft = 0;
     filter();
@@ -114,6 +138,7 @@ function initExtraction() {
       localStorage.setItem('bench-theme', theme);
     } catch {}
   });
+  updateSpeed();
   select();
   document.body.dataset.enhanced = 'true';
 }
