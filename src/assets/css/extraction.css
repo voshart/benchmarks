@@ -24,8 +24,41 @@ body:not([data-enhanced]) .interactive {
   display: none;
 }
 .controls {
+  border-top: 1px solid var(--rule);
   align-items: center;
   flex-wrap: wrap;
+}
+#singleFilter:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.8rem;
+}
+#singleFilter input {
+  margin: 0;
+  accent-color: var(--accent);
+}
+#backToOverview {
+  color: var(--accent);
+}
+#overview td:nth-child(2) {
+  font-weight: 700;
+}
+#overview td:nth-child(3) {
+  color: var(--muted);
+}
+#overview .extractor {
+  padding: 0;
+}
+#overview tbody th {
+  padding-block: 0.38rem;
+}
+.contribution {
+  border-top: 1px solid var(--rule);
+  padding: 0.5rem 0;
+}
+.contribution strong {
+  font-weight: 650;
 }
 #status {
   color: var(--muted);
@@ -169,9 +202,14 @@ dd {
   .controls {
     gap: 0.35rem;
   }
+  #report {
+    flex: 1 1 65%;
+  }
+  #singleFilter:not([hidden]) {
+    font-size: 0.72rem;
+  }
   input[type='search'] {
-    width: 10rem;
-    flex: 1;
+    flex: 1 1 7rem;
   }
   #status {
     font-size: 0.68rem;

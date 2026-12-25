@@ -1,6 +1,43 @@
 {
   "snapshot_date": "2026-12-25",
   "unit": "percent",
+  "index": {
+    "minimum": 2,
+    "families": [
+      {
+        "id": "news",
+        "label": "News",
+        "description": "Fundus · 80 news stories",
+        "sources": [["news", "f1"]]
+      },
+      {
+        "id": "articles",
+        "label": "Article body",
+        "description": "Scrapinghub · 181 articles",
+        "sources": [["articles", "f1"]]
+      },
+      {
+        "id": "wcxb",
+        "label": "WCXB",
+        "description": "WCXB · 511 held-out pages",
+        "sources": [
+          ["wcxb", "test"],
+          ["wcxb-repo", "test"],
+          ["mixed", "wcxb"]
+        ]
+      },
+      {
+        "id": "webmain",
+        "label": "WebMain",
+        "description": "WebMainBench · 7,809 pages",
+        "sources": [
+          ["mineru", "rouge"],
+          ["difficulty", "all"],
+          ["mixed", "main"]
+        ]
+      }
+    ]
+  },
   "reports": [
     {
       "id": "mixed",
@@ -21,13 +58,13 @@
         {"id":"mainMiss","label":"WebMain miss","description":"WebMainBench · pages with F1 below 20%","decimals":1,"lower":true}
       ],
       "rows": [
-        {"name":"WebforAI","config":"5.2 · default","attribution":"Author","values":[87.9,86.1,89.7,4.5,5,2,2.7]},
+        {"tool":"WebforAI","name":"WebforAI","config":"5.2 · default","attribution":"Author","values":[87.9,86.1,89.7,4.5,5,2,2.7]},
         {"name":"WebforAI","config":"5.2 · comments","attribution":"Author","values":[87.2,86.4,92.3,null,null,null,null]},
         {"name":"WebforAI","config":"5.2 · lite","attribution":"Author","values":[87.8,85.5,null,4.7,5.3,2.2,2.8]},
-        {"name":"Trafilatura","config":"2.3.1 · Markdown defaults","attribution":"Competitor baseline","values":[86,81.4,90,8,10.2,3.5,5.4]},
-        {"name":"Defuddle","config":"0.19.6 · linkedom 0.18.13, sync","attribution":"Competitor baseline","values":[85.5,77.8,82,7.8,11.5,3.9,9.5]},
-        {"name":"Readability + Turndown","config":"0.6.0 + 7.2.4 · jsdom 30.0.1, GFM","attribution":"Competitor baseline","values":[83.1,81,88,12.7,12.6,5.5,6.4]},
-        {"name":"Turndown","config":"7.2.4 · full page, GFM","attribution":"Competitor baseline","values":[71,64.3,67.6,1.6,2.5,4.7,10.3]}
+        {"tool":"Trafilatura","name":"Trafilatura","config":"2.3.1 · Markdown defaults","attribution":"Competitor baseline","values":[86,81.4,90,8,10.2,3.5,5.4]},
+        {"tool":"Defuddle","name":"Defuddle","config":"0.19.6 · linkedom 0.18.13, sync","attribution":"Competitor baseline","values":[85.5,77.8,82,7.8,11.5,3.9,9.5]},
+        {"tool":"Readability + Turndown","name":"Readability + Turndown","config":"0.6.0 + 7.2.4 · jsdom 30.0.1, GFM","attribution":"Competitor baseline","values":[83.1,81,88,12.7,12.6,5.5,6.4]},
+        {"tool":"Turndown (full page)","name":"Turndown","config":"7.2.4 · full page, GFM","attribution":"Competitor baseline","values":[71,64.3,67.6,1.6,2.5,4.7,10.3]}
       ]
     },
     {
@@ -46,13 +83,13 @@
         {"id":"recall","label":"Recall","description":"ROUGE-LSum recall","decimals":2,"lower":false}
       ],
       "rows": [
-        {"name":"Fundus","config":"Publisher-specific rules","attribution":"Author","values":[97.69,99.89,96.75],"sd":[9.75,0.57,12.75]},
-        {"name":"Trafilatura","config":"Generic · paper configuration","attribution":"Competitor baseline","values":[89.81,90.54,93.23],"sd":[23.69,18.86,23.81]},
-        {"name":"BTE","config":"Generic · paper configuration","attribution":"Competitor baseline","values":[87.14,81.09,98.23],"sd":[15.48,19.41,8.61]},
-        {"name":"jusText","config":"Generic · paper configuration","attribution":"Competitor baseline","values":[86.96,86.51,90.23],"sd":[19.76,18.92,20.61]},
-        {"name":"news-please","config":"Generic · paper configuration","attribution":"Competitor baseline","values":[85.81,92.26,86.38],"sd":[23.29,12.4,27.59]},
-        {"name":"BoilerNet","config":"Generic · paper configuration","attribution":"Competitor baseline","values":[85.77,84.73,90.66],"sd":[20.28,20.82,21.05]},
-        {"name":"Boilerpipe","config":"Generic · paper configuration","attribution":"Competitor baseline","values":[79.9,82.89,82.11],"sd":[25.86,20.65,29.99]}
+        {"tool":"Fundus","name":"Fundus","config":"Publisher-specific rules","attribution":"Author","values":[97.69,99.89,96.75],"sd":[9.75,0.57,12.75]},
+        {"tool":"Trafilatura","name":"Trafilatura","config":"Generic · paper configuration","attribution":"Competitor baseline","values":[89.81,90.54,93.23],"sd":[23.69,18.86,23.81]},
+        {"tool":"BTE","name":"BTE","config":"Generic · paper configuration","attribution":"Competitor baseline","values":[87.14,81.09,98.23],"sd":[15.48,19.41,8.61]},
+        {"tool":"jusText","name":"jusText","config":"Generic · paper configuration","attribution":"Competitor baseline","values":[86.96,86.51,90.23],"sd":[19.76,18.92,20.61]},
+        {"tool":"news-please","name":"news-please","config":"Generic · paper configuration","attribution":"Competitor baseline","values":[85.81,92.26,86.38],"sd":[23.29,12.4,27.59]},
+        {"tool":"BoilerNet","name":"BoilerNet","config":"Generic · paper configuration","attribution":"Competitor baseline","values":[85.77,84.73,90.66],"sd":[20.28,20.82,21.05]},
+        {"tool":"Boilerpipe","name":"Boilerpipe","config":"Generic · paper configuration","attribution":"Competitor baseline","values":[79.9,82.89,82.11],"sd":[25.86,20.65,29.99]}
       ]
     },
     {
@@ -72,34 +109,34 @@
         {"id":"exact","label":"Exact","description":"Articles with identical token sequences","decimals":1,"lower":false}
       ],
       "rows": [
-        {"name":"august","config":"2.4.0","attribution":"Published baseline","values":[47.1,31.2,95.5,0],"sd":[1.8,1.5,0.5,0]},
-        {"name":"beautifulsoup","config":"4.13.5","attribution":"Published baseline","values":[66.5,49.9,99.4,0],"sd":[1.5,1.7,0.1,0]},
-        {"name":"boilerpipe_rs","config":"0.6.0","attribution":"Published baseline","values":[73.9,76.1,71.7,0],"sd":[2.2,2.2,2.7,0]},
-        {"name":"dom_smoothie","config":"0.14.0","attribution":"Published baseline","values":[86.5,78.5,96.3,5.5],"sd":[0.8,1.2,0.5,1.8]},
-        {"name":"fast_html2md","config":"0.0.58","attribution":"Published baseline","values":[51.5,35.1,96.7,0],"sd":[1.8,1.6,0.3,0]},
-        {"name":"go_domdistiller","config":"25b8d04","attribution":"Published baseline","values":[92.7,90.1,95.6,6.1],"sd":[0.7,1,1,1.8]},
-        {"name":"go_readability","config":"9f5bf5c","attribution":"Published baseline","values":[93.4,90,97.1,18.8],"sd":[0.9,1.1,0.9,2.9]},
-        {"name":"Readeck Go Readability","config":"fb0fbc5","attribution":"Published baseline","values":[94.7,91.4,98.2,16.6],"sd":[0.5,0.8,0.4,2.7]},
-        {"name":"Go-Trafilatura","config":"ae7ea06","attribution":"Published baseline","values":[96,94,98,28.7],"sd":[0.7,0.9,0.6,3.3]},
-        {"name":"goose3","config":"3.1.20","attribution":"Published baseline","values":[89.6,94,85.6,23.2],"sd":[1.5,1.3,2,3.2]},
-        {"name":"htmd","config":"0.5.0","attribution":"Published baseline","values":[18.4,10.2,97,0],"sd":[1.4,0.8,0.3,0]},
-        {"name":"html-text","config":"0.7.0","attribution":"Published baseline","values":[66.5,50,99.4,0],"sd":[1.5,1.7,0.1,0]},
-        {"name":"html2md_rs","config":"0.10.2","attribution":"Published baseline","values":[15,14.2,16,0],"sd":[2.1,3.1,2.6,0]},
-        {"name":"html2text","config":"2025.4.15","attribution":"Published baseline","values":[66.2,49.9,98.3,0],"sd":[1.6,1.8,0.2,0]},
-        {"name":"html2text_rs","config":"0.16.7","attribution":"Published baseline","values":[43.8,28.3,96.5,0],"sd":[1.8,1.5,0.4,0]},
-        {"name":"inscriptis","config":"2.6.0","attribution":"Published baseline","values":[67.9,51.7,99.2,0],"sd":[1.5,1.8,0.1,0]},
-        {"name":"justext","config":"3.0.2","attribution":"Published baseline","values":[80.4,85.8,75.6,8.8],"sd":[1.8,1.6,2.8,2.1]},
-        {"name":"llm_readability","config":"0.0.13","attribution":"Published baseline","values":[82.9,85.1,80.9,7.7],"sd":[2,1.9,2.6,2]},
-        {"name":"mdka","config":"1.6.5","attribution":"Published baseline","values":[43.5,28.5,91.4,0],"sd":[1.8,1.5,1.4,0]},
-        {"name":"nanohtml2text","config":"0.2.1","attribution":"Published baseline","values":[46.9,30.9,97.3,0],"sd":[1.8,1.5,0.2,0]},
-        {"name":"Readability-lxml","config":"0.8.4.1","attribution":"Published baseline","values":[92.2,91.3,93.1,31.5],"sd":[1.3,1.4,1.5,3.4]},
-        {"name":"Mozilla Readability","config":"0.6.0","attribution":"Published baseline","values":[94.7,91.4,98.2,16.6],"sd":[0.5,0.8,0.3,2.8]},
-        {"name":"readability_rs","config":"0.3.0","attribution":"Published baseline","values":[87.3,90.6,84.3,22.7],"sd":[1.7,1.5,2.3,3.1]},
-        {"name":"readabilityrs","config":"0.1.2","attribution":"Published baseline","values":[83.2,74.5,94.3,2.8],"sd":[1.2,1.5,1.1,1.2]},
-        {"name":"readable_readability","config":"0.4.0","attribution":"Published baseline","values":[88.4,88.6,88.1,17.7],"sd":[1.5,1.5,2,2.8]},
-        {"name":"rs-trafilatura","config":"9261e08","attribution":"Published baseline","values":[97,95.1,99,28.7],"sd":[0.4,0.6,0.3,3.2]},
-        {"name":"Trafilatura","config":"2.0.0","attribution":"Published baseline","values":[95.8,93.8,97.8,29.3],"sd":[0.6,0.9,0.6,3.4]},
-        {"name":"xpath-text","config":"5.4.0","attribution":"Published baseline","values":[39.4,24.6,99.2,0],"sd":[1.9,1.5,0.1,0]}
+        {"tool":"august","name":"august","config":"2.4.0","attribution":"Published baseline","values":[47.1,31.2,95.5,0],"sd":[1.8,1.5,0.5,0]},
+        {"tool":"beautifulsoup","name":"beautifulsoup","config":"4.13.5","attribution":"Published baseline","values":[66.5,49.9,99.4,0],"sd":[1.5,1.7,0.1,0]},
+        {"tool":"boilerpipe_rs","name":"boilerpipe_rs","config":"0.6.0","attribution":"Published baseline","values":[73.9,76.1,71.7,0],"sd":[2.2,2.2,2.7,0]},
+        {"tool":"dom-smoothie","name":"dom_smoothie","config":"0.14.0","attribution":"Published baseline","values":[86.5,78.5,96.3,5.5],"sd":[0.8,1.2,0.5,1.8]},
+        {"tool":"fast_html2md","name":"fast_html2md","config":"0.0.58","attribution":"Published baseline","values":[51.5,35.1,96.7,0],"sd":[1.8,1.6,0.3,0]},
+        {"tool":"go_domdistiller","name":"go_domdistiller","config":"25b8d04","attribution":"Published baseline","values":[92.7,90.1,95.6,6.1],"sd":[0.7,1,1,1.8]},
+        {"tool":"go_readability","name":"go_readability","config":"9f5bf5c","attribution":"Published baseline","values":[93.4,90,97.1,18.8],"sd":[0.9,1.1,0.9,2.9]},
+        {"tool":"Readeck Go Readability","name":"Readeck Go Readability","config":"fb0fbc5","attribution":"Published baseline","values":[94.7,91.4,98.2,16.6],"sd":[0.5,0.8,0.4,2.7]},
+        {"tool":"Go-Trafilatura","name":"Go-Trafilatura","config":"ae7ea06","attribution":"Published baseline","values":[96,94,98,28.7],"sd":[0.7,0.9,0.6,3.3]},
+        {"tool":"Goose3","name":"goose3","config":"3.1.20","attribution":"Published baseline","values":[89.6,94,85.6,23.2],"sd":[1.5,1.3,2,3.2]},
+        {"tool":"htmd","name":"htmd","config":"0.5.0","attribution":"Published baseline","values":[18.4,10.2,97,0],"sd":[1.4,0.8,0.3,0]},
+        {"tool":"html-text","name":"html-text","config":"0.7.0","attribution":"Published baseline","values":[66.5,50,99.4,0],"sd":[1.5,1.7,0.1,0]},
+        {"tool":"html2md_rs","name":"html2md_rs","config":"0.10.2","attribution":"Published baseline","values":[15,14.2,16,0],"sd":[2.1,3.1,2.6,0]},
+        {"tool":"html2text","name":"html2text","config":"2025.4.15","attribution":"Published baseline","values":[66.2,49.9,98.3,0],"sd":[1.6,1.8,0.2,0]},
+        {"tool":"html2text_rs","name":"html2text_rs","config":"0.16.7","attribution":"Published baseline","values":[43.8,28.3,96.5,0],"sd":[1.8,1.5,0.4,0]},
+        {"tool":"inscriptis","name":"inscriptis","config":"2.6.0","attribution":"Published baseline","values":[67.9,51.7,99.2,0],"sd":[1.5,1.8,0.1,0]},
+        {"tool":"jusText","name":"justext","config":"3.0.2","attribution":"Published baseline","values":[80.4,85.8,75.6,8.8],"sd":[1.8,1.6,2.8,2.1]},
+        {"tool":"llm_readability","name":"llm_readability","config":"0.0.13","attribution":"Published baseline","values":[82.9,85.1,80.9,7.7],"sd":[2,1.9,2.6,2]},
+        {"tool":"mdka","name":"mdka","config":"1.6.5","attribution":"Published baseline","values":[43.5,28.5,91.4,0],"sd":[1.8,1.5,1.4,0]},
+        {"tool":"nanohtml2text","name":"nanohtml2text","config":"0.2.1","attribution":"Published baseline","values":[46.9,30.9,97.3,0],"sd":[1.8,1.5,0.2,0]},
+        {"tool":"Readability-lxml","name":"Readability-lxml","config":"0.8.4.1","attribution":"Published baseline","values":[92.2,91.3,93.1,31.5],"sd":[1.3,1.4,1.5,3.4]},
+        {"tool":"Mozilla Readability","name":"Mozilla Readability","config":"0.6.0","attribution":"Published baseline","values":[94.7,91.4,98.2,16.6],"sd":[0.5,0.8,0.3,2.8]},
+        {"tool":"readability_rs","name":"readability_rs","config":"0.3.0","attribution":"Published baseline","values":[87.3,90.6,84.3,22.7],"sd":[1.7,1.5,2.3,3.1]},
+        {"tool":"readabilityrs","name":"readabilityrs","config":"0.1.2","attribution":"Published baseline","values":[83.2,74.5,94.3,2.8],"sd":[1.2,1.5,1.1,1.2]},
+        {"tool":"readable_readability","name":"readable_readability","config":"0.4.0","attribution":"Published baseline","values":[88.4,88.6,88.1,17.7],"sd":[1.5,1.5,2,2.8]},
+        {"tool":"rs-trafilatura","name":"rs-trafilatura","config":"9261e08","attribution":"Published baseline","values":[97,95.1,99,28.7],"sd":[0.4,0.6,0.3,3.2]},
+        {"tool":"Trafilatura","name":"Trafilatura","config":"2.0.0","attribution":"Published baseline","values":[95.8,93.8,97.8,29.3],"sd":[0.6,0.9,0.6,3.4]},
+        {"tool":"xpath-text","name":"xpath-text","config":"5.4.0","attribution":"Published baseline","values":[39.4,24.6,99.2,0],"sd":[1.9,1.5,0.1,0]}
       ]
     },
     {
@@ -123,20 +160,20 @@
         {"id":"products","label":"Products","description":"Development · 119 products","decimals":1,"lower":false}
       ],
       "rows": [
-        {"name":"rs-trafilatura","config":"Rule+ML · website","attribution":"Author","values":[90.3,85.9,93.2,93.1,84.3,79.2,71.3,70.4,67]},
-        {"name":"MinerU-HTML (0.6B)","config":"Neural · website","attribution":"Competitor baseline","values":[null,82.7,92.8,83.8,82.4,79.4,50.6,71,61.9]},
-        {"name":"Resiliparse","config":"Rule · website","attribution":"Competitor baseline","values":[81.7,79.7,87.1,88.3,81.5,75.8,58.6,62,60.8]},
-        {"name":"Trafilatura","config":"Rule · website","attribution":"Competitor baseline","values":[84.1,79.1,92.4,88.8,75.1,57.5,51.8,55,56.2]},
-        {"name":"dom-smoothie","config":"Rule · website","attribution":"Competitor baseline","values":[81.7,76.2,null,null,null,null,null,null,null]},
-        {"name":"ReaderLM-v2 (1.5B)","config":"Neural · website","attribution":"Competitor baseline","values":[null,74.1,88,77.6,70.8,58.9,41.5,57.8,46.4]},
-        {"name":"dom-content-extraction","config":"Rule · website","attribution":"Competitor baseline","values":[null,73.1,null,null,null,null,null,null,null]},
-        {"name":"Newspaper4k","config":"Rule · website","attribution":"Competitor baseline","values":[76.2,72,null,null,null,null,null,null,null]},
-        {"name":"magic-html","config":"Rule · website","attribution":"Competitor baseline","values":[null,71.9,null,null,null,null,null,null,null]},
-        {"name":"jusText","config":"Rule · website","attribution":"Competitor baseline","values":[null,70.7,null,null,null,null,null,null,null]},
-        {"name":"BoilerPy3","config":"Rule · website","attribution":"Competitor baseline","values":[null,68.7,null,null,null,null,null,null,null]},
-        {"name":"Readability","config":"Rule · website","attribution":"Competitor baseline","values":[73.6,67.4,null,null,null,null,null,null,null]},
-        {"name":"Goose3","config":"Rule · website","attribution":"Competitor baseline","values":[69.4,65.1,null,null,null,null,null,null,null]},
-        {"name":"rs-trafilatura + MinerU","config":"Hybrid · website","attribution":"Author","values":[91,86.2,null,null,null,null,null,null,null]}
+        {"tool":"rs-trafilatura","name":"rs-trafilatura","config":"Rule+ML · website","attribution":"Author","values":[90.3,85.9,93.2,93.1,84.3,79.2,71.3,70.4,67]},
+        {"tool":"MinerU-HTML (0.6B)","name":"MinerU-HTML (0.6B)","config":"Neural · website","attribution":"Competitor baseline","values":[null,82.7,92.8,83.8,82.4,79.4,50.6,71,61.9]},
+        {"tool":"Resiliparse","name":"Resiliparse","config":"Rule · website","attribution":"Competitor baseline","values":[81.7,79.7,87.1,88.3,81.5,75.8,58.6,62,60.8]},
+        {"tool":"Trafilatura","name":"Trafilatura","config":"Rule · website","attribution":"Competitor baseline","values":[84.1,79.1,92.4,88.8,75.1,57.5,51.8,55,56.2]},
+        {"tool":"dom-smoothie","name":"dom-smoothie","config":"Rule · website","attribution":"Competitor baseline","values":[81.7,76.2,null,null,null,null,null,null,null]},
+        {"tool":"ReaderLM-v2 (1.5B)","name":"ReaderLM-v2 (1.5B)","config":"Neural · website","attribution":"Competitor baseline","values":[null,74.1,88,77.6,70.8,58.9,41.5,57.8,46.4]},
+        {"tool":"dom-content-extraction","name":"dom-content-extraction","config":"Rule · website","attribution":"Competitor baseline","values":[null,73.1,null,null,null,null,null,null,null]},
+        {"tool":"Newspaper4k","name":"Newspaper4k","config":"Rule · website","attribution":"Competitor baseline","values":[76.2,72,null,null,null,null,null,null,null]},
+        {"tool":"magic-html","name":"magic-html","config":"Rule · website","attribution":"Competitor baseline","values":[null,71.9,null,null,null,null,null,null,null]},
+        {"tool":"jusText","name":"jusText","config":"Rule · website","attribution":"Competitor baseline","values":[null,70.7,null,null,null,null,null,null,null]},
+        {"tool":"BoilerPy3","name":"BoilerPy3","config":"Rule · website","attribution":"Competitor baseline","values":[null,68.7,null,null,null,null,null,null,null]},
+        {"tool":"Readability (unspecified)","name":"Readability","config":"Rule · website","attribution":"Competitor baseline","values":[73.6,67.4,null,null,null,null,null,null,null]},
+        {"tool":"Goose3","name":"Goose3","config":"Rule · website","attribution":"Competitor baseline","values":[69.4,65.1,null,null,null,null,null,null,null]},
+        {"tool":"rs-trafilatura + MinerU","name":"rs-trafilatura + MinerU","config":"Hybrid · website","attribution":"Author","values":[91,86.2,null,null,null,null,null,null,null]}
       ]
     },
     {
@@ -160,17 +197,17 @@
         {"id":"products","label":"Products","description":"Development · 119 products","decimals":1,"lower":false}
       ],
       "rows": [
-        {"name":"rs-trafilatura","config":"Rule+ML · repository","attribution":"Author","values":[89.3,85.9,93.2,93.2,84.4,80.8,71.6,70.7,64.1]},
-        {"name":"MinerU-HTML (0.6B)","config":"Neural · repository","attribution":"Competitor baseline","values":[null,82.7,92.8,83.8,82.4,79.4,50.6,71,61.9]},
-        {"name":"Trafilatura","config":"Rule · repository","attribution":"Competitor baseline","values":[83.3,79.1,92.6,88.8,76.3,58.5,55.3,58.9,56.7]},
-        {"name":"dom-smoothie","config":"Rule · repository","attribution":"Competitor baseline","values":[80.8,76.2,90.8,86.8,71.4,53,50.4,59.6,50.2]},
-        {"name":"ReaderLM-v2 (1.5B)","config":"Neural · repository","attribution":"Competitor baseline","values":[null,74.1,null,null,null,null,null,null,null]},
-        {"name":"Newspaper4k","config":"Rule · repository","attribution":"Competitor baseline","values":[null,72,null,null,null,null,null,null,null]},
-        {"name":"magic-html","config":"Rule · repository","attribution":"Competitor baseline","values":[null,71.9,null,null,null,null,null,null,null]},
-        {"name":"jusText","config":"Rule · repository","attribution":"Competitor baseline","values":[null,70.7,null,null,null,null,null,null,null]},
-        {"name":"BoilerPy3","config":"Rule · repository","attribution":"Competitor baseline","values":[null,68.7,null,null,null,null,null,null,null]},
-        {"name":"Readability","config":"Rule · repository","attribution":"Competitor baseline","values":[72.6,67.5,82.5,73.6,60.4,46.6,44.5,49.6,40.7]},
-        {"name":"Goose3","config":"Rule · repository","attribution":"Competitor baseline","values":[null,65.2,null,null,null,null,null,null,null]}
+        {"tool":"rs-trafilatura","name":"rs-trafilatura","config":"Rule+ML · repository","attribution":"Author","values":[89.3,85.9,93.2,93.2,84.4,80.8,71.6,70.7,64.1]},
+        {"tool":"MinerU-HTML (0.6B)","name":"MinerU-HTML (0.6B)","config":"Neural · repository","attribution":"Competitor baseline","values":[null,82.7,92.8,83.8,82.4,79.4,50.6,71,61.9]},
+        {"tool":"Trafilatura","name":"Trafilatura","config":"Rule · repository","attribution":"Competitor baseline","values":[83.3,79.1,92.6,88.8,76.3,58.5,55.3,58.9,56.7]},
+        {"tool":"dom-smoothie","name":"dom-smoothie","config":"Rule · repository","attribution":"Competitor baseline","values":[80.8,76.2,90.8,86.8,71.4,53,50.4,59.6,50.2]},
+        {"tool":"ReaderLM-v2 (1.5B)","name":"ReaderLM-v2 (1.5B)","config":"Neural · repository","attribution":"Competitor baseline","values":[null,74.1,null,null,null,null,null,null,null]},
+        {"tool":"Newspaper4k","name":"Newspaper4k","config":"Rule · repository","attribution":"Competitor baseline","values":[null,72,null,null,null,null,null,null,null]},
+        {"tool":"magic-html","name":"magic-html","config":"Rule · repository","attribution":"Competitor baseline","values":[null,71.9,null,null,null,null,null,null,null]},
+        {"tool":"jusText","name":"jusText","config":"Rule · repository","attribution":"Competitor baseline","values":[null,70.7,null,null,null,null,null,null,null]},
+        {"tool":"BoilerPy3","name":"BoilerPy3","config":"Rule · repository","attribution":"Competitor baseline","values":[null,68.7,null,null,null,null,null,null,null]},
+        {"tool":"Readability (unspecified)","name":"Readability","config":"Rule · repository","attribution":"Competitor baseline","values":[72.6,67.5,82.5,73.6,60.4,46.6,44.5,49.6,40.7]},
+        {"tool":"Goose3","name":"Goose3","config":"Rule · repository","attribution":"Competitor baseline","values":[null,65.2,null,null,null,null,null,null,null]}
       ]
     },
     {
@@ -186,21 +223,21 @@
         {"id":"rouge","label":"ROUGE-N F1","description":"WebMainBench v1.1 · ROUGE-N F1","decimals":2,"lower":false}
       ],
       "rows": [
-        {"name":"DeepSeek-V3","config":"MinerU pipeline","attribution":"Competitor baseline","values":[90.98]},
-        {"name":"GPT-5","config":"MinerU pipeline","attribution":"Competitor baseline","values":[90.24]},
-        {"name":"MinerU-HTML","config":"v1.1 · Qwen3.5-0.8B","attribution":"Author","values":[90.42]},
-        {"name":"MinerU-HTML","config":"v1.1 · Hunyuan-0.5B","attribution":"Author","values":[90.01]},
-        {"name":"Magic-HTML","config":"Version unreported","attribution":"Competitor baseline","values":[71.38]},
-        {"name":"Readability","config":"Version unreported","attribution":"Competitor baseline","values":[65.42]},
-        {"name":"Trafilatura","config":"Version unreported","attribution":"Competitor baseline","values":[64.02]},
-        {"name":"Resiliparse","config":"Version unreported","attribution":"Competitor baseline","values":[62.9]},
-        {"name":"html2text","config":"Version unreported","attribution":"Competitor baseline","values":[60.42]},
-        {"name":"BoilerPy3","config":"Version unreported","attribution":"Competitor baseline","values":[54.34]},
-        {"name":"GNE","config":"Version unreported","attribution":"Competitor baseline","values":[51.71]},
-        {"name":"news-please","config":"Version unreported","attribution":"Competitor baseline","values":[50.32]},
-        {"name":"justText","config":"Version unreported","attribution":"Competitor baseline","values":[47.82]},
-        {"name":"Goose3","config":"Version unreported","attribution":"Competitor baseline","values":[43.71]},
-        {"name":"ReaderLM-v2","config":"Version unreported","attribution":"Competitor baseline","values":[22.79]}
+        {"tool":"DeepSeek-V3","name":"DeepSeek-V3","config":"MinerU pipeline","attribution":"Competitor baseline","values":[90.98]},
+        {"tool":"GPT-5 · MinerU pipeline","name":"GPT-5","config":"MinerU pipeline","attribution":"Competitor baseline","values":[90.24]},
+        {"tool":"MinerU-HTML · Qwen3.5-0.8B","name":"MinerU-HTML","config":"v1.1 · Qwen3.5-0.8B","attribution":"Author","values":[90.42]},
+        {"tool":"MinerU-HTML · Hunyuan-0.5B","name":"MinerU-HTML","config":"v1.1 · Hunyuan-0.5B","attribution":"Author","values":[90.01]},
+        {"tool":"magic-html","name":"Magic-HTML","config":"Version unreported","attribution":"Competitor baseline","values":[71.38]},
+        {"tool":"Readability-lxml","name":"Readability","config":"Version unreported","attribution":"Competitor baseline","values":[65.42]},
+        {"tool":"Trafilatura","name":"Trafilatura","config":"Version unreported","attribution":"Competitor baseline","values":[64.02]},
+        {"tool":"Resiliparse","name":"Resiliparse","config":"Version unreported","attribution":"Competitor baseline","values":[62.9]},
+        {"tool":"html2text","name":"html2text","config":"Version unreported","attribution":"Competitor baseline","values":[60.42]},
+        {"tool":"BoilerPy3","name":"BoilerPy3","config":"Version unreported","attribution":"Competitor baseline","values":[54.34]},
+        {"tool":"GNE","name":"GNE","config":"Version unreported","attribution":"Competitor baseline","values":[51.71]},
+        {"tool":"news-please","name":"news-please","config":"Version unreported","attribution":"Competitor baseline","values":[50.32]},
+        {"tool":"jusText","name":"justText","config":"Version unreported","attribution":"Competitor baseline","values":[47.82]},
+        {"tool":"Goose3","name":"Goose3","config":"Version unreported","attribution":"Competitor baseline","values":[43.71]},
+        {"tool":"ReaderLM-v2","name":"ReaderLM-v2","config":"Version unreported","attribution":"Competitor baseline","values":[22.79]}
       ]
     },
     {
@@ -219,16 +256,16 @@
         {"id":"hard","label":"Hard","description":"ROUGE-N F1 · Hard","decimals":2,"lower":false}
       ],
       "rows": [
-        {"name":"DeepSeek-V3.2","config":"Dripper pipeline","attribution":"Competitor baseline","values":[90.98,94.15,91.04,87.71]},
-        {"name":"GPT-5","config":"Dripper pipeline","attribution":"Competitor baseline","values":[90.24,93.82,90.42,86.38]},
-        {"name":"Gemini-2.5-Pro","config":"Dripper pipeline","attribution":"Competitor baseline","values":[89.79,93.45,89.78,86.1]},
-        {"name":"Dripper fallback","config":"Html+MD","attribution":"Author","values":[89.25,93.25,89.58,84.77]},
-        {"name":"Dripper (0.6B)","config":"Html+MD","attribution":"Author","values":[87.79,92.05,88.04,83.13]},
-        {"name":"htmlsift mini","config":"0.5.0 · CPU, zero-shot","attribution":"Additional published result","values":[85.1,89.22,85.24,80.76]},
-        {"name":"magic-html","config":"Html+MD","attribution":"Competitor baseline","values":[71.38,78.57,71.21,64.34]},
-        {"name":"Readability","config":"Html+MD","attribution":"Competitor baseline","values":[65.43,74.15,65.5,56.52]},
-        {"name":"Trafilatura","config":"Html+MD","attribution":"Competitor baseline","values":[64.02,73.09,64.17,54.66]},
-        {"name":"Resiliparse","config":"TEXT","attribution":"Competitor baseline","values":[62.9,71.4,63.23,53.88]}
+        {"tool":"DeepSeek-V3.2","name":"DeepSeek-V3.2","config":"Dripper pipeline","attribution":"Competitor baseline","values":[90.98,94.15,91.04,87.71]},
+        {"tool":"GPT-5 · Dripper pipeline","name":"GPT-5","config":"Dripper pipeline","attribution":"Competitor baseline","values":[90.24,93.82,90.42,86.38]},
+        {"tool":"Gemini-2.5-Pro","name":"Gemini-2.5-Pro","config":"Dripper pipeline","attribution":"Competitor baseline","values":[89.79,93.45,89.78,86.1]},
+        {"tool":"Dripper fallback","name":"Dripper fallback","config":"Html+MD","attribution":"Author","values":[89.25,93.25,89.58,84.77]},
+        {"tool":"Dripper (0.6B)","name":"Dripper (0.6B)","config":"Html+MD","attribution":"Author","values":[87.79,92.05,88.04,83.13]},
+        {"tool":"htmlsift mini","name":"htmlsift mini","config":"0.5.0 · CPU, zero-shot","attribution":"Additional published result","values":[85.1,89.22,85.24,80.76]},
+        {"tool":"magic-html","name":"magic-html","config":"Html+MD","attribution":"Competitor baseline","values":[71.38,78.57,71.21,64.34]},
+        {"tool":"Readability · Dripper study","name":"Readability","config":"Html+MD","attribution":"Competitor baseline","values":[65.43,74.15,65.5,56.52]},
+        {"tool":"Trafilatura","name":"Trafilatura","config":"Html+MD","attribution":"Competitor baseline","values":[64.02,73.09,64.17,54.66]},
+        {"tool":"Resiliparse","name":"Resiliparse","config":"TEXT","attribution":"Competitor baseline","values":[62.9,71.4,63.23,53.88]}
       ]
     },
     {

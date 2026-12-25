@@ -3,6 +3,10 @@ module.exports = class {
     return { permalink: '/extraction/data.json', eleventyExcludeFromCollections: true };
   }
   render() {
-    return JSON.stringify(require('../../lib/load-extraction.cjs').loadExtraction());
+    const data = require('../../lib/load-extraction.cjs').loadExtraction();
+    return JSON.stringify({
+      ...data,
+      overview: require('../../lib/extraction-index.cjs').buildIndex(data)
+    });
   }
 };

@@ -2,6 +2,86 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { loadExtraction, prepareReport, validateExtraction } = require('../lib/load-extraction.cjs');
 const { compareResults } = require('../src/assets/js/extraction-page.js');
+const { buildIndex } = require('../lib/extraction-index.cjs');
+
+test('composite gives one vote per dataset in source order and preserves ties, zero and sparse rows', () => {
+  const panel = (id, values, lower = false) => ({
+    id,
+    columns: [{ id: 'quality', lower, decimals: 1 }],
+    rows: values.map((value, i) => ({
+      tool: 'ABCD'[i],
+      name: 'ABCD'[i],
+      config: 'fixture',
+      values: [value]
+    }))
+  });
+  const source = {
+    reports: [
+      panel('primary', [0, 50, 50, null]),
+      panel('alternate', [100, 40, 0, 60]),
+      panel('loss', [0, 25, null, null], true)
+    ],
+    index: {
+      minimum: 2,
+      families: [
+        {
+          id: 'a',
+          label: 'First',
+          description: 'First set',
+          sources: [
+            ['primary', 'quality'],
+            ['alternate', 'quality']
+          ]
+        },
+        { id: 'b', label: 'Second', description: 'Second set', sources: [['loss', 'quality']] }
+      ]
+    }
+  };
+  const byName = Object.fromEntries(buildIndex(source).rows.map((r) => [r.name, r]));
+  assert.equal(byName.A.evidence[0].report, 'primary');
+  assert.equal(byName.A.evidence[0].score, '0.0%');
+  assert.equal(byName.A.values[0], (100 / 6 + 75) / 2);
+  assert.equal(byName.B.values[2], byName.C.values[2]);
+  assert.equal(byName.C.values[0], null);
+  assert.equal(byName.D.evidence[0].report, 'alternate');
+  assert.deepEqual(byName.D.values, [null, 1, 62.5, null]);
+  source.reports[2].rows[1].values[0] = null;
+  assert(buildIndex(source).rows.every((r) => r.values[0] === null));
+  source.index.families[1].sources.push(['primary', 'quality']);
+  assert.throws(() => buildIndex(source), /Repeated index panel/);
+});
+
+test('overview keeps independent report identities, excludes overlapping slices and leaves the raw export intact', () => {
+  const data = loadExtraction();
+  const file = new (require('../src/extraction/data.11ty.js'))();
+  const download = JSON.parse(file.render());
+  assert.deepEqual(download.reports, data.reports);
+  const view = require('../src/_data/extraction.cjs')().reports[0];
+  assert.equal(view.id, 'overview');
+  const t = download.overview.rows.find((r) => r.name === 'Trafilatura');
+  assert.deepEqual(
+    t.evidence.map((e) => e.report),
+    ['news', 'articles', 'wcxb', 'mineru']
+  );
+  const web = view.rows.find((r) => r.name === 'WebforAI');
+  assert(web.evidence.every((e) => e.config === '5.2 · default' && e.report === 'mixed'));
+  assert.equal(web.cells[1].label, '2');
+  assert.equal(view.rows.find((r) => r.name === 'Fundus').rank, null);
+  assert.equal(view.rows.find((r) => r.name === 'Mozilla Readability').rank, null);
+  assert.deepEqual(
+    view.rows.find((r) => r.name === 'Readability-lxml').evidence.map((e) => e.report),
+    ['articles', 'mineru']
+  );
+  assert.equal(
+    view.rows.find((r) => r.name === 'rs-trafilatura').evidence.find((e) => e.family === 'WCXB')
+      .score,
+    '90.3%'
+  );
+  for (const row of download.overview.rows) {
+    assert.equal(row.values[1], new Set(row.evidence.map((e) => e.family)).size);
+    assert.deepEqual(view.rows.find((r) => r.name === row.name).values, row.values);
+  }
+});
 
 test('one cohort per metric, shared ranks, true zeros and absent observations', () => {
   const sample = {

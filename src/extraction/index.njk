@@ -34,7 +34,7 @@ permalink: /extraction/index.html
             <a href="/stt/">Speech</a> · <a href="/svg/">SVG tracers</a></small
           >
           <h1>Web extraction benchmarks</h1>
-          <p>How much of a page survives when an extractor removes the clutter?</p>
+          <p>Compare how well tools recover news stories, articles and other web content.</p>
         </div>
         <button
           class="quiet interactive"
@@ -45,18 +45,32 @@ permalink: /extraction/index.html
           Theme
         </button>
       </header>
-      <nav class="views" aria-label="Benchmark reports">
-        {% for report in extraction.reports %}
-          <a href="#{{ report.id }}">{{ report.tab }}</a>
-        {% endfor %}
-      </nav>
+      <noscript>
+        <nav class="views" aria-label="Benchmark reports">
+          {% for report in extraction.reports %}
+            <a href="#{{ report.id }}">{{ report.tab }}</a>
+          {% endfor %}
+        </nav>
+      </noscript>
       <div class="controls interactive">
+        <select id="report" aria-label="Benchmark view">
+          {% for report in extraction.reports %}
+            <option value="{{ report.id }}">
+              {% if report.overview %}Overview · Composite index{% else %}{{ report.tab }}{% endif %}
+            </option>
+          {% endfor %}
+        </select>
+        <a href="#overview" id="backToOverview" hidden>Overview</a>
         <input
           id="search"
           type="search"
           placeholder="Search extractors…"
           aria-label="Search extractors and configurations"
         />
+        <label id="singleFilter"
+          ><input type="checkbox" id="singles" />
+          <span id="singleLabel">Include single-test tools</span></label
+        >
         <button type="button" id="reset">Reset</button>
         <span role="status" id="status"></span>
       </div>
@@ -97,7 +111,11 @@ permalink: /extraction/index.html
               <tbody>
                 {% for row in report.rows %}
                   {% set detail = report.id + '-row-' + loop.index %}
-                  <tr data-name="{{ row.name | escape }}" data-config="{{ row.config | escape }}">
+                  <tr
+                    data-name="{{ row.name | escape }}"
+                    data-config="{{ row.config | escape }} {{ row.searchText | escape }}"
+                    {% if report.overview and not row.rank %}data-single{% endif %}
+                  >
                     <th scope="row">
                       <button
                         type="button"
@@ -122,23 +140,50 @@ permalink: /extraction/index.html
                           ×
                         </button>
                         <h3>{{ row.name | escape }}</h3>
-                        <p>{{ row.config | escape }} · {{ row.attribution }}</p>
-                        <dl>
-                          {% for cell in row.cells %}
-                            <dt>{{ report.columns[loop.index0].description }}</dt>
-                            <dd>
-                              {{ cell.label }}{% if cell.sd %}&nbsp;± {{ cell.sd }}{% endif %}
-                            </dd>
+                        {% if report.overview %}
+                          <p>
+                            {% if row.rank %}
+                              Index {{ row.cells[0].label }} / 100 · {{ row.cells[1].label }}
+                              datasets · {{ row.config }}
+                            {% else %}
+                              One dataset. More evidence is needed for an index.
+                            {% endif %}
+                          </p>
+                          {% for entry in row.evidence %}
+                            <div class="contribution">
+                              <strong
+                                >{{ entry.family }} · {{ entry.percentile.toFixed(1) }}
+                                points</strong
+                              >
+                              <div>{{ entry.name | escape }} · {{ entry.config | escape }}</div>
+                              <div>
+                                {{ entry.metric }} {{ entry.score }} · {{ entry.peers }} tools
+                                compared
+                              </div>
+                              <a href="{{ entry.url }}">{{ entry.operator }}</a> ·
+                              {{ entry.attribution }}
+                            </div>
                           {% endfor %}
-                        </dl>
-                        {% if report.spread %}
-                          <p>± {{ report.spread }} in percentage points.</p>
+                          <p>{{ report.note }}</p>
+                        {% else %}
+                          <p>{{ row.config | escape }} · {{ row.attribution }}</p>
+                          <dl>
+                            {% for cell in row.cells %}
+                              <dt>{{ report.columns[loop.index0].description }}</dt>
+                              <dd>
+                                {{ cell.label }}{% if cell.sd %}&nbsp;± {{ cell.sd }}{% endif %}
+                              </dd>
+                            {% endfor %}
+                          </dl>
+                          {% if report.spread %}
+                            <p>± {{ report.spread }} in percentage points.</p>
+                          {% endif %}
+                          <p>{{ report.note }}</p>
+                          <p>
+                            {{ report.operator }} ·
+                            <a href="{{ report.url }}">{{ report.location }}</a>
+                          </p>
                         {% endif %}
-                        <p>{{ report.note }}</p>
-                        <p>
-                          {{ report.operator }} ·
-                          <a href="{{ report.url }}">{{ report.location }}</a>
-                        </p>
                       </div>
                     </th>
                     {% for cell in row.cells %}
@@ -162,12 +207,30 @@ permalink: /extraction/index.html
           <p class="key">
             ↑ higher is better · ↓ lower is better · — unavailable · ⓘ configuration and source
           </p>
-          <p class="source">
-            {{ report.operator }} · <a href="{{ report.url }}">{{ report.location }}</a>
-          </p>
+          {% if not report.overview %}
+            <p class="source">
+              {{ report.operator }} · <a href="{{ report.url }}">{{ report.location }}</a>
+            </p>
+          {% endif %}
           <details class="method">
-            <summary>Scoring and limitations</summary>
+            <summary>
+              {% if report.overview %}How the composite works{% else %}Scoring and limitations{% endif %}
+            </summary>
             <p>{{ report.note }}</p>
+            {% if report.overview %}
+              <p>
+                The Tests column counts distinct datasets. News and Article body use published F1.
+                WCXB uses the held-out split, preferring the benchmark site, then its repository,
+                then the Mixed web report. WebMain uses full WebMainBench scores, preferring the
+                MinerU report, then Difficulty, then Mixed web. The first available source wins even
+                if another score is higher.
+              </p>
+              <p>
+                WCEB overlaps the article set. Development scores, difficulty slices, table subsets
+                and omission rates are available in the individual reports. None adds an extra vote.
+                Blue shading follows percentile points. Select a report above to see raw scores.
+              </p>
+            {% endif %}
             <dl>
               {% for col in report.columns %}
                 <dt>{{ col.label }}</dt>
@@ -176,7 +239,8 @@ permalink: /extraction/index.html
             </dl>
             <p>
               Ranks follow the selected metric across the entire report. Ties share a rank. Search
-              keeps ranks and shading fixed. Blue intensity shows the range within each column.
+              keeps ranks and shading fixed.
+              {% if not report.overview %}Blue intensity shows the range within each column.{% endif %}
               Different studies use different scoring rules, even on the same pages.
             </p>
           </details>

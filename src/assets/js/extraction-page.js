@@ -6,7 +6,9 @@ function compareResults(a, b, direction) {
 
 function initExtraction() {
   const reports = [...document.querySelectorAll('.report')];
-  const links = [...document.querySelectorAll('.views a')];
+  const picker = document.getElementById('report');
+  const singles = document.getElementById('singles');
+  const overview = document.getElementById('backToOverview');
   const search = document.getElementById('search'),
     status = document.getElementById('status');
   let active;
@@ -15,16 +17,28 @@ function initExtraction() {
     const rows = [...active.querySelectorAll('tbody tr')];
     let count = 0;
     for (const row of rows) {
-      row.hidden = !(row.dataset.name + ' ' + row.dataset.config).toLowerCase().includes(query);
+      row.hidden =
+        (!query && !singles.checked && row.hasAttribute('data-single')) ||
+        !(row.dataset.name + ' ' + row.dataset.config).toLowerCase().includes(query);
       if (!row.hidden) count++;
     }
     active.querySelector('.empty').hidden = count > 0;
-    status.textContent = count + ' of ' + rows.length + ' configurations';
+    status.textContent =
+      count + ' of ' + rows.length + (active.id === 'overview' ? ' tools' : ' configurations');
+    document.getElementById('singleFilter').hidden = active.id !== 'overview';
+    singles.disabled = !!query;
+    document.getElementById('singleLabel').textContent = query
+      ? 'Searching all tools'
+      : 'Include single-test tools';
     active.querySelector('.table-scroll').scrollTop = 0;
   }
   function sort(button, reset = false) {
     const th = button.parentElement;
     const key = button.dataset.sort;
+    if (active.id === 'overview' && Number(key) > 2 && !singles.checked) {
+      singles.checked = true;
+      filter();
+    }
     const current = reset ? null : th.getAttribute('aria-sort');
     const direction = current
       ? current === 'ascending'
@@ -64,27 +78,31 @@ function initExtraction() {
   function select() {
     active = reports.find((r) => r.id === location.hash.slice(1)) || reports[0];
     for (const report of reports) report.hidden = report !== active;
-    for (const link of links) {
-      if (link.hash === '#' + active.id) link.setAttribute('aria-current', 'page');
-      else link.removeAttribute('aria-current');
-    }
+    picker.value = active.id;
+    overview.hidden = active.id === 'overview';
     filter();
   }
   for (const button of document.querySelectorAll('[data-sort]')) {
     button.disabled = false;
     button.addEventListener('click', () => sort(button));
   }
-  for (const link of links)
-    link.addEventListener('click', (event) => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      if (location.hash !== link.hash) history.pushState(null, '', link.hash);
-      select();
-    });
+  function navigate(id) {
+    history.pushState(null, '', '#' + id);
+    select();
+  }
+  picker.addEventListener('change', () => navigate(picker.value));
+  overview.addEventListener('click', (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    navigate('overview');
+    picker.focus();
+  });
+  singles.addEventListener('change', filter);
   window.addEventListener('hashchange', select);
   search.addEventListener('input', filter);
   document.getElementById('reset').addEventListener('click', () => {
     search.value = '';
+    singles.checked = false;
     sort(active.querySelector('[data-sort="1"]'), true);
     active.querySelector('.table-scroll').scrollLeft = 0;
     filter();
